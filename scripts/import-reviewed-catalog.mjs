@@ -20,11 +20,16 @@ export async function loadCatalogGate() {
   return module.exports
 }
 
+// Claude Sonnet 5.5, 2026-11-27: request budget. One request per distinct recorded source; a review holds at most five, and the quote
+// check reuses the page already in hand, so it costs no extra request. Budget = 5 per listing, hard ceiling 400 (real catalog on
+// 2026-11-27: 71 listings, 191 recorded sources, 165 distinct URLs). The old fixed 100 cap failed 13 listings that were never checked.
+export const AUDIT_HARD_CEILING = 400
+class BudgetExhausted extends Error {}
 /** Existing weekly maintenance calls this same deterministic gate; no auto-rewrites.
  * @param {any} db
- * @param {{output?:string|false,gate?:any,fetcher?:typeof fetch}} options
+ * @param {{output?:string|false,gate?:any,fetcher?:typeof fetch,maxRequests?:number}} options
  */
-export async function auditPublishedCatalog(db, { output = resolve(ROOT,'scripts/weekly/logs/catalog-health.json'), gate, fetcher = fetch } = {}) {
+export async function auditPublishedCatalog(db, { output = resolve(ROOT,'scripts/weekly/logs/catalog-health.json'), gate, fetcher = fetch, maxRequests } = {}) {
   const save = async report => {
     if (!output) return
     await mkdir(resolve(output,'..'),{recursive:true})
@@ -34,12 +39,13 @@ export async function auditPublishedCatalog(db, { output = resolve(ROOT,'scripts
   gate ??= await loadCatalogGate()
   const {data:rows,error}=await db.from('listings').select(['id',...gate.CATALOG_CLAIM_FIELDS].join(',')).eq('status','published')
   if(error||!Array.isArray(rows)||!rows.length||rows.length>100){await save({checkedAt:new Date().toISOString(),ok:false,errorCode:'CATALOG_READ_FAILED'});throw Error('Published catalog read incomplete')}
-  const cache=new Map(), findings=[];let bytes=0,index=0
+  const budget=maxRequests??Math.min(AUDIT_HARD_CEILING,5*rows.length)
+  const cache=new Map(), findings=[], drift=[], notChecked=[];let bytes=0,index=0
   const deadline=AbortSignal.timeout(180000)
   const cachedFetch=async (url,options={})=>{
     const key=String(url)
     if(!cache.has(key)){
-      if(cache.size>=100)throw Error('Primary-source request budget exceeded')
+      if(cache.size>=budget)throw new BudgetExhausted('Primary-source request budget exceeded')
       cache.set(key,(async()=>{
         const response=await fetcher(url,{...options,signal:options.signal?AbortSignal.any([options.signal,deadline]):deadline})
         const reader=response.body?.getReader();let size=0;const chunks=[]
@@ -51,9 +57,10 @@ export async function auditPublishedCatalog(db, { output = resolve(ROOT,'scripts
     return new Response([204,304].includes(source.status)?null:source.body,{status:source.status})
   }
   await Promise.all(Array.from({length:Math.min(4,rows.length)},async()=>{
-    for(;;){const row=rows[index++];if(!row)return;try{await gate.assertCatalogReview(row,{fetcher:cachedFetch})}catch(e){findings.push({slug:row.slug,reason:String(e.message).slice(0,200)})}}
+    for(;;){const row=rows[index++];if(!row)return;try{await gate.assertCatalogReview(row,{fetcher:cachedFetch,onSourceDrift:d=>drift.push(d)})}catch(e){if(e instanceof BudgetExhausted)notChecked.push(row.slug);else findings.push({slug:row.slug,reason:String(e.message).slice(0,200)})}}
   }))
-  const report={checkedAt:new Date().toISOString(),ok:findings.length===0,checked:rows.length,sourceRequests:cache.size,findings:findings.sort((a,b)=>a.slug.localeCompare(b.slug)),errorCode:findings.length?'SOURCE_REVIEW_REQUIRED':null}
+  // Not-checked rows are neither passes nor findings: reported apart, and ok is false so nobody reads the run as a clean pass.
+  const report={checkedAt:new Date().toISOString(),ok:findings.length===0&&notChecked.length===0,checked:rows.length-notChecked.length,sourceRequests:cache.size,requestBudget:budget,findings:findings.sort((a,b)=>a.slug.localeCompare(b.slug)),drift:drift.sort((a,b)=>a.slug.localeCompare(b.slug)||a.url.localeCompare(b.url)),notChecked:notChecked.sort(),errorCode:findings.length?'SOURCE_REVIEW_REQUIRED':notChecked.length?'AUDIT_INCOMPLETE':null}
   await save(report)
   if(findings.length&&output){const file=resolve(output,'..','catalog-improve.md');await writeFile(file,'# Source review required\n\n'+findings.map(f=>`- ${f.slug}: ${f.reason}`).join('\n')+'\n\nDo not rewrite claims, approve an entry or refresh review dates automatically. Inspect primary evidence and use the reviewed import path.\n')}
   return report
@@ -120,7 +127,10 @@ async function main() {
   if (new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname !== `${PROJECT}.supabase.co`) throw Error('Unexpected database project')
   if(argv.includes('--audit')){
     const db=createClient(process.env.NEXT_PUBLIC_SUPABASE_URL,process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,{db:{schema:'legalaimcp'},auth:{persistSession:false}})
-    const report=await auditPublishedCatalog(db);console.log(JSON.stringify(report));if(!report.ok)process.exitCode=2;return
+    const report=await auditPublishedCatalog(db)
+    if(report.notChecked?.length)console.log(`Budget reached: ${report.notChecked.length} listing(s) NOT CHECKED (not failed): ${report.notChecked.join(', ')}`)
+    if(report.drift?.length)console.log(`Page changed, quotes intact: ${report.drift.length} source(s) in ${new Set(report.drift.map(d=>d.slug)).size} listing(s)`)
+    console.log(JSON.stringify(report));if(!report.ok)process.exitCode=2;return
   }
   const plan=JSON.parse(await readFile(resolve(file),'utf8')), gate=await loadCatalogGate()
   const checked=await validateImport(plan,gate)

@@ -69,3 +69,33 @@ describe('publication evidence gate', () => {
     await expect(assertCatalogReview(plain,{reviews:[review],fetcher,now})).resolves.toBeUndefined()
   })
 })
+
+// Claude Sonnet 5.5, 2026-11-27: audit mode. A changed page whose recorded quote is still there is not a finding.
+describe('source drift with quote intact (audit mode)', () => {
+  const drifted = async () => new Response(source + '<footer>New cookie banner 2026</footer>')
+  const gone = async () => new Response('We do not have an MCP server. Different page entirely.')
+  it('stays strict by default: a changed page blocks even if the quote is still there', async () => {
+    await expect(assertCatalogReview(listing, { reviews: [approved()], fetcher: drifted, now })).rejects.toThrow('source changed')
+  })
+  it('passes and reports drift when every quote is intact', async () => {
+    const seen: Array<{ url: string }> = []
+    await expect(assertCatalogReview(listing, { reviews: [approved()], fetcher: drifted, now, onSourceDrift: (d) => seen.push(d) })).resolves.toBeUndefined()
+    expect(seen).toEqual([{ slug: 'real-tool', url: 'https://vendor.example/docs' }])
+  })
+  it('flags a changed page when the quote is gone, and names the quote', async () => {
+    await expect(assertCatalogReview(listing, { reviews: [approved()], fetcher: gone, now, onSourceDrift: () => {} })).rejects.toThrow(/source changed; review it again.*provides an MCP server/)
+  })
+  it('keeps the strict rule for a hidden (show:false) source', async () => {
+    const review = approved(); (review.sources[0] as { show?: false }).show = false
+    await expect(assertCatalogReview(listing, { reviews: [review], fetcher: drifted, now, onSourceDrift: () => {} })).rejects.toThrow('source changed')
+  })
+  it('keeps the strict rule for a source with no usable quote', async () => {
+    const review = approved(); review.sources[0].quote = ''
+    await expect(assertCatalogReview(listing, { reviews: [review], fetcher: drifted, now, onSourceDrift: () => {} })).rejects.toThrow('quote are required')
+  })
+  it('does not report drift when the page is unchanged', async () => {
+    const seen: unknown[] = []
+    await assertCatalogReview(listing, { reviews: [approved()], fetcher, now, onSourceDrift: (d) => seen.push(d) })
+    expect(seen).toEqual([])
+  })
+})

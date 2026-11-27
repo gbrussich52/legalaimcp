@@ -39,6 +39,7 @@ import process from 'node:process'
 import { createClient } from '@supabase/supabase-js'
 import { withVerifyHealth } from './weekly/health.mjs'
 import { auditPublishedCatalog } from './import-reviewed-catalog.mjs'
+import { probe, classify } from './link-probe.mjs'
 // Claude Sonnet 5.5, 2026-11-22: CLI 3.x argv lives in one tested module.
 import { PROJECT_REF, supabaseArgv } from './weekly/supabase-argv.mjs'
 
@@ -253,38 +254,7 @@ async function discover() {
 
 // ----------------------------------------------------------- link health ----
 
-async function probe(url) {
-  if (!url) return null
-  const ctrl = new AbortController()
-  const timer = setTimeout(() => ctrl.abort(), 15000)
-  try {
-    // Some hosts reject HEAD; fall back to a ranged GET before calling it dead.
-    let res = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: ctrl.signal })
-    if (res.status === 405 || res.status === 403) {
-      res = await fetch(url, { method: 'GET', redirect: 'follow', signal: ctrl.signal, headers: { Range: 'bytes=0-0' } })
-    }
-    return res.status
-  } catch (e) {
-    return e.name === 'AbortError' ? 'timeout' : 'error'
-  } finally {
-    clearTimeout(timer)
-  }
-}
-
-/**
- * Classifies a probe result into the only three states that matter here.
- *
- * The middle state is the whole point. A 403 from a host that resolved is
- * bot protection, not death — treating it as either "alive" or "dead" is
- * wrong, so it gets its own bucket that changes nothing. This is the guard
- * against the failure mode where an over-eager checker unpublishes real
- * vendors for the crime of using Cloudflare.
- */
-function classify(status) {
-  if (typeof status === 'number' && status < 400) return 'alive'
-  if (status === 401 || status === 403 || status === 429) return 'blocked'
-  return 'dead'
-}
+// Claude Sonnet 5.5, 2026-11-27: probe() and classify() now live in ./link-probe.mjs (importable by tests).
 
 async function checkLinks() {
   const supabase = await loadEnv()
@@ -411,6 +381,7 @@ async function verify() {
   const alive = []
   const dead = []
   const blocked = []
+  const refused = [] // Claude Sonnet 5.5, 2026-11-27: alive because the server answered 400/405; status kept for the log
 
   for (const l of listings ?? []) {
     const urls = [l.external_url, l.mcp_repo_url].filter(Boolean)
@@ -424,6 +395,7 @@ async function verify() {
 
     const results = await Promise.all(urls.map(probe))
     const states = results.map(classify)
+    results.forEach((r, i) => { if (r === 400 || r === 405) refused.push(`${l.slug} ${urls[i]} -> ${r}`) })
 
     if (states.includes('dead')) {
       const i = states.indexOf('dead')
@@ -448,6 +420,7 @@ async function verify() {
   const toPull = dead.filter((l) => (l.link_failures ?? 0) + 1 >= MAX_FAILURES)
 
   log(`alive ${alive.length} · bot-blocked ${blocked.length} · unreachable ${dead.length}`)
+  for (const r of refused) log(`  [reachable, refuses a plain GET] ${r}`)
   for (const d of dead) {
     const n = (d.link_failures ?? 0) + 1
     log(`  [${n}/${MAX_FAILURES}] ${d.name} (${d.slug}) — ${d.reason}`)
