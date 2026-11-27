@@ -1891,6 +1891,12 @@
           "kind": "vendor",
           "sha256": "340de30d23855e817aee898f2742060b5ce4904348c7c4b86889e3a7b81b501c",
           "quote": "LEXERY answers legal questions and drafts documents with references to Ukrainian legislation and case law."
+        },
+        {
+          "url": "https://lexery.com.ua/terms",
+          "kind": "vendor",
+          "sha256": "03f9710d236af6802480614cca2f4679fdfdc66c7337b07468099b6a8a980e95",
+          "quote": "фізична особа – підприємець (розділ 19)"
         }
       ],
       "listing_sha256": "9764bc0455c8367ae945dba91ef7661b601dc2ad47b247dac2c62fa54bc08469",
@@ -3201,10 +3207,10 @@
           "quote": "由創辦人一人獨力經營。創辦人是執業律師"
         },
         {
-          "url": "https://raw.githubusercontent.com/aa0101181514/tw-legal-rag/main/server.json",
+          "url": "https://raw.githubusercontent.com/aa0101181514/tw-legal-rag/main/README.md",
           "kind": "maintainer",
-          "sha256": "95ff6cf9a4f5a74fe82ae802703fdfba8b65a10351fa7f464a58d42968a763fa",
-          "quote": "Taiwan law MCP server: 22M court judgments, statutes, agency rulings, with citation checks"
+          "sha256": "8a8e9b33092d31d1fc0d3905de50d6dcf13b44a9f1c699b10389731c4b67c579",
+          "quote": "提供六個工具：裁判檢索、裁判全文與審級關聯、附引用白名單的 bundle、現行法條查詢、行政函釋字號查詢、行政函釋語義檢索。"
         }
       ],
       "listing_sha256": "2e94ea01c01edd7cfe52c8a5b6f9f7b6072ee92202dc24ccc5bf2bbe13abafca",
@@ -3372,6 +3378,12 @@
           "kind": "maintainer",
           "sha256": "d7039a47068a69f89d15c2a16c4a4c2bd96eaca64ee8978c8cb9473a51d65436",
           "quote": "import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/georgejeffers/uk-case-law-mcp-server/main/package.json",
+          "kind": "maintainer",
+          "sha256": "02573c9c7c3df8dabe22ec8c3ff8e93e7098bc96847f14865512e4cec0e27826",
+          "quote": "Model Context Protocol (MCP) server for searching UK case law via The National Archives API"
         }
       ],
       "listing_sha256": "faee8b2958ef1a26afe7a616d74b17eb1647f31e4398c891ddb3df0734ae304e",
