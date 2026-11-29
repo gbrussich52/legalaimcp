@@ -259,7 +259,7 @@ export default async function CategoryPage({
             <ul className="space-y-2 font-body text-charcoal/80">
               <li>
                 <Link href={`/best/${slug}-mcp-servers`} className="text-gold-text font-semibold hover:underline">
-                  See these tools in directory order: {content.headline}
+                  See these tools in directory order: {content.mcpRoundupTitle}
                 </Link>
               </li>
               {content.links?.map((l) => (

@@ -36,6 +36,14 @@ function categorySlugFromParam(param: string): string | null {
   return CATEGORY_CONTENT[categorySlug] ? categorySlug : null
 }
 
+function roundupDescription(mcpRoundupTitle: string): string {
+  const topic = mcpRoundupTitle.replace(/^Best /, '')
+  return fitDescription(
+    `Compare ${topic} and AI assistant tools in directory order, with pricing, source links and documented MCP setup.`,
+    FILLER.best,
+  )
+}
+
 async function buildMetadata({
   params,
 }: {
@@ -46,12 +54,9 @@ async function buildMetadata({
   if (!categorySlug) return { title: 'Not Found' }
 
   const content = CATEGORY_CONTENT[categorySlug]
-  // Claude Sonnet 5.5, 2026-11-12: title without the "Ranked" tail is 57-60 chars; the old one ran 68-79 (Ahrefs 11/12)
-  const title = `Best ${content.headline}`
-  // Claude Sonnet 5.5, 2026-11-12: "top-ranked" claimed a performance ranking this page does not make. The order is
-  // link-check status, then Featured, then name (see the query below), so the text now says so. Headline stays
-  // in its original case; lower-casing it turned "AI" into "ai".
-  const description = fitDescription(`${content.headline} in directory order, with pricing and MCP install details for each tool.`, FILLER.best)
+  // 2026-11-29: own MCP server roundup intent cleanly so /best/[slug]-mcp-servers does not duplicate /categories/[slug].
+  const title = content.mcpRoundupTitle
+  const description = roundupDescription(title)
 
   return {
     title: fitTitle(title),
@@ -95,14 +100,15 @@ export default async function BestCategoryPage({
 
   const listings: ListingCardData[] = data ?? []
 
-  const pageTitle = `Best ${content.headline}`
+  const pageTitle = content.mcpRoundupTitle
+  const pageDescription = roundupDescription(pageTitle)
 
   return (
     <>
       {/* Claude Sonnet 5.5, 2026-11-19: Article schema next to the existing ItemList (Ahrefs: Article schema missing) */}
       <RoundupArticleJsonLd
         headline={pageTitle}
-        description={`${content.headline} in directory order, with pricing and MCP install details for each tool.`}
+        description={pageDescription}
         path={`/best/${slug}`}
       />
       <ItemListJsonLd listings={listings} name={pageTitle} />
@@ -206,7 +212,7 @@ export default async function BestCategoryPage({
                   href={`/best/${s}${ROUNDUP_SUFFIX}`}
                   className="font-body text-sm border border-slate-200 rounded-full px-4 py-2 text-charcoal hover:border-navy/30 hover:text-navy transition-colors"
                 >
-                  {c.headline}
+                  {c.mcpRoundupTitle}
                 </Link>
               ))}
           </div>

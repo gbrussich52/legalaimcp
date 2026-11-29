@@ -48,9 +48,13 @@ describe('sitemap routes: rendered title, description, canonical and og:url', ()
   })
   it('/best/{category}-mcp-servers', async () => {
     const { generateMetadata } = await import('../app/best/[slug]/page')
-    for (const slug of Object.keys(CATEGORY_CONTENT)) {
+    for (const [slug, content] of Object.entries(CATEGORY_CONTENT)) {
       const path = `/best/${slug}-mcp-servers`
-      await check(path, await generateMetadata({ params: Promise.resolve({ slug: `${slug}-mcp-servers` }) }), path)
+      const meta = await generateMetadata({ params: Promise.resolve({ slug: `${slug}-mcp-servers` }) })
+      await check(path, meta, path)
+      expect(rendered(meta.title), path).toContain('MCP Servers')
+      expect(meta.description as string, path).toContain('MCP Servers')
+      expect(rendered(meta.title), path).not.toContain(content.searchHeadline ?? content.headline)
     }
   })
   it('/blog/{post}', async () => {

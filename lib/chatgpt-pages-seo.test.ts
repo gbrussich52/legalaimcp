@@ -23,12 +23,14 @@ describe('/chatgpt pages: social tags', () => {
       for (const key of ['name="description"', 'property="og:title"', 'property="og:description"', 'property="og:type"', 'property="og:image"', 'property="og:image:width"', 'property="og:image:height"', 'property="og:image:alt"', 'name="twitter:card"']) {
         expect(tags, key).toContain(key)
       }
+      expect(tags).toContain(`<link rel="canonical" href="https://legalaimcp.com${path}">`)
       expect(tags).toContain(`<meta property="og:url" content="https://legalaimcp.com${path}">`)
     })
   }
   it('the rendered responses carry the tags', async () => {
     for (const [path, res] of [['/chatgpt/privacy', privacy()], ['/chatgpt/support', support()], ['/chatgpt', await widget()]] as const) {
       const html = await (res as Response).text()
+      expect(html, path).toContain(`<link rel="canonical" href="https://legalaimcp.com${path}">`)
       expect(html, path).toContain(`property="og:url" content="https://legalaimcp.com${path}"`)
       expect(html, path).toContain('name="description"')
       expect(html, path).toContain('name="twitter:card"')
@@ -51,12 +53,19 @@ describe('/checklist robots', () => {
 })
 
 describe('/best roundup Article schema', () => {
-  it('renders an Article with real dates and the site publisher, and no rating', () => {
+  it('renders an Article with real dates, image, Organization author and publisher, and no rating', () => {
     const html = renderToStaticMarkup(createElement(RoundupArticleJsonLd, { headline: 'H', description: 'D', path: '/best/x' }))
     const json = JSON.parse(html.replace(/^<script[^>]*>/, '').replace(/<\/script>$/, ''))
     expect(json['@type']).toBe('Article')
+    expect(json.image).toBe('https://legalaimcp.com/opengraph-image')
     expect(json.datePublished).toMatch(/^\d{4}-\d\d-\d\d$/)
     expect(json.dateModified).toMatch(/^\d{4}-\d\d-\d\d$/)
+    expect(json.author).toEqual({
+      '@type': 'Organization',
+      '@id': 'https://legalaimcp.com/#organization',
+      name: 'LegalAIMCP',
+      url: 'https://legalaimcp.com',
+    })
     expect(json.publisher['@id']).toBe('https://legalaimcp.com/#organization')
     expect(json.aggregateRating).toBeUndefined()
   })
