@@ -181,7 +181,7 @@ export default async function BestLegalMcpServersPage() {
                   href={`/best/${slug}-mcp-servers`}
                   className="font-body text-sm border border-slate-200 rounded-full px-4 py-2 text-charcoal hover:border-navy/30 hover:text-navy transition-colors"
                 >
-                  {content.headline}
+                  {content.mcpRoundupTitle}
                 </Link>
               ))}
             </div>

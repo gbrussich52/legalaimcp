@@ -17,6 +17,7 @@ const reviewed = new Set(reviews.map(r => r.slug))
 const NEW_CATEGORY_QUESTIONS = new Set([
   'How do I check AI legal citations?',
   'Which AI tools search case law?',
+  'What happened to Casetext search, and what are the alternatives?',
   'What should I ask before I buy AI compliance monitoring software?',
   'Which compliance tools here support MCP?',
   'How does AI client intake work for a law firm?',
@@ -34,6 +35,11 @@ function routeExists(href: string): boolean {
 describe('category gap copy', () => {
   for (const [slug, c] of Object.entries(CATEGORY_CONTENT)) {
     it(`${slug}: lengths, wording and links`, () => {
+      expect(c.mcpRoundupTitle).toContain('MCP Servers')
+      expect(c.mcpRoundupTitle.length).toBeLessThanOrEqual(47)
+      expect(typeof fitTitle(c.mcpRoundupTitle)).toBe('string') // brand suffix still fits
+      expect(c.mcpRoundupTitle).not.toBe(c.searchHeadline ?? c.headline)
+      clean(c.mcpRoundupTitle)
       if (c.searchHeadline) {
         expect(c.searchHeadline.length).toBeLessThanOrEqual(47)
         expect(typeof fitTitle(c.searchHeadline)).toBe('string') // brand suffix still fits

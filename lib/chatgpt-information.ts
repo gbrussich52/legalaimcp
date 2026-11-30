@@ -22,7 +22,7 @@ export const CHATGPT_PAGES = {
 } as const
 export type ChatgptPath = keyof typeof CHATGPT_PAGES
 const esc = (v: string) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
-/** Description, Open Graph and X card tags for one page; og:url equals the canonical set in next.config.js. */
+/** Canonical link, description, Open Graph and X card tags for one page; matches the Link header in next.config.js. */
 export function chatgptSocialTags(path: ChatgptPath): string {
   const { title, description } = CHATGPT_PAGES[path]
   const url = `${SITE_URL}${path}`
@@ -30,6 +30,7 @@ export function chatgptSocialTags(path: ChatgptPath): string {
   const alt = 'LegalAIMCP: AI integrations for law firms'
   const m = (attr: 'name' | 'property', key: string, value: string) => `<meta ${attr}="${key}" content="${esc(value)}">`
   return [
+    `<link rel="canonical" href="${esc(url)}">`,
     m('name', 'description', description),
     m('property', 'og:type', 'website'), m('property', 'og:site_name', 'LegalAIMCP'), m('property', 'og:locale', 'en_US'),
     m('property', 'og:url', url), m('property', 'og:title', title), m('property', 'og:description', description),
