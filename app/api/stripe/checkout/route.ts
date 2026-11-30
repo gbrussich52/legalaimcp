@@ -2,7 +2,11 @@ import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { SITE_URL } from '@/lib/constants'
-import { featuredState } from '@/lib/featured-pricing'
+import {
+  FEATURED_DURATION_DAYS,
+  featuredState,
+  formatFeaturedPrice,
+} from '@/lib/featured-pricing'
 import {
   FEATURED_PRICE_CENTS,
   getStripe,
@@ -114,6 +118,7 @@ export async function POST(req: Request) {
 
   // Checkout returns to this product, never to a caller-supplied Origin.
   const origin = SITE_URL
+  const priceDisplay = formatFeaturedPrice(FEATURED_PRICE_CENTS)
 
   try {
     const session = await stripe.checkout.sessions.create({
@@ -121,6 +126,14 @@ export async function POST(req: Request) {
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `${origin}/featured/success?session_id={CHECKOUT_SESSION_ID}&slug=${encodeURIComponent(listing.slug)}`,
       cancel_url: `${origin}/featured/cancel?slug=${encodeURIComponent(listing.slug)}`,
+      invoice_creation: { enabled: true },
+      after_expiration: { recovery: { enabled: true } },
+      allow_promotion_codes: true,
+      custom_text: {
+        submit: {
+          message: `One-time ${priceDisplay} payment for ${FEATURED_DURATION_DAYS} days. No auto-renewal. Sponsored placement activates within ~5 minutes, with a Stripe PDF invoice emailed automatically.`,
+        },
+      },
       metadata: {
         listing_id: listing.id,
         slug: listing.slug,

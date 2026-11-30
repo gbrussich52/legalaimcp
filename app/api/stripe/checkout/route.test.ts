@@ -51,6 +51,26 @@ it('still sells to a listing that is not featured', async () => {
   expect(create).toHaveBeenCalledTimes(1)
 })
 
+it('configures B2B Stripe Checkout options (PDF invoice, expiry recovery, promo codes, submit copy)', async () => {
+  row = { id: 'l1', slug: 'acme', name: 'Acme', status: 'published', featured: false, featured_until: null }
+  const res = await POST(req())
+  expect(res.status).toBe(200)
+  expect(create).toHaveBeenCalledWith(
+    expect.objectContaining({
+      mode: 'payment',
+      invoice_creation: { enabled: true },
+      after_expiration: { recovery: { enabled: true } },
+      allow_promotion_codes: true,
+      custom_text: {
+        submit: {
+          message:
+            'One-time $69 payment for 30 days. No auto-renewal. Sponsored placement activates within ~5 minutes, with a Stripe PDF invoice emailed automatically.',
+        },
+      },
+    }),
+  )
+})
+
 // Claude Sonnet 5.5, 2026-11-23: a second purchase inside an active paid term restarts the 30 days and loses the unused ones.
 it('still sells a renewal once the paid term has ended', async () => {
   row = { id: 'l1', slug: 'acme', name: 'Acme', status: 'published', featured: true, featured_until: '2020-01-01T00:00:00Z' }
