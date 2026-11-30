@@ -93,6 +93,7 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     bestLead: 'These are the document and contract AI tools in our directory, in directory order. Open each listing to see whether it documents an MCP server or AI assistant connector, plus pricing and source links.',
     links: [
       { href: '/blog/ai-contract-review-tools-compared', label: 'Compare Luminance, Ironclad and Kira for AI contract review' },
+      { href: '/guides/connect-claude-to-imanage', label: 'Connect Claude to iManage Work (setup guide)' },
     ],
     intro: [
       'Document work is where legal AI is most mature and most crowded: contract review, clause extraction, redlining, due-diligence sweeps, and document generation all have credible tools behind them. It is also the category where the difference between products is least visible from a marketing page — nearly everything claims to "review contracts with AI."',
