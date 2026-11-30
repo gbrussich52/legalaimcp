@@ -639,76 +639,6 @@
       }
     },
     {
-      "slug": "court-rules",
-      "decision": "approved",
-      "reviewed_at": "2026-11-22",
-      "reviewer": "Claude Fable 5.2 with two independent Claude Sonnet 5.5 source reviews, for Giani Brussich",
-      "identity_confirmed": true,
-      "capabilities_confirmed": true,
-      "mcp_confirmed": true,
-      "sources": [
-        {
-          "url": "https://www.courtrules.app/terms",
-          "kind": "vendor",
-          "sha256": "32c7a8ce77d1450d6e30be657880b611d997ed6c5df48b86486b5ba1d0bac3db",
-          "quote": "© 2026 Court Rules Inc. All rights reserved."
-        },
-        {
-          "url": "https://www.courtrules.app/about",
-          "kind": "vendor",
-          "sha256": "d66bfb03ba2ba9bf8c5d809f72809dcecf5d3c37d79b39bdab232eb1a186145d",
-          "quote": "Covered judges publish standing orders for page limits, formatting, courtesy copies, motion practice, and more."
-        },
-        {
-          "url": "https://www.courtrules.app/mcp",
-          "kind": "vendor",
-          "sha256": "bb97d2d23d4533f5c5b742cd7121c55647034ac91312ae9c72a5e99544dfaeb9",
-          "quote": "claude mcp add --transport http court-rules https://mcp.courtrules.app/mcp"
-        },
-        {
-          "url": "https://www.courtrules.app/api",
-          "kind": "vendor",
-          "sha256": "408b400726037d94d202815dc72e125996378e7f164a5cf7df496ff02c0767ef",
-          "quote": "Start with a free key from the console. Production use needs a license."
-        },
-        {
-          "url": "https://www.courtrules.app/llms.txt",
-          "kind": "vendor",
-          "sha256": "7df28f3e14b2f493a30e3e77ad0b6b75c67b6c8196e3863b3b2c496aa76032fe",
-          "quote": "Coverage is over 600 federal judges' standing orders across 20 federal districts, plus a state-court beta."
-        }
-      ],
-      "listing_sha256": "6cb7140a4708928b87d4d581ab360b33016d2cc4079b416bbab45ba17084b3e1",
-      "claims": {
-        "slug": "court-rules",
-        "name": "Court Rules",
-        "tagline": "U.S. court rules, judge standing orders and a deadline calculator, with a remote MCP server",
-        "description": "Court Rules (CourtRules.app) is a reference for U.S. federal and state court rules, run by Court Rules Inc. It covers local rules, individual judge standing orders, court holidays and a filing deadline calculator, and each rule links to the court's own document. It also publishes privacy enforcement data from federal and state agencies. The vendor says coverage is over 600 federal judges across 20 federal districts, plus a state-court beta, and tells users to read the order itself before relying on a summary. A remote MCP server and a JSON API let AI assistants and legal-tech products query the same data. The MCP server needs sign-in at the vendor's console or an API key. It is aimed at attorneys, paralegals and compliance teams, and at legal-technology companies. We did not verify rule accuracy, current coverage, account behavior or API limits, and we did not call any tool.",
-        "category": "legal_research",
-        "external_url": "https://www.courtrules.app/",
-        "mcp_repo_url": "https://mcp.courtrules.app/mcp",
-        "mcp_install_command": null,
-        "pricing_model": "freemium",
-        "pricing_details": "The website is free with no sign-up. A free API key is available from the console. Production use needs a license, priced by quote.",
-        "tags": [
-          "court-rules",
-          "standing-orders",
-          "deadlines",
-          "us-federal",
-          "mcp",
-          "api"
-        ],
-        "creator_name": "Court Rules Inc.",
-        "creator_url": "https://www.courtrules.app/",
-        "logo_url": null,
-        "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's pages name \"Court Rules Inc.\" and give no state. On 2026-11-23 we searched the Delaware, New York and Florida company registers for \"Court Rules\" and found no entity under that name. We did not search other states."
-      }
-    },
-    {
       "slug": "courtlistener-citations-checker",
       "decision": "approved",
       "reviewed_at": "2026-10-27",
@@ -3784,76 +3714,6 @@
       }
     },
     {
-      "slug": "voicefleet",
-      "decision": "approved",
-      "reviewed_at": "2026-11-22",
-      "reviewer": "Claude Fable 5.2 with two independent Claude Sonnet 5.5 source reviews, for Giani Brussich",
-      "identity_confirmed": true,
-      "capabilities_confirmed": true,
-      "mcp_confirmed": true,
-      "sources": [
-        {
-          "url": "https://voicefleet.ai/for/law-firms",
-          "kind": "vendor",
-          "sha256": "0aede93738227d742249f708ead83be60662a68725b812a102fe118897cf9513",
-          "quote": "you keep your number and forward your calls. It answers general questions using the information you give it, such as your practice areas, office hours and how consultations work."
-        },
-        {
-          "url": "https://voicefleet.ai/terms",
-          "kind": "vendor",
-          "sha256": "3d37ed3fd73d959d179c526c71030b65a4eda3762dcb991a51e1b51b94df47e8",
-          "quote": "operating from Dublin, Ireland"
-        },
-        {
-          "url": "https://voicefleet.ai/",
-          "kind": "vendor",
-          "sha256": "38faa23d2c649212e6368d6a29fda041d6f1cf36684540162b5d7fa1199b848a",
-          "quote": "openclaw mcp add voicefleet --url https://voicefleet.ai/api/mcp"
-        },
-        {
-          "url": "https://voicefleet.ai/pricing",
-          "kind": "vendor",
-          "sha256": "a466f8a0f99d4af1ebc2d875dfc1f7a19c774a330aab231444319c05cbcf52ec",
-          "quote": "Starter, Growth and Pro are €99, €299 and €599 billed in euros (Ireland and Europe, including the UK), $99, $299 and $599 billed in US dollars (United States), or A$140, A$424 and A$851 billed in Australian dollars (Australia)."
-        },
-        {
-          "url": "https://voicefleet.ai/plugins/mcp",
-          "kind": "vendor",
-          "sha256": "3e88edc61144821e5eac7897d69e762c9f7479a647eef4f05d84cd5d1224395e",
-          "quote": "Send a JSON-RPC 2.0 tools/call request to https://voicefleet.ai/api/mcp."
-        }
-      ],
-      "listing_sha256": "5fdb488e5504101203970874df9eb17c8ded4353c64fe56693c32cec5cb091fe",
-      "claims": {
-        "slug": "voicefleet",
-        "name": "VoiceFleet",
-        "tagline": "AI phone receptionist that answers a firm's calls, takes caller details and books consultations.",
-        "description": "VoiceFleet is an AI phone receptionist operated from Dublin, Ireland. For law firms, it answers the firm's existing number after the firm forwards its calls, and answers general questions from information the firm supplies, such as practice areas, office hours and how consultations work. For new enquiries, it takes the caller's name, contact details and a short description of the matter, and can book an initial consultation into a connected Google Calendar, Calendly or Cal.com. The firm gets a summary of every call, and on the Growth plan calls can transfer to a member of staff. VoiceFleet states that it does not give legal advice, check for conflicts or connect to practice management software such as Clio. It also publishes an MCP server at https://voicefleet.ai/api/mcp. Its public tools cover integration lookup, a call-readiness score and a missed-call cost estimate. Its workspace tools, which need a bearer token, cover assistant status, recent calls and call-forwarding rules. Call accuracy for legal calls, security and compliance claims, customer counts, the legal entity name and the behavior of the account-based MCP tools were not verified.",
-        "category": "client_communication",
-        "external_url": "https://voicefleet.ai/for/law-firms",
-        "mcp_repo_url": "https://voicefleet.ai/api/mcp",
-        "mcp_install_command": null,
-        "pricing_model": "paid",
-        "pricing_details": "Starter, Growth and Pro cost 99, 299 and 599 a month, billed in euros (Ireland and Europe, including the UK) or US dollars (United States), or A$140, A$424 and A$851 in Australia. Plans include 500, 1,000 and 2,000 minutes a month. Every plan has a 7-day free trial, no setup fee and no contract.",
-        "tags": [
-          "voice",
-          "receptionist",
-          "intake",
-          "scheduling",
-          "mcp",
-          "ireland"
-        ],
-        "creator_name": "VoiceFleet",
-        "creator_url": "https://voicefleet.ai/",
-        "logo_url": null,
-        "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's pages say VoiceFleet operates from Dublin, Ireland, and name no company. On 2026-11-23 we searched Ireland's Companies Registration Office for \"VoiceFleet\" and \"Voice Fleet\" and found no entity. UK Companies House also lists no company named \"VoiceFleet\"."
-      }
-    },
-    {
       "slug": "whisperit",
       "decision": "approved",
       "reviewed_at": "2026-11-22",
@@ -3931,6 +3791,7 @@
     "clientportal-ai",
     "complianceguard-mcp",
     "conflictcheck-ai",
+    "court-rules",
     "courtlistener-research-mcp",
     "deadlinewatch-mcp",
     "docgen-legal",
@@ -3941,6 +3802,7 @@
     "lexisconnect-mcp",
     "mattersync",
     "nerq-ai-compliance",
-    "redlineai"
+    "redlineai",
+    "voicefleet"
   ]
 }

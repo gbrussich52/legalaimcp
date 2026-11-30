@@ -754,64 +754,6 @@
         }
       ]
     },
-    "court-rules": {
-      "slug": "court-rules",
-      "checked_at": "2026-11-23",
-      "level": "pass",
-      "reasons": [],
-      "checks": [
-        {
-          "id": "site",
-          "result": "pass",
-          "observed": "The site answered HTTP 200 at www.courtrules.app.",
-          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://www.courtrules.app/",
-          "public": true
-        },
-        {
-          "id": "domain_age",
-          "result": "pass",
-          "observed": "The registry (RDAP) shows courtrules.app registered on 2026-01-11.",
-          "how_to_repeat": "curl -sL https://rdap.org/domain/courtrules.app",
-          "public": true,
-          "value": "2026-01-11"
-        },
-        {
-          "id": "mail",
-          "result": "pass",
-          "observed": "courtrules.app has 5 mail (MX) records.",
-          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=courtrules.app&type=MX'",
-          "public": true
-        },
-        {
-          "id": "security_resolver",
-          "result": "pass",
-          "observed": "www.courtrules.app resolves on both the plain and the security resolver.",
-          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=www.courtrules.app&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=www.courtrules.app&type=A'",
-          "public": false
-        },
-        {
-          "id": "mcp_endpoint",
-          "result": "pass",
-          "observed": "https://mcp.courtrules.app/mcp is reachable and sign-in is required.",
-          "how_to_repeat": "curl -s -X POST 'https://mcp.courtrules.app/mcp' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"listing-review\",\"version\":\"1.0\"}}}'",
-          "public": true
-        },
-        {
-          "id": "repo",
-          "result": "not_applicable",
-          "observed": "The listing names no GitHub repository.",
-          "how_to_repeat": "See the listing page.",
-          "public": true
-        },
-        {
-          "id": "registry",
-          "result": "pass",
-          "observed": "Listed as app.courtrules/court-rules since 2026-08-31; the registry confirms control of that namespace, not quality.",
-          "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=courtrules'",
-          "public": true
-        }
-      ]
-    },
     "courtlistener-citations-checker": {
       "slug": "courtlistener-citations-checker",
       "checked_at": "2026-11-23",
@@ -4051,64 +3993,6 @@
           "result": "not_applicable",
           "observed": "The listing names no MCP server or code repository, so the official MCP registry does not apply.",
           "how_to_repeat": "See the listing page.",
-          "public": true
-        }
-      ]
-    },
-    "voicefleet": {
-      "slug": "voicefleet",
-      "checked_at": "2026-11-23",
-      "level": "pass",
-      "reasons": [],
-      "checks": [
-        {
-          "id": "site",
-          "result": "pass",
-          "observed": "The site answered HTTP 200 at voicefleet.ai.",
-          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://voicefleet.ai/for/law-firms",
-          "public": true
-        },
-        {
-          "id": "domain_age",
-          "result": "pass",
-          "observed": "The registry (RDAP) shows voicefleet.ai registered on 2026-01-04.",
-          "how_to_repeat": "curl -sL https://rdap.org/domain/voicefleet.ai",
-          "public": true,
-          "value": "2026-01-04"
-        },
-        {
-          "id": "mail",
-          "result": "pass",
-          "observed": "voicefleet.ai has 5 mail (MX) records.",
-          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=voicefleet.ai&type=MX'",
-          "public": true
-        },
-        {
-          "id": "security_resolver",
-          "result": "pass",
-          "observed": "voicefleet.ai resolves on both the plain and the security resolver.",
-          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=voicefleet.ai&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=voicefleet.ai&type=A'",
-          "public": false
-        },
-        {
-          "id": "mcp_endpoint",
-          "result": "pass",
-          "observed": "https://voicefleet.ai/api/mcp answers the MCP handshake as \"voicefleet-mcp\" version 1.0.0.",
-          "how_to_repeat": "curl -s -X POST 'https://voicefleet.ai/api/mcp' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"listing-review\",\"version\":\"1.0\"}}}'",
-          "public": true
-        },
-        {
-          "id": "repo",
-          "result": "not_applicable",
-          "observed": "The listing names no GitHub repository.",
-          "how_to_repeat": "See the listing page.",
-          "public": true
-        },
-        {
-          "id": "registry",
-          "result": "unknown",
-          "observed": "No entry in the official MCP registry matched this listing. Absence proves nothing either way.",
-          "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=voicefleet'",
           "public": true
         }
       ]
