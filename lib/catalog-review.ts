@@ -76,8 +76,8 @@ export async function readPrimarySource(url: URL, fetcher: typeof fetch = fetch)
 
 /** Normal admission fails closed. This is editorial evidence, not a customer integration test. */
 export async function assertCatalogReview(listing: Candidate, {
-  reviews = records.reviews as CatalogReview[], fetcher = fetch, now = new Date(),
-}: { reviews?: CatalogReview[]; fetcher?: typeof fetch; now?: Date } = {}): Promise<void> {
+  reviews = records.reviews as CatalogReview[], fetcher = fetch, now = new Date(), onSourceDrift,
+}: { reviews?: CatalogReview[]; fetcher?: typeof fetch; now?: Date; onSourceDrift?: (drift: { slug: string; url: string }) => void } = {}): Promise<void> {
   if (isCatalogQuarantined(listing)) throw new Error('Publication blocked: reported product misattribution requires a new editorial decision.')
   const review = reviews.find(item => item.slug === listing.slug && item.decision === 'approved')
   if (!review || !review.reviewer?.trim()) throw new Error('Publication blocked: a primary-source review is required. See docs/catalog-review.md.')
@@ -97,7 +97,15 @@ export async function assertCatalogReview(listing: Candidate, {
     const url = primarySourceUrl(source.url)
     if (!/^[a-f0-9]{64}$/.test(source.sha256) || normalize(source.quote).length < 15) throw new Error('Publication blocked: a source fingerprint and supporting quote are required.')
     const text = await readPrimarySource(url, fetcher)
-    if (sourceFingerprint(text) !== source.sha256) throw new Error('Publication blocked: primary source changed; review it again.')
+    if (sourceFingerprint(text) !== source.sha256) {
+      // Claude Sonnet 5.5, 2026-11-27: only the audit passes onSourceDrift. Admission and publication stay strict (no callback = old rule).
+      // In audit mode a changed page is not a finding while the recorded quote is still on it; any vendor edit moves the whole-page hash.
+      // A hidden source (show:false) keeps the strict rule. The quote check uses the same normalize() as everywhere else.
+      if (!onSourceDrift || source.show === false) throw new Error('Publication blocked: primary source changed; review it again.')
+      if (!normalize(text).includes(normalize(source.quote))) throw new Error(`Publication blocked: primary source changed; review it again. Missing quote: "${normalize(source.quote).slice(0, 80)}"`)
+      onSourceDrift({ slug: String(listing.slug), url: source.url })
+      continue
+    }
     if (!normalize(text).includes(normalize(source.quote))) throw new Error('Publication blocked: supporting quote is absent from the primary source.')
   }
 }

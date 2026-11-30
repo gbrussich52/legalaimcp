@@ -27,3 +27,25 @@ describe('source-change sensor',()=>{
   expect(result.ok).toBe(true);expect(result.checked).toBe(2);expect(checked).toBe(2);expect(requests).toBe(1)
  })
 })
+
+// Claude Sonnet 5.5, 2026-11-27: the request budget scales with the catalog and running out is "not checked", never a finding.
+describe('audit request budget',()=>{
+ const urlsGate=(per:number)=>({CATALOG_CLAIM_FIELDS:['slug'],assertCatalogReview:async(row:{slug:string},{fetcher}:{fetcher:typeof fetch})=>{for(let i=0;i<per;i++)await fetcher(`https://v.example/${row.slug}/${i}`)}})
+ it('audits 30 listings x 5 distinct sources (150 requests, past the old 100 cap) with no finding',async()=>{
+  const rows=Array.from({length:30},(_,i)=>({slug:`p${i}`}))
+  const result=await auditPublishedCatalog(db(rows),{output:false,gate:urlsGate(5),fetcher:async()=>new Response('x')})
+  expect(result.findings).toEqual([]);expect(result.notChecked).toEqual([]);expect(result.ok).toBe(true);expect(result.sourceRequests).toBe(150)
+ })
+ it('at the ceiling, leftover listings are "not checked", not findings, and the run is not ok',async()=>{
+  const rows=Array.from({length:6},(_,i)=>({slug:`p${i}`}))
+  const result=await auditPublishedCatalog(db(rows),{output:false,gate:urlsGate(5),fetcher:async()=>new Response('x'),maxRequests:12})
+  expect(result.findings).toEqual([]);expect(result.sourceRequests).toBeLessThanOrEqual(12)
+  expect(result.notChecked.length).toBeGreaterThan(0);expect(result.checked+result.notChecked.length).toBe(6)
+  expect(result.ok).toBe(false);expect(result.errorCode).toBe('AUDIT_INCOMPLETE')
+ })
+ it('records page-changed-quotes-intact rows without failing',async()=>{
+  const gate={CATALOG_CLAIM_FIELDS:['slug'],assertCatalogReview:async(row:{slug:string},o:{onSourceDrift:(d:unknown)=>void})=>{o.onSourceDrift({slug:row.slug,url:'https://v.example/a'})}}
+  const result=await auditPublishedCatalog(db([{slug:'one'}]),{output:false,gate,fetcher:async()=>new Response('x')})
+  expect(result.ok).toBe(true);expect(result.findings).toEqual([]);expect(result.drift).toEqual([{slug:'one',url:'https://v.example/a'}])
+ })
+})
