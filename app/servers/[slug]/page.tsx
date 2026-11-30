@@ -319,6 +319,7 @@ export default async function ListingDetailPage({
       <FeatureListingCTA
         listingId={listing.id}
         slug={listing.slug}
+        listingName={listing.name}
         alreadyFeatured={Boolean(listing.featured)}
         featuredUntil={listing.featured_until ?? null}
       />
