@@ -601,25 +601,49 @@
     {
       "slug": "concord-contract-intelligence",
       "decision": "approved",
-      "reviewed_at": "2026-11-17",
-      "reviewer": "Claude Sonnet 5.5 re-review of changed sources against re-read primary sources",
+      "reviewed_at": "2026-12-02",
+      "reviewer": "Claude Sonnet 5.5 cut-only correction against sources fetched with curl on 2026-12-02",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
       "mcp_confirmed": false,
       "sources": [
         {
-          "url": "https://www.concord.app/",
+          "url": "https://concord.app/",
           "kind": "vendor",
-          "sha256": "222c7245738cbebf0133583f48697b64b5d05503c53417a2b76cf0d07134b1f8",
-          "quote": "AI understands your contracts, explains key risks and obligations, and suggests edits."
+          "sha256": "9cdab804956f511a107799873c1193ff42ef41aff179ae531fe06d8b7c076554",
+          "quote": "AI review Check contracts against your playbook (your contract rules)"
+        },
+        {
+          "url": "https://concord.app/",
+          "kind": "vendor",
+          "sha256": "9cdab804956f511a107799873c1193ff42ef41aff179ae531fe06d8b7c076554",
+          "quote": "Share a form inside your company or as a link, and let your rules give each request its owner."
+        },
+        {
+          "url": "https://concord.app/",
+          "kind": "vendor",
+          "sha256": "9cdab804956f511a107799873c1193ff42ef41aff179ae531fe06d8b7c076554",
+          "quote": "Build reports and dashboards by hand, or just ask"
+        },
+        {
+          "url": "https://concord.app/pricing/",
+          "kind": "vendor",
+          "sha256": "96dee5b1d6e8a4f70250299566205c1753c2714093110e713c5826314ab959de",
+          "quote": "Templates, live editing, negotiation and e-signature, with no other tool."
+        },
+        {
+          "url": "https://concord.app/features/mcp/",
+          "kind": "vendor",
+          "sha256": "b789ae1d33c8b2affc2b83a1dce88a203c89d6a1d74e1ab4c81b6bfb9387f23c",
+          "quote": "Connect the AI assistant you already use to concord.app's MCP server."
         }
       ],
-      "listing_sha256": "adcc29261586d138045d57e22bc42ee08752e90d7959504307c1abe45cf1cd45",
+      "listing_sha256": "6fde1ef08ee4ff097eda6a05a20ca3806bf9ddb6295bbaba88ad0ccd96aee1e6",
       "claims": {
         "slug": "concord-contract-intelligence",
         "name": "Concord",
         "tagline": "AI-assisted contract management, review and lifecycle workflows.",
-        "description": "Concord is a contract-management platform. Its product site describes AI-assisted contract review, explanations of risks and obligations, suggested edits, alerts, reporting, intake, collaboration and e-signature. Feature availability and connected services should be confirmed with Concord for your account. The cited article about AI connectivity does not establish a shipped connector. Documentation reviewed; no customer integration or contract output was tested.",
+        "description": "Concord is a contract-management platform. Its product site describes AI-assisted contract review, reporting, intake, collaboration and e-signature. The vendor documents an MCP server for AI assistants, but our one handshake request was refused and we did not sign in, so we ran no tool and did not verify it. Feature availability and connected services should be confirmed with Concord for your account. Documentation reviewed; no customer integration or contract output was tested.",
         "category": "document_processing",
         "external_url": "https://www.concord.app/",
         "mcp_repo_url": null,
