@@ -25,6 +25,8 @@ export async function loadCatalogGate() {
 // 2026-11-27: 71 listings, 191 recorded sources, 165 distinct URLs). The old fixed 100 cap failed 13 listings that were never checked.
 export const AUDIT_HARD_CEILING = 400
 class BudgetExhausted extends Error {}
+// Claude Sonnet 5.5, 2026-12-02: kinds and URLs first, because the Python runner keeps only the first 160 characters of a reason.
+const describeFailures=failed=>`${failed.length} source${failed.length===1?'':'s'} failed: ${failed.map(f=>`${f.kind} ${f.url}${f.target?` -> ${f.target}`:''}`).join('; ')}`.slice(0,600)
 /** Existing weekly maintenance calls this same deterministic gate; no auto-rewrites.
  * @param {any} db
  * @param {{output?:string|false,gate?:any,fetcher?:typeof fetch,maxRequests?:number}} options
@@ -50,14 +52,24 @@ export async function auditPublishedCatalog(db, { output = resolve(ROOT,'scripts
         const response=await fetcher(url,{...options,signal:options.signal?AbortSignal.any([options.signal,deadline]):deadline})
         const reader=response.body?.getReader();let size=0;const chunks=[]
         if(reader)try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;bytes+=value.byteLength;if(size>2_000_000||bytes>64_000_000)throw Error('Primary-source byte budget exceeded');chunks.push(Buffer.from(value))}}finally{await reader.cancel()}
-        return {status:response.status,body:Buffer.concat(chunks)}
+        // Claude Sonnet 5.5, 2026-12-02: keep the Location header. The gate now follows same-domain redirects by hand and needs it.
+        return {status:response.status,body:Buffer.concat(chunks),location:response.headers.get('location')}
       })())
     }
     const source=await cache.get(key)
-    return new Response([204,304].includes(source.status)?null:source.body,{status:source.status})
+    return new Response([204,304].includes(source.status)?null:source.body,{status:source.status,...(source.location?{headers:{location:source.location}}:{})})
   }
   await Promise.all(Array.from({length:Math.min(4,rows.length)},async()=>{
-    for(;;){const row=rows[index++];if(!row)return;try{await gate.assertCatalogReview(row,{fetcher:cachedFetch,onSourceDrift:d=>drift.push(d)})}catch(e){if(e instanceof BudgetExhausted)notChecked.push(row.slug);else findings.push({slug:row.slug,reason:String(e.message).slice(0,200)})}}
+    for(;;){
+      const row=rows[index++];if(!row)return
+      // Claude Sonnet 5.5, 2026-12-02: the gate reports every failing source of a listing through onSourceFailure. One finding per slug is kept
+      // (the Python runner keys findings by slug), with the per-source detail in `sources` and the kinds first in `reason`.
+      const failed=[]
+      try{await gate.assertCatalogReview(row,{fetcher:cachedFetch,onSourceDrift:d=>drift.push(d),onSourceFailure:f=>failed.push(f)})}catch(e){
+        if(e instanceof BudgetExhausted)notChecked.push(row.slug)
+        else findings.push(failed.length?{slug:row.slug,reason:describeFailures(failed),sources:failed}:{slug:row.slug,reason:String(e.message).slice(0,200)})
+      }
+    }
   }))
   // Not-checked rows are neither passes nor findings: reported apart, and ok is false so nobody reads the run as a clean pass.
   const report={checkedAt:new Date().toISOString(),ok:findings.length===0&&notChecked.length===0,checked:rows.length-notChecked.length,sourceRequests:cache.size,requestBudget:budget,findings:findings.sort((a,b)=>a.slug.localeCompare(b.slug)),drift:drift.sort((a,b)=>a.slug.localeCompare(b.slug)||a.url.localeCompare(b.url)),notChecked:notChecked.sort(),errorCode:findings.length?'SOURCE_REVIEW_REQUIRED':notChecked.length?'AUDIT_INCOMPLETE':null}

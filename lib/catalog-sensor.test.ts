@@ -49,3 +49,41 @@ describe('audit request budget',()=>{
   expect(result.ok).toBe(true);expect(result.findings).toEqual([]);expect(result.drift).toEqual([{slug:'one',url:'https://v.example/a'}])
  })
 })
+
+// Claude Sonnet 5.5, 2026-12-02: one finding per listing that lists every failing source, and redirect headers survive the audit's cache.
+describe('audit findings with several failing sources', () => {
+  it('reports every failing source of a listing in one finding, keyed by slug for the Python runner', async () => {
+    const gate = { CATALOG_CLAIM_FIELDS: ['slug'], assertCatalogReview: async (_row: unknown, o: { onSourceFailure: (f: unknown) => void }) => {
+      o.onSourceFailure({ url: 'https://v.example/a', kind: 'quote_missing', detail: 'quote not on page' })
+      o.onSourceFailure({ url: 'https://www.v.example/b', kind: 'redirect_cross_domain', detail: 'redirects to another domain', target: 'https://other.example/b' })
+      throw Error('Publication blocked: 2 of 3 sources failed')
+    } }
+    const result = await auditPublishedCatalog(db([{ slug: 'many' }]), { output: false, gate, fetcher: async () => new Response('x') })
+    expect(result.findings).toHaveLength(1)
+    const [finding] = result.findings
+    expect(finding.slug).toBe('many')
+    expect(finding.sources).toEqual([
+      { url: 'https://v.example/a', kind: 'quote_missing', detail: 'quote not on page' },
+      { url: 'https://www.v.example/b', kind: 'redirect_cross_domain', detail: 'redirects to another domain', target: 'https://other.example/b' },
+    ])
+    expect(finding.reason).toContain('https://v.example/a'); expect(finding.reason).toContain('https://other.example/b')
+    expect(finding.reason.indexOf('quote_missing')).toBeLessThan(160) // the Python runner keeps only the first 160 characters
+  })
+  it('keeps a plain failure as it was: slug and reason only', async () => {
+    const gate = { CATALOG_CLAIM_FIELDS: ['slug'], assertCatalogReview: async () => { throw Error('Publication blocked: no review') } }
+    const result = await auditPublishedCatalog(db([{ slug: 'one' }]), { output: false, gate })
+    expect(result.findings).toEqual([{ slug: 'one', reason: 'Publication blocked: no review' }])
+  })
+  it('hands the gate a failure callback and the drift callback together', async () => {
+    let seen: string[] = []
+    const gate = { CATALOG_CLAIM_FIELDS: ['slug'], assertCatalogReview: async (_r: unknown, o: Record<string, unknown>) => { seen = Object.keys(o).sort() } }
+    await auditPublishedCatalog(db([{ slug: 'one' }]), { output: false, gate })
+    expect(seen).toEqual(['fetcher', 'onSourceDrift', 'onSourceFailure'])
+  })
+  it('keeps the Location header of a redirect in the audit cache, so the gate can follow it', async () => {
+    let location: string | null = null, status = 0
+    const gate = { CATALOG_CLAIM_FIELDS: ['slug'], assertCatalogReview: async (_r: unknown, { fetcher }: { fetcher: typeof fetch }) => { const r = await fetcher('https://www.v.example/a', { redirect: 'manual' }); status = r.status; location = r.headers.get('location') } }
+    await auditPublishedCatalog(db([{ slug: 'one' }]), { output: false, gate, fetcher: async () => new Response(null, { status: 301, headers: { location: 'https://v.example/a' } }) })
+    expect(status).toBe(301); expect(location).toBe('https://v.example/a')
+  })
+})
