@@ -146,9 +146,11 @@ describe('admission check', () => {
 
   it('fails a redirecting or oversized source and fetches without following redirects', async () => {
     const seen: RequestInit[] = []
-    const redirecting = (async (_u: URL | string, init?: RequestInit) => { seen.push(init ?? {}); return new Response(null, { status: 302, headers: { location: 'https://elsewhere.example.com' } }) }) as typeof fetch
-    expect(await reasonOf(plan(), { fetcher: redirecting })).toContain('unavailable')
-    expect(seen[0].redirect).toBe('error')
+    const redirecting = (async (_u: URL | string, init?: RequestInit) => { seen.push(init ?? {}); return new Response(null, { status: 302, headers: { location: 'https://elsewhere.example.org' } }) }) as typeof fetch
+    // Claude Sonnet 5.5, 2026-12-02: redirects are followed by hand only inside one registrable domain. A move to another domain is refused
+    // and named (it used to be a bare "unavailable"), and the request is made with redirect:'manual' (it used to be 'error').
+    expect(await reasonOf(plan(), { fetcher: redirecting })).toContain('another domain')
+    expect(seen[0].redirect).toBe('manual')
     const huge = (async () => new Response('x'.repeat(2_000_001))) as typeof fetch
     expect(await reasonOf(plan(), { fetcher: huge })).toContain('size limit')
   })

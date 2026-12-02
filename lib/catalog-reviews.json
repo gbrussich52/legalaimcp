@@ -12,7 +12,7 @@
         {
           "url": "https://ailex.co.jp/company/",
           "kind": "vendor",
-          "sha256": "727f8963b9778d34107cdb1628f75dada4d671695f9f03aad4139fbced8cf6ae",
+          "sha256": "76da19ff043eb66bfdbf9d7236b7f031b517145d8a93102356cfaea23371e288",
           "quote": "AILEX合同会社は、法律事務所向けの「検証可能なAIリーガルOS」を提供しています。"
         },
         {
@@ -24,19 +24,19 @@
         {
           "url": "https://ailex.co.jp/service/",
           "kind": "vendor",
-          "sha256": "72e9870f91a18c785d7eae2a39b3d1903857574ef7fff501dd88e3c090f8a328",
+          "sha256": "d5716b22e197d6c73e18bcdf1c769d841305fa90d7dfd44d1ec84b9535da2a1a",
           "quote": "外部クライアント向けの MCP サーバー（既定は読み取り専用・管理者が有効にした場合のみ）"
         },
         {
           "url": "https://ailex.co.jp/security-whitepaper/",
           "kind": "vendor",
-          "sha256": "4fbfacc8fa27a2b9d9c5b41161a528566e3c3ed7271a38816a056734f43ad2db",
-          "quote": "外部連携（MCP）は、利用者が設定画面で発行するトークンで認証します。"
+          "sha256": "59681b91e3886739c5decb3fb987c83304a8933179b9005fe881b073fb4ed864",
+          "quote": "利用者が設定画面で発行するトークンで認証します。"
         },
         {
           "url": "https://ailex.co.jp/pricing/",
           "kind": "vendor",
-          "sha256": "060c16f85317510374ba0e0b77c569a788352807ba4a5fe43a8a85356c80b725",
+          "sha256": "7aed97f5d7165713fd487861e3c0222445c24f444ce4760d1e4d988562839cb8",
           "quote": "1 席 13,200 円／月（税込）で、席ごとに書面 60 回と読み取り 1,000 ページの枠が付き、事務所全体でまとめて使えます"
         }
       ],
@@ -1228,29 +1228,29 @@
         {
           "url": "https://gleanmark.com/llms.txt",
           "kind": "vendor",
-          "sha256": "97623e6ecda1252003f67e536533d48a28f6a24d39f745f791b0e0a616239564",
+          "sha256": "8e7beb40563aaa1aeccda65fa88a511f53e14baf20a9eef221ed5c0a928e7af1",
           "quote": "Legal entity: TMZap Incorporated"
         },
         {
           "url": "https://gleanmark.com/llms-full.txt",
           "kind": "vendor",
-          "sha256": "4a0db9d7afd631628f5699dcfa6eef8d929ac16c258628baef1fa48f0dcf9ffe",
+          "sha256": "77b126632c1f902a469728137b3da08dcd502a1b1b14b220080f05d7b37fd5a3",
           "quote": "Built for IP attorneys, brand teams, and startup founders."
         },
         {
           "url": "https://gleanmark.com/llms.txt",
           "kind": "vendor",
-          "sha256": "97623e6ecda1252003f67e536533d48a28f6a24d39f745f791b0e0a616239564",
+          "sha256": "8e7beb40563aaa1aeccda65fa88a511f53e14baf20a9eef221ed5c0a928e7af1",
           "quote": "Endpoint: https://gleanmark.com/mcp"
         },
         {
           "url": "https://gleanmark.com/llms.txt",
           "kind": "vendor",
-          "sha256": "97623e6ecda1252003f67e536533d48a28f6a24d39f745f791b0e0a616239564",
-          "quote": "Free ($0/mo): 10 searches and 15 trademark records a day, 3 monitored marks, basic alerts, 1 portfolio"
+          "sha256": "8e7beb40563aaa1aeccda65fa88a511f53e14baf20a9eef221ed5c0a928e7af1",
+          "quote": "Free ($0/mo): 10 searches a day (up to 15 a week), 3 monitored marks, basic alerts, 1 portfolio"
         }
       ],
-      "listing_sha256": "7f1c982320fa79638d811a165e98f6546db654aebb8ed85208ab46bc764511f7",
+      "listing_sha256": "b0374b7f2380e0de013aed2ebee0bcdd6e09627fbe1ab8ee73da3a5e42d93328",
       "claims": {
         "slug": "gleanmark-trademark-search",
         "name": "GleanMark Trademark Search",
@@ -1261,7 +1261,7 @@
         "mcp_repo_url": "https://gleanmark.com/mcp",
         "mcp_install_command": null,
         "pricing_model": "freemium",
-        "pricing_details": "Free: 10 searches and 15 trademark records a day. Starter $99/mo. Professional $249/seat/mo. Firm $599/seat/mo.",
+        "pricing_details": "Free: 10 searches a day, up to 15 a week. Starter $99/mo. Professional $249/seat/mo. Firm $599/seat/mo.",
         "tags": [
           "trademark",
           "uspto",
@@ -1991,33 +1991,33 @@
         {
           "url": "https://merit.legal/mcp/offer",
           "kind": "vendor",
-          "sha256": "c8f5a6ea4f8b60c6cbe1810b3ab7c4c837ae72b5f54890b33cbfc112041ec1aa",
+          "sha256": "598462e8857a7ef7d3e0d6079cfa05ae1a9fb1f158b0a321608d66906ae55cd6",
           "quote": "Кушнірук Сергій Ігорович",
           "show": false
         },
         {
           "url": "https://merit.legal/mcp",
           "kind": "vendor",
-          "sha256": "2d93be17308eef9ed92f70b6a686bc86a361add2918f86116bc600d1b0ad6bdc",
+          "sha256": "b3b8f7ccfc1aeac03c58269317161d6d69669441f5d9ac8ff9b66759becc5b0b",
           "quote": "Законодавство з редакціями на будь-яку дату, практика Верховного Суду, ЄДР, реєстри адвокатів і нотаріусів, виконавчі провадження та санкції."
         },
         {
           "url": "https://merit.legal/mcp/offer",
           "kind": "vendor",
-          "sha256": "c8f5a6ea4f8b60c6cbe1810b3ab7c4c837ae72b5f54890b33cbfc112041ec1aa",
+          "sha256": "598462e8857a7ef7d3e0d6079cfa05ae1a9fb1f158b0a321608d66906ae55cd6",
           "quote": "приймає запити за адресою https://law.merit.legal/mcp"
         },
         {
           "url": "https://merit.legal/mcp/claude",
           "kind": "vendor",
-          "sha256": "58628ce294d7f9f20abe008c71197fa506f37343b9d725bac81962457297b506",
-          "quote": "Додайте Merit у Claude як власний конектор"
+          "sha256": "aa98f1397818310c28370fc795edd9cdcf5542f01ab82bb666ea86196bd86134",
+          "quote": "Підключіть Merit до Claude як власний конектор."
         },
         {
           "url": "https://merit.legal/mcp",
           "kind": "vendor",
-          "sha256": "2d93be17308eef9ed92f70b6a686bc86a361add2918f86116bc600d1b0ad6bdc",
-          "quote": "Після пробного тижня — від 790 грн за 4 тижні."
+          "sha256": "b3b8f7ccfc1aeac03c58269317161d6d69669441f5d9ac8ff9b66759becc5b0b",
+          "quote": "Після пробного тижня план коштує від 790 грн за 4 тижні."
         }
       ],
       "listing_sha256": "1e99eea156c2b7a60b115f546c01edfb267daa24ed3911cccaaf193d3fe2809a",
@@ -2226,20 +2226,20 @@
         {
           "url": "https://raw.githubusercontent.com/SylphxAI/anymd/HEAD/README.md",
           "kind": "maintainer",
-          "sha256": "12c33ac9805ecda1bad74a5265f2d600152620cca8f70df5bc9b9f70b23a3c10",
+          "sha256": "90570aa8f3ad3e9ae4d6ff901a43414300a1c5df37271988004e4c221abe02e3",
           "quote": "Formerly **pdf-reader-mcp**."
         },
         {
           "url": "https://raw.githubusercontent.com/SylphxAI/anymd/HEAD/README.md",
           "kind": "maintainer",
-          "sha256": "12c33ac9805ecda1bad74a5265f2d600152620cca8f70df5bc9b9f70b23a3c10",
+          "sha256": "90570aa8f3ad3e9ae4d6ff901a43414300a1c5df37271988004e4c221abe02e3",
           "quote": "The core stays free and MIT licensed, and nothing that was free has moved to Pro."
         },
         {
           "url": "https://raw.githubusercontent.com/SylphxAI/anymd/HEAD/README.md",
           "kind": "maintainer",
-          "sha256": "12c33ac9805ecda1bad74a5265f2d600152620cca8f70df5bc9b9f70b23a3c10",
-          "quote": "US$29, one payment. No subscription, no account."
+          "sha256": "90570aa8f3ad3e9ae4d6ff901a43414300a1c5df37271988004e4c221abe02e3",
+          "quote": "One-time US$29 purchase. No subscription."
         }
       ],
       "listing_sha256": "08d6bea6e1517f67cc7e3953188be89f333a3c2cb2f282db3b50a973fc9c239c",
@@ -3613,7 +3613,7 @@
         {
           "url": "https://venley.ai/producto/mcp",
           "kind": "vendor",
-          "sha256": "902e7fa36cbde06eaab40b5f6ad32d8032a73df7ddd8eba73d28ff3204a4ab88",
+          "sha256": "762e174d0e95c8b52716bdbcf40d5b24ecf9910ebeca17de754a3c6fa515269e",
           "quote": "Conecte ChatGPT o Claude con Sentencias del TSJ y normas habilitadas para su cuenta, sus referencias de publicación y sus Colecciones."
         },
         {
@@ -3625,11 +3625,17 @@
         {
           "url": "https://venley.ai/precios",
           "kind": "vendor",
-          "sha256": "b683bd093dde3362ae925dbba059895a54f8d9c1f7b2cb532f7313e56878eb86",
-          "quote": "Precios de Venley: Gratis, Básico $11,99 y Pro $24,99 + IVA"
+          "sha256": "4b57bb4a6bdcbff1ba137ef0acb8e4cfa0b9093c67853e4bb781c08d5016cd25",
+          "quote": "Precios de Venley: Gratis, Básico $6,99 y Pro $24,99 + IVA"
+        },
+        {
+          "url": "https://venley.ai/producto/mcp",
+          "kind": "vendor",
+          "sha256": "762e174d0e95c8b52716bdbcf40d5b24ecf9910ebeca17de754a3c6fa515269e",
+          "quote": "Gratis incluye 10 lecturas por ciclo mensual, Básico 100 y Pro 500"
         }
       ],
-      "listing_sha256": "0a71204b0bbe9ac075cc487057bab2794427f49084d0b476e01ddd3701a0056f",
+      "listing_sha256": "7d063fa355d65ebfb21eba063003a7f299d56a1694e220a2882f297c5725f86d",
       "claims": {
         "slug": "venley-mcp",
         "name": "Venley MCP",
@@ -3640,7 +3646,7 @@
         "mcp_repo_url": "https://api.venley.ai/mcp",
         "mcp_install_command": null,
         "pricing_model": "freemium",
-        "pricing_details": "Free $0 (10 MCP reads per month); Basic $11.99 + IVA per month (200 MCP reads); Pro $24.99 + IVA per month (500 MCP reads). Prices in USD.",
+        "pricing_details": "Free $0 (10 MCP reads per month); Basic $6.99 + IVA per month (100 MCP reads); Pro $24.99 + IVA per month (500 MCP reads). Prices in USD.",
         "tags": [
           "venezuela",
           "case-law",
@@ -3737,22 +3743,28 @@
         {
           "url": "https://whisperit.ai/pricing",
           "kind": "vendor",
-          "sha256": "16bf1a7f1350baecd2957503631f37d9b52026de63d79480d54bfef4637fb10a",
+          "sha256": "7b0d6864bd1a45223f0d8ce6cefdc693f493776a3438096d12c613c342265c92",
           "quote": "Legal research with source citations"
         },
         {
           "url": "https://whisperit.ai/security",
           "kind": "vendor",
-          "sha256": "e1db0f1c0e2d13bef48fc1ee75d01312b7f5d0ce36435e0bef22b6aa436d3f48",
-          "quote": "Your data never leaves Switzerland."
+          "sha256": "e16d32003a27dda5ff407f02a1f29083bdc985d558045f7231146406e3bfedee",
+          "quote": "Your data is stored in Switzerland."
+        },
+        {
+          "url": "https://whisperit.ai/security",
+          "kind": "vendor",
+          "sha256": "e16d32003a27dda5ff407f02a1f29083bdc985d558045f7231146406e3bfedee",
+          "quote": "Short dictations are transcribed in the EU by default; one setting keeps them in Switzerland."
         }
       ],
-      "listing_sha256": "7341934f35af77b576bc28f9ac69eaefdca235f83dec07ff23510433cc43183c",
+      "listing_sha256": "7a8233a7294a887cf47088a912f29037997f1c696a2fdf37a1c0c84b88c45770",
       "claims": {
         "slug": "whisperit",
         "name": "Whisperit",
         "tagline": "Swiss AI workspace for lawyers: dictation, drafting, case analysis and research with citations",
-        "description": "Whisperit is an AI workspace for lawyers, notaries and legal teams, made by Whisperit SA of Prilly, Switzerland. Its pricing page lists voice dictation and transcription in French, German, Italian and English, AI case management (parties, timelines, overviews), legal research with source citations, and a shared vault for team work. The vendor states that its data never leaves Switzerland. It is a hosted product. We found no MCP documentation or endpoint on the vendor's pages. We did not verify accuracy, research quality, account behavior, or the vendor's security and compliance claims.",
+        "description": "Whisperit is an AI workspace for lawyers, notaries and legal teams, made by Whisperit SA of Prilly, Switzerland. Its pricing page lists voice dictation and transcription in French, German, Italian and English, AI case management (parties, timelines, overviews), legal research with source citations, and a shared vault for team work. The vendor states that its data is stored in Switzerland. It also says short dictations are transcribed in the EU by default, and that one setting keeps them in Switzerland. It is a hosted product. We found no MCP documentation or endpoint on the vendor's pages. We did not verify accuracy, research quality, account behavior, or the vendor's security and compliance claims.",
         "category": "document_processing",
         "external_url": "https://whisperit.ai/",
         "mcp_repo_url": null,

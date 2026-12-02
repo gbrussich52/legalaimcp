@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import { assertCatalogReview, catalogFingerprint, sourceFingerprint } from './catalog-review'
+import { createHash } from 'node:crypto'
+import { assertCatalogReview, catalogFingerprint, sourceFingerprint, normalize } from './catalog-review'
 
 const listing = { slug: 'real-tool', name: 'Real Tool MCP', tagline: 'Search published decisions.', description: 'Search published court decisions with the maintainer MCP server.', external_url: 'https://vendor.example/tool', mcp_repo_url: null, mcp_install_command: null }
 const source = '<main>Real Tool provides an MCP server to search published court decisions.</main>'
@@ -85,9 +86,24 @@ describe('source drift with quote intact (audit mode)', () => {
   it('flags a changed page when the quote is gone, and names the quote', async () => {
     await expect(assertCatalogReview(listing, { reviews: [approved()], fetcher: gone, now, onSourceDrift: () => {} })).rejects.toThrow(/source changed; review it again.*provides an MCP server/)
   })
-  it('keeps the strict rule for a hidden (show:false) source', async () => {
+  // Claude Sonnet 5.5, 2026-12-02: a hidden source is checked like a visible one in audit mode. The old strict rule failed
+  // captainlegal, merit and taiwan-legal-rag on every page edit while their quotes were intact (3 of the 10 findings of 2026-12-02).
+  it('passes and reports drift for a hidden (show:false) source whose quote is intact', async () => {
     const review = approved(); (review.sources[0] as { show?: false }).show = false
-    await expect(assertCatalogReview(listing, { reviews: [review], fetcher: drifted, now, onSourceDrift: () => {} })).rejects.toThrow('source changed')
+    const seen: Array<{ url: string }> = []
+    await expect(assertCatalogReview(listing, { reviews: [review], fetcher: drifted, now, onSourceDrift: (d) => seen.push(d) })).resolves.toBeUndefined()
+    expect(seen).toEqual([{ slug: 'real-tool', url: 'https://vendor.example/docs' }])
+  })
+  it('still blocks a changed hidden source in strict mode (no audit callback)', async () => {
+    const review = approved(); (review.sources[0] as { show?: false }).show = false
+    await expect(assertCatalogReview(listing, { reviews: [review], fetcher: drifted, now })).rejects.toThrow('source changed')
+  })
+  it('flags a hidden source whose quote is gone and never prints that quote', async () => {
+    const review = approved(); (review.sources[0] as { show?: false }).show = false
+    const failures: Array<{ kind: string; detail: string }> = []
+    await expect(assertCatalogReview(listing, { reviews: [review], fetcher: gone, now, onSourceDrift: () => {}, onSourceFailure: (f) => failures.push(f) })).rejects.toThrow('source changed')
+    expect(failures).toHaveLength(1); expect(failures[0].kind).toBe('quote_missing')
+    expect(JSON.stringify(failures)).not.toContain('provides an MCP server')
   })
   it('keeps the strict rule for a source with no usable quote', async () => {
     const review = approved(); review.sources[0].quote = ''
@@ -97,5 +113,92 @@ describe('source drift with quote intact (audit mode)', () => {
     const seen: unknown[] = []
     await assertCatalogReview(listing, { reviews: [approved()], fetcher, now, onSourceDrift: (d) => seen.push(d) })
     expect(seen).toEqual([])
+  })
+})
+
+// Claude Sonnet 5.5, 2026-12-02: redirects, every failing source, and entity decoding.
+describe('primary source redirects', () => {
+  const withUrl = (url: string) => { const review = approved(); review.sources[0].url = url; return review }
+  const redirect = (status: number, location: string | null) => new Response(null, { status, headers: location ? { location } : {} })
+  it('follows www to apex on the same registrable domain, by hand and without cookies', async () => {
+    const calls: Array<{ url: string; redirect?: string }> = []
+    const fetcher2 = async (url: URL | string, init?: RequestInit) => { calls.push({ url: String(url), redirect: init?.redirect }); return String(url).startsWith('https://www.') ? redirect(301, 'https://vendor.example/docs') : new Response(source) }
+    await expect(assertCatalogReview(listing, { reviews: [withUrl('https://www.vendor.example/docs')], fetcher: fetcher2 as typeof fetch, now })).resolves.toBeUndefined()
+    expect(calls.map((c) => c.url)).toEqual(['https://www.vendor.example/docs', 'https://vendor.example/docs'])
+    expect(calls.every((c) => c.redirect === 'manual')).toBe(true)
+  })
+  it('follows a relative Location on the same host', async () => {
+    const fetcher2 = async (url: URL | string) => String(url).endsWith('/old') ? redirect(308, '/docs') : new Response(source)
+    await expect(assertCatalogReview(listing, { reviews: [withUrl('https://vendor.example/old')], fetcher: fetcher2 as typeof fetch, now })).resolves.toBeUndefined()
+  })
+  it('reports a cross-domain redirect as its own kind with the target', async () => {
+    const fetcher2 = async () => redirect(302, 'https://elsewhere.example/docs')
+    await expect(assertCatalogReview(listing, { reviews: [approved()], fetcher: fetcher2 as typeof fetch, now })).rejects.toMatchObject({ kind: 'redirect_cross_domain', target: 'https://elsewhere.example/docs', message: expect.stringContaining('https://elsewhere.example/docs') })
+  })
+  it('does not treat a shared host suffix as one domain', async () => {
+    const fetcher2 = async () => redirect(302, 'https://other.github.io/docs')
+    await expect(assertCatalogReview(listing, { reviews: [withUrl('https://mine.github.io/docs')], fetcher: fetcher2 as typeof fetch, now })).rejects.toMatchObject({ kind: 'redirect_cross_domain' })
+  })
+  it('refuses a downgrade to http, a redirect with no Location, and a loop', async () => {
+    await expect(assertCatalogReview(listing, { reviews: [approved()], fetcher: (async () => redirect(301, 'http://vendor.example/docs')) as typeof fetch, now })).rejects.toMatchObject({ kind: 'redirect_insecure' })
+    await expect(assertCatalogReview(listing, { reviews: [approved()], fetcher: (async () => redirect(301, null)) as typeof fetch, now })).rejects.toMatchObject({ kind: 'unavailable' })
+    await expect(assertCatalogReview(listing, { reviews: [approved()], fetcher: (async () => redirect(301, 'https://vendor.example/docs')) as typeof fetch, now })).rejects.toMatchObject({ kind: 'redirect_loop' })
+  })
+  it('names the URL and the cause when a fetch itself fails, not a bare "fetch failed"', async () => {
+    const boom = async () => { throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ECONNRESET' } }) }
+    await expect(assertCatalogReview(listing, { reviews: [approved()], fetcher: boom as typeof fetch, now })).rejects.toMatchObject({ kind: 'fetch_failed', message: expect.stringMatching(/https:\/\/vendor\.example\/docs.*ECONNRESET/) })
+  })
+  it('lets a budget or other non-fetch error through unchanged', async () => {
+    class Budget extends Error {}
+    await expect(assertCatalogReview(listing, { reviews: [approved()], fetcher: (async () => { throw new Budget('budget') }) as typeof fetch, now })).rejects.toBeInstanceOf(Budget)
+  })
+})
+
+describe('every failing source of a listing (audit mode)', () => {
+  const three = () => {
+    const review = approved()
+    review.sources = [
+      { ...review.sources[0], url: 'https://vendor.example/a' },
+      { ...review.sources[0], url: 'https://vendor.example/b', quote: 'a sentence that is not on any page at all' },
+      { ...review.sources[0], url: 'https://vendor.example/c', quote: 'another sentence that is not on any page' },
+    ]
+    return review
+  }
+  const pages = async (url: URL | string) => String(url).endsWith('/a') ? new Response(source) : new Response(source + '<footer>changed</footer>')
+  it('keeps checking after the first failure and reports each one', async () => {
+    const failures: Array<{ url: string; kind: string }> = []
+    await expect(assertCatalogReview(listing, { reviews: [three()], fetcher: pages as typeof fetch, now, onSourceDrift: () => {}, onSourceFailure: (f) => failures.push(f) })).rejects.toThrow(/2 of 3 sources failed/)
+    expect(failures.map((f) => [f.url, f.kind])).toEqual([['https://vendor.example/b', 'quote_missing'], ['https://vendor.example/c', 'quote_missing']])
+  })
+  it('stops at the first failure when no failure callback is given (publication and admission)', async () => {
+    let fetched = 0
+    await expect(assertCatalogReview(listing, { reviews: [three()], fetcher: (async (u: URL | string) => { fetched++; return pages(u) }) as typeof fetch, now })).rejects.toThrow('source changed')
+    expect(fetched).toBe(2)
+  })
+  it('does not call the failure callback for a clean listing', async () => {
+    const failures: unknown[] = []
+    await assertCatalogReview(listing, { reviews: [approved()], fetcher, now, onSourceDrift: () => {}, onSourceFailure: (f) => failures.push(f) })
+    expect(failures).toEqual([])
+  })
+})
+
+describe('normalize decodes HTML entities', () => {
+  it('turns named and numeric entities into the characters a reader sees', () => {
+    expect(normalize('<p>Fish &amp; Chips&nbsp;&#39;x&#39; &quot;y&quot; &apos;z&apos; &#x27;w&#x27; &lt;b&gt; &#8217;</p>')).toBe("Fish & Chips 'x' \"y\" 'z' 'w' <b> \u2019")
+  })
+  it('decodes once, so a double-escaped entity stays one level escaped', () => {
+    expect(normalize('&amp;amp; &amp;#39;')).toBe('&amp; &#39;')
+  })
+  it('matches a quote written with an apostrophe against a page that holds an entity', async () => {
+    const page = '<main>Concord&#39;s MCP server &amp; its tools wait for approval.</main>'
+    const review = approved(); review.sources[0].quote = "Concord's MCP server & its tools wait for approval."; review.sources[0].sha256 = sourceFingerprint(page)
+    await expect(assertCatalogReview(listing, { reviews: [review], fetcher: async () => new Response(page), now })).resolves.toBeUndefined()
+  })
+  it('leaves every recorded source fingerprint unchanged: the hash still uses the old, non-decoding text', () => {
+    const page = '<p>A &amp; B&#39;s   page</p>'
+    expect(sourceFingerprint(page)).toBe(createHash('sha256').update('A &amp; B&#39;s page').digest('hex'))
+  })
+  it('ignores an entity that decodes to a tag, so decoded text is never re-read as markup', () => {
+    expect(normalize('x &lt;script&gt;alert(1)&lt;/script&gt; y')).toBe('x <script>alert(1)</script> y')
   })
 })
