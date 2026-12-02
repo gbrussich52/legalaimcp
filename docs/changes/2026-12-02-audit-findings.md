@@ -4,7 +4,7 @@ Claude Sonnet 5.5, 2026-12-02. Prepared, not shipped: nothing is pushed, merged,
 
 Why: the source audit of 2026-12-02 (21:54Z) listed 10 findings. A first reader proposed fixes. A second reader (this change) fetched every source again with curl on 2026-12-02, checked each file was whole, and re-ran the gate's text rule on it. Every first-reader finding held. No finding was overturned. Concord is held for the owner (see below).
 
-The database rows change through `apply.sql`, which is not in this repo. It sits in `docs/ops/fanout-runs/legalaimcp-intake-2026-11-22/workdir/audit-findings-2026-12-02/` of the project-claude repo. Apply touches 3 listing rows and 3 review ledger rows (6 updates).
+The database rows change through `apply.sql`, which is not in this repo. It sits in `docs/ops/fanout-runs/legalaimcp-intake-2026-11-22/workdir/audit-findings-2026-12-02/` of the project-claude repo. Apply touches 4 listing rows and 4 review ledger rows (8 updates, each guarded to exactly one row).
 
 ## Per listing
 
@@ -39,6 +39,11 @@ Each new text states only what the vendor page says today. The listing keeps its
   - New quotes: "Your data is stored in Switzerland." and (new fifth source, same page) "Short dictations are transcribed in the EU by default; one setting keeps them in Switzerland."
   - The page also says AI processing is in Switzerland by default or the EU by workspace setting. The listing does not claim where AI processing runs, so that was left out.
 
+- **merit-ukrainian-law-registers, pricing_details** (added after the first pass, confirmed). Source `https://merit.legal/mcp`, re-fetched 2026-12-02. The vendor sentence: "Це ціна запуску для оплат до 31.12.2026 включно, потім від 990 грн." ("This is the launch price for payments through 31.12.2026 inclusive, then from 990 UAH.")
+  - Old: "7-day Start trial for 1 UAH, then from 790 UAH per 4 weeks (launch price for payments before 31 December 2026, from 990 UAH after). The vendor says auto-renewal can be switched off in the account."
+  - New: "7-day Start trial for 1 UAH, then from 790 UAH per 4 weeks (launch price for payments through 31 December 2026, from 990 UAH after). The vendor says auto-renewal can be switched off in the account."
+  - Only the word "before" became "through". The price quote now spans both sentences: "Після пробного тижня план коштує від 790 грн за 4 тижні. Це ціна запуску для оплат до 31.12.2026 включно, потім від 990 грн." The listing fingerprint moves 1e99eea156c2 to 36b578547eac.
+
 New listing fingerprints (first 12 characters): gleanmark 7f1c982320fa to b0374b7f2380; venley 0a71204b0bbe to 7d063fa355d6; whisperit 7341934f35af to 7a8233a7294a. The `listing_sha256` and claims in `lib/catalog-reviews.json` and in the database ledger move together; apply fails if either side differs from what was read today.
 
 ### Concord (held: needs owner decision, nothing changed)
@@ -65,7 +70,7 @@ Until the owner picks, the audit keeps reporting Concord. That finding is correc
 - **taiwan-legal-rag** (confirmed). Same cause, same fix. Record untouched.
 - **imanage-work** (confirmed, not reproduced). Both quotes are on both pages. Both pages answered HTTP 200 to curl today. The timeout cannot be reproduced. The new audit message names the URL and the cause when a fetch fails, so the next failure says which page stalled.
 
-Note for the owner, not changed: Merit's page says the launch price runs "до 31.12.2026 включно" (through 31 December 2026, inclusive). The listing says "before 31 December 2026". That is one day off. It is a claim change, so it is not in this batch.
+The Merit launch-price date was one day off and is now fixed in this batch (see group B).
 
 ## Code changes
 

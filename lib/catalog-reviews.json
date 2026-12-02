@@ -2017,10 +2017,10 @@
           "url": "https://merit.legal/mcp",
           "kind": "vendor",
           "sha256": "b3b8f7ccfc1aeac03c58269317161d6d69669441f5d9ac8ff9b66759becc5b0b",
-          "quote": "Після пробного тижня план коштує від 790 грн за 4 тижні."
+          "quote": "Після пробного тижня план коштує від 790 грн за 4 тижні. Це ціна запуску для оплат до 31.12.2026 включно, потім від 990 грн."
         }
       ],
-      "listing_sha256": "1e99eea156c2b7a60b115f546c01edfb267daa24ed3911cccaaf193d3fe2809a",
+      "listing_sha256": "36b578547eac5ec1b12c24561944f3a768a486dafa3e22b74cc9043eab75dfc6",
       "claims": {
         "slug": "merit-ukrainian-law-registers",
         "name": "Merit - Ukrainian Law & Registers",
@@ -2031,7 +2031,7 @@
         "mcp_repo_url": "https://law.merit.legal/mcp",
         "mcp_install_command": null,
         "pricing_model": "paid",
-        "pricing_details": "7-day Start trial for 1 UAH, then from 790 UAH per 4 weeks (launch price for payments before 31 December 2026, from 990 UAH after). The vendor says auto-renewal can be switched off in the account.",
+        "pricing_details": "7-day Start trial for 1 UAH, then from 790 UAH per 4 weeks (launch price for payments through 31 December 2026, from 990 UAH after). The vendor says auto-renewal can be switched off in the account.",
         "tags": [
           "ukraine",
           "legal research",
