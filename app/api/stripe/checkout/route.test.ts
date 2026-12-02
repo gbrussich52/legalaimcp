@@ -84,3 +84,12 @@ it('refuses a second purchase during an active paid term with 409', async () => 
   expect(await res.json()).toEqual({ error: 'This listing already has a paid placement. You can renew after it ends.' })
   expect(create).not.toHaveBeenCalled()
 })
+
+// Claude Sonnet 5.5, 2026-12-02: the shared Stripe account is branded NYClaw; the page must say LegalAIMCP.
+it('sets the Checkout display name to LegalAIMCP', async () => {
+  row = { id: 'l1', slug: 'acme', name: 'Acme', status: 'published', featured: false, featured_until: null }
+  expect((await POST(req())).status).toBe(200)
+  expect(create).toHaveBeenCalledWith(
+    expect.objectContaining({ branding_settings: { display_name: 'LegalAIMCP' } }),
+  )
+})
