@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-27",
+  "generated_at": "2026-12-02",
   "records": {
     "ailex-v2": {
       "slug": "ailex-v2",
@@ -698,14 +698,16 @@
     },
     "concord-contract-intelligence": {
       "slug": "concord-contract-intelligence",
-      "checked_at": "2026-11-23",
-      "level": "pass",
-      "reasons": [],
+      "checked_at": "2026-12-02",
+      "level": "watch",
+      "reasons": [
+        "the MCP handshake could not be checked"
+      ],
       "checks": [
         {
           "id": "site",
           "result": "pass",
-          "observed": "The site answered HTTP 200 at www.concord.app.",
+          "observed": "The site answered HTTP 200 at concord.app.",
           "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://www.concord.app/",
           "public": true
         },
@@ -733,9 +735,9 @@
         },
         {
           "id": "mcp_endpoint",
-          "result": "not_applicable",
-          "observed": "The listing names no remote MCP address.",
-          "how_to_repeat": "See the listing page.",
+          "result": "unknown",
+          "observed": "https://app.concord.app/mcp answered HTTP 403 to the handshake, which this check cannot read as an MCP answer.",
+          "how_to_repeat": "curl -s -X POST 'https://app.concord.app/mcp' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"listing-review\",\"version\":\"1.0\"}}}'",
           "public": true
         },
         {

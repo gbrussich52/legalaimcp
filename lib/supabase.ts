@@ -26,7 +26,9 @@ export const SUPABASE_SCHEMA = 'legalaimcp'
 // (docs/changes/2026-11-30-pull-court-rules-voicefleet.md), so cached reads drop both listings once the rows are 'rejected'.
 // Claude Sonnet 5.5, 2026-12-02: bumped from '2026-11-30-pull-1' for the audit findings batch (docs/changes/2026-12-02-audit-findings.md),
 // so cached catalog reads refresh once three listing rows (GleanMark, Venley MCP, Whisperit) carry the corrected claims.
-export const CATALOG_CACHE_REVISION = '2026-12-02-audit-1'
+// Claude Sonnet 5.5, 2026-12-02: bumped from '2026-12-02-audit-1' for the Concord cut (docs/changes/2026-12-02-concord-cut.md),
+// so cached catalog reads refresh once the Concord listing row carries the shorter description.
+export const CATALOG_CACHE_REVISION = '2026-12-02-concord-1'
 
 export function createSchemaClient(
   url: string,
