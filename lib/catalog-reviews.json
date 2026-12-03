@@ -638,14 +638,14 @@
           "quote": "Connect the AI assistant you already use to concord.app's MCP server."
         }
       ],
-      "listing_sha256": "6fde1ef08ee4ff097eda6a05a20ca3806bf9ddb6295bbaba88ad0ccd96aee1e6",
+      "listing_sha256": "b299aa77f2b408a7285f4c5b72ce0ccc6fbeddb2855dfca552a24429f6132d91",
       "claims": {
         "slug": "concord-contract-intelligence",
         "name": "Concord",
         "tagline": "AI-assisted contract management, review and lifecycle workflows.",
         "description": "Concord is a contract-management platform. Its product site describes AI-assisted contract review, reporting, intake, collaboration and e-signature. The vendor documents an MCP server for AI assistants, but our one handshake request was refused and we did not sign in, so we ran no tool and did not verify it. Feature availability and connected services should be confirmed with Concord for your account. Documentation reviewed; no customer integration or contract output was tested.",
         "category": "document_processing",
-        "external_url": "https://www.concord.app/",
+        "external_url": "https://concord.app/",
         "mcp_repo_url": null,
         "mcp_install_command": null,
         "pricing_model": "contact",
@@ -657,7 +657,7 @@
           "collaboration"
         ],
         "creator_name": "Concord",
-        "creator_url": "https://www.concord.app/",
+        "creator_url": "https://concord.app/",
         "logo_url": null,
         "firm_size_fit": []
       }
