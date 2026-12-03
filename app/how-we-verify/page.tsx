@@ -1,3 +1,4 @@
+// Claude Fable 5.2, 2026-12-02: Hallmark pass leftovers found in the preview check: sentence-case labels, no trailing arrow on links.
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { FAQJsonLd } from '../components/JsonLd'
@@ -18,7 +19,7 @@ const h2 = 'font-display text-2xl font-bold text-navy scroll-mt-24'
 const link = 'text-gold-text underline'
 const code = 'block bg-slate-100 rounded px-3 py-2 mt-1 font-mono text-xs text-charcoal whitespace-pre-wrap break-all select-all'
 // On a phone each table row becomes a stacked card; the data-label on each cell prints its column name.
-const cell = 'block md:table-cell px-0 md:px-3 py-1 md:py-3 align-top before:block before:text-xs before:font-semibold before:uppercase before:tracking-wide before:text-navy before:content-[attr(data-label)] md:before:hidden'
+const cell = 'block md:table-cell px-0 md:px-3 py-1 md:py-3 align-top before:block before:text-xs before:font-semibold before:text-navy before:content-[attr(data-label)] md:before:hidden'
 
 export default function HowWeVerifyPage() {
   const rows = [...CHECK_METHODS, { id: 'operator', ...OPERATOR_METHOD }]
@@ -108,7 +109,7 @@ export default function HowWeVerifyPage() {
             </dl>
           </section>
 
-          <p><Link href="/servers" className="font-sans font-semibold text-gold-text hover:underline">Browse the directory →</Link></p>
+          <p><Link href="/servers" className="font-sans font-semibold text-gold-text hover:underline">Browse the directory</Link></p>
         </div>
       </div>
     </main>

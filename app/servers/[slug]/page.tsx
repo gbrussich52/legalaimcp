@@ -238,7 +238,7 @@ export default async function ListingDetailPage({
             className="flex items-center justify-between gap-4 rounded-lg border border-gold/40 bg-gold/5 px-5 py-4 transition-colors hover:border-gold"
           >
             <span>
-              <span className="block font-sans text-xs font-bold uppercase tracking-widest text-gold-text">
+              <span className="block font-sans text-xs font-bold text-gold-text">
                 Setup guide
               </span>
               <span className="block font-body text-charcoal mt-1">
@@ -260,7 +260,7 @@ export default async function ListingDetailPage({
             {/* Claude, 2026-11-26: an endpoint URL prints as text to copy; linking it gave visitors and crawlers a 4XX. */}
             {listing.mcp_repo_url && isMcpEndpointUrl(listing.mcp_repo_url) && (
               <div>
-                <p className="text-xs text-charcoal/80 font-sans mb-1 uppercase tracking-wide">
+                <p className="text-xs text-charcoal/80 font-sans mb-1">
                   MCP Server URL
                 </p>
                 <code className="block bg-slate-100 rounded px-3 py-2 font-mono text-sm text-charcoal break-all">
@@ -271,7 +271,7 @@ export default async function ListingDetailPage({
             )}
             {listing.mcp_repo_url && !isMcpEndpointUrl(listing.mcp_repo_url) && (
               <div>
-                <p className="text-xs text-charcoal/80 font-sans mb-1 uppercase tracking-wide">
+                <p className="text-xs text-charcoal/80 font-sans mb-1">
                   {/* Claude Sonnet 5.5, 2026-11-23: a live endpoint is not a repository; label it by what the URL is. */}
                   {mcpUrlLabel(listing.mcp_repo_url)}
                 </p>
@@ -287,7 +287,7 @@ export default async function ListingDetailPage({
             )}
             {listing.mcp_install_command && (
               <div>
-                <p className="text-xs text-charcoal/80 font-sans mb-1 uppercase tracking-wide">
+                <p className="text-xs text-charcoal/80 font-sans mb-1">
                   Install Command
                 </p>
                 <code className="block bg-slate-100 rounded px-3 py-2 font-mono text-sm text-charcoal break-all">

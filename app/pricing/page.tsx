@@ -77,7 +77,7 @@ export default async function PricingPage() {
 
   return (
     <main className="max-w-3xl mx-auto px-4 py-16">
-      <p className="font-sans text-xs font-bold uppercase tracking-widest text-gold-text mb-2">
+      <p className="font-sans text-xs font-bold text-gold-text mb-2">
         Featured placements
       </p>
       <h1 className="font-display text-4xl font-bold text-navy mb-4">
@@ -91,7 +91,7 @@ export default async function PricingPage() {
       </p>
 
       <div className="rounded-2xl border border-gold/40 bg-gold/5 p-8 mb-10">
-        <p className="font-sans text-sm font-semibold text-gold-text uppercase tracking-wide mb-2">
+        <p className="font-sans text-sm font-semibold text-gold-text mb-2">
           {FEATURED_DURATION_DAYS}-day Featured bump
         </p>
         <p className="font-display text-5xl font-bold text-navy mb-2">

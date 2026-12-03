@@ -1,3 +1,4 @@
+// Claude Fable 5.2, 2026-12-02: Hallmark pass leftovers found in the preview check: sentence-case labels, no trailing arrow on links.
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BreadcrumbJsonLd, FAQJsonLd } from '@/app/components/JsonLd'
@@ -49,7 +50,7 @@ export default function Guide() {
       <FAQJsonLd faqs={IMANAGE_GUIDE_FAQS} />
       <div className="max-w-content mx-auto">
         <nav aria-label="Breadcrumb" className="text-sm font-body text-charcoal/80 mb-8"><Link href="/" className="underline">Home</Link> / <Link href="/servers" className="underline">Browse tools</Link> / Connect Claude to iManage Work</nav>
-        <p className="font-sans text-xs font-bold uppercase tracking-widest text-gold-text">Source-backed setup reference</p>
+        <p className="font-sans text-xs font-bold text-gold-text">Source-backed setup reference</p>
         <h1 className="font-display text-4xl font-bold text-navy mt-3">{H1}</h1>
         <p className="font-body text-lg text-charcoal/80 leading-relaxed mt-4">{IMANAGE_GUIDE_LEAD}</p>
         <p className="font-body text-sm text-charcoal/80 mt-3">From iManage’s own help pages, read {IMANAGE_GUIDE_CHECKED}. We have not connected a firm account ourselves. LegalAIMCP is a directory, not iManage, and this is not legal advice.</p>

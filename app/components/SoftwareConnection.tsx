@@ -1,3 +1,4 @@
+// Claude Fable 5.2, 2026-12-02: Hallmark pass leftovers found in the preview check: sentence-case labels, no trailing arrow on links.
 import Link from 'next/link'
 import { SOFTWARE_CONNECTIONS, getSoftwareConnection } from '@/lib/connections'
 import { FAQJsonLd } from './JsonLd'
@@ -17,7 +18,7 @@ export function SoftwareConnectionDetails({ slug }: { slug: string }) {
   return (
     <section className="mb-10 overflow-hidden rounded-xl border border-slate-200" aria-labelledby="connection-heading">
       <div className="bg-navy p-6 text-white">
-        <p className="font-sans text-xs uppercase tracking-widest text-slate-300">{kindLabel[connection.kind]}</p>
+        <p className="font-sans text-xs text-slate-300">{kindLabel[connection.kind]}</p>
         <h2 id="connection-heading" className="scroll-mt-24 font-display text-2xl mt-2">Connect {connection.serverName ?? connection.name} to your AI assistant</h2>
         <p className="font-body text-slate-200 mt-3">{connection.workflow}</p>
       </div>
@@ -37,7 +38,7 @@ export function SoftwareConnectionDetails({ slug }: { slug: string }) {
           labeled as a different product. Source and check date are shown with it. */}
       {connection.vendorConnector && (
         <div className="border-t border-slate-200 p-6 font-body text-sm leading-relaxed" aria-labelledby="vendor-connector-heading">
-          <p className="font-sans text-xs uppercase tracking-widest text-gold-text">Vendor / publisher documented</p>
+          <p className="font-sans text-xs text-gold-text">Vendor / publisher documented</p>
           <h3 id="vendor-connector-heading" className="font-display text-xl text-navy mt-2">{connection.vendorConnector.name}</h3>
           <p className="text-charcoal/80 mt-2">{connection.vendorConnector.summary}</p>
           <p className="text-charcoal/80 mt-3"><span className="font-semibold text-navy">Before you connect: </span>{connection.vendorConnector.requirements}</p>
@@ -59,13 +60,13 @@ export function SoftwareConnectionDetails({ slug }: { slug: string }) {
 export function SoftwareConnectionShortlist() {
   return (
     <section id="connections" aria-labelledby="connections-heading" className="scroll-mt-24 mb-10 rounded-2xl border border-slate-200 bg-slate-50 p-5 sm:p-8">
-      <p className="font-sans text-xs font-bold uppercase tracking-widest text-gold-text">Software connections</p>
+      <p className="font-sans text-xs font-bold text-gold-text">Software connections</p>
       <h2 id="connections-heading" className="font-display text-2xl font-bold text-navy mt-2">Start with a documented setup path</h2>
       <p className="font-body text-sm text-charcoal/80 mt-3 max-w-3xl">Choose the software you use to see requirements, permissions and source documentation. These are reviewed setup references, not security audits or proof that your account is connected.</p>
       <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 mt-6">
         {SOFTWARE_CONNECTIONS.map(connection => (
           <Link key={connection.name} href={`/servers/${connection.slugs[0]}#connection-heading`} className="rounded-xl border border-slate-200 bg-white p-4 hover:border-navy/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-navy">
-            <span className="block font-sans font-semibold text-navy">{connection.name} →</span>
+            <span className="block font-sans font-semibold text-navy">{connection.name}</span>
             <span className="block text-xs text-gold-text mt-2">{kindLabel[connection.kind]}</span>
             <span className="block font-body text-sm text-charcoal/80 mt-2">{connection.workflow}</span>
           </Link>
