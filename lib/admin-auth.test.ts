@@ -30,12 +30,17 @@ function useJar(jar: ReturnType<typeof makeJar>) {
   return jar
 }
 
+const SECRET = 'test-session-secret-0123456789abcdef0123456789abcdef'
+
 beforeEach(() => {
   vi.stubEnv('ADMIN_PASSWORD', 'correct-horse-battery')
+  vi.stubEnv('ADMIN_SESSION_SECRET', SECRET)
+  vi.spyOn(console, 'error').mockImplementation(() => {})
 })
 
 afterEach(() => {
   vi.unstubAllEnvs()
+  vi.restoreAllMocks()
   vi.clearAllMocks()
 })
 
@@ -65,6 +70,28 @@ describe('adminLogin', () => {
     expect(jar.setCalls).toHaveLength(0)
   })
 
+  it('fails closed in production when ADMIN_SESSION_SECRET is unset (no cookie, no login)', async () => {
+    vi.stubEnv('NODE_ENV', 'production')
+    vi.stubEnv('ADMIN_SESSION_SECRET', '')
+    const jar = useJar(makeJar())
+    await expect(adminLogin('correct-horse-battery')).resolves.toBe(false)
+    expect(jar.setCalls).toHaveLength(0)
+  })
+
+  it('fails closed when ADMIN_SESSION_SECRET is shorter than 32 bytes, even outside production', async () => {
+    vi.stubEnv('ADMIN_SESSION_SECRET', 'too-short')
+    const jar = useJar(makeJar())
+    await expect(adminLogin('correct-horse-battery')).resolves.toBe(false)
+    expect(jar.setCalls).toHaveLength(0)
+  })
+
+  it('works without ADMIN_SESSION_SECRET outside production (random per-process dev secret)', async () => {
+    vi.stubEnv('ADMIN_SESSION_SECRET', '')
+    useJar(makeJar())
+    await expect(adminLogin('correct-horse-battery')).resolves.toBe(true)
+    await expect(isAdminAuthenticated()).resolves.toBe(true)
+  })
+
   it('rejects injection-shaped passwords without throwing', async () => {
     const jar = useJar(makeJar())
     await expect(adminLogin("' OR 1=1 --")).resolves.toBe(false)
@@ -87,10 +114,32 @@ describe('isAdminAuthenticated', () => {
     await expect(isAdminAuthenticated()).resolves.toBe(false)
   })
 
-  it('returns false once ADMIN_PASSWORD is rotated', async () => {
+  it('returns false once ADMIN_SESSION_SECRET is rotated', async () => {
+    useJar(makeJar())
+    await adminLogin('correct-horse-battery')
+    vi.stubEnv('ADMIN_SESSION_SECRET', 'a-brand-new-session-secret-0123456789abcdef')
+    await expect(isAdminAuthenticated()).resolves.toBe(false)
+  })
+
+  it('a password change alone no longer ends sessions; the session key is independent of the password', async () => {
     useJar(makeJar())
     await adminLogin('correct-horse-battery')
     vi.stubEnv('ADMIN_PASSWORD', 'a-brand-new-password')
+    await expect(isAdminAuthenticated()).resolves.toBe(true)
+  })
+
+  it('returns false in production when ADMIN_SESSION_SECRET is unset, even for a token that was valid', async () => {
+    useJar(makeJar())
+    await adminLogin('correct-horse-battery')
+    vi.stubEnv('NODE_ENV', 'production')
+    vi.stubEnv('ADMIN_SESSION_SECRET', '')
+    await expect(isAdminAuthenticated()).resolves.toBe(false)
+  })
+
+  it('returns false when ADMIN_PASSWORD is not configured, even with a valid token', async () => {
+    useJar(makeJar())
+    await adminLogin('correct-horse-battery')
+    vi.stubEnv('ADMIN_PASSWORD', '')
     await expect(isAdminAuthenticated()).resolves.toBe(false)
   })
 
