@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { getPostBySlug, getAllSlugs } from '@/lib/blog'
 import { SITE_URL } from '@/lib/constants'
 import { LeadGenCTA } from '../../components/LeadGenCTA'
-import { FAQJsonLd } from '../../components/JsonLd'
+import { ArticleJsonLd, FAQJsonLd } from '../../components/JsonLd'
 
 async function buildMetadata({
   params,
@@ -49,6 +49,9 @@ export default async function BlogPostPage({
 
   return (
     <main className="section-padding">
+      {/* Claude Sonnet 5.5, 2026-12-03: Article schema for every post (Ahrefs 12/03: 6 posts missing it). Dates are the post's own
+          date and updatedDate from lib/blog.ts, the same values the page and og tags already show. */}
+      <ArticleJsonLd headline={post.title} description={post.description} path={`/blog/${post.slug}`} datePublished={post.date} dateModified={post.updatedDate ?? post.date} />
       <div className="max-w-content mx-auto">
         {/* Breadcrumb */}
         <nav className="text-sm font-body text-charcoal/80 mb-8">
