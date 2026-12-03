@@ -1,3 +1,4 @@
+// Claude Fable 5.2, 2026-12-02: Hallmark pass leftovers found in the preview check: sentence-case labels, no trailing arrow on links.
 import Link from 'next/link'
 import { SOFTWARE_CONNECTIONS, getSoftwareConnection } from '@/lib/connections'
 import { FAQJsonLd } from './JsonLd'
@@ -37,7 +38,7 @@ export function SoftwareConnectionDetails({ slug }: { slug: string }) {
           labeled as a different product. Source and check date are shown with it. */}
       {connection.vendorConnector && (
         <div className="border-t border-slate-200 p-6 font-body text-sm leading-relaxed" aria-labelledby="vendor-connector-heading">
-          <p className="font-sans text-xs uppercase tracking-widest text-gold-text">Vendor / publisher documented</p>
+          <p className="font-sans text-xs text-gold-text">Vendor / publisher documented</p>
           <h3 id="vendor-connector-heading" className="font-display text-xl text-navy mt-2">{connection.vendorConnector.name}</h3>
           <p className="text-charcoal/80 mt-2">{connection.vendorConnector.summary}</p>
           <p className="text-charcoal/80 mt-3"><span className="font-semibold text-navy">Before you connect: </span>{connection.vendorConnector.requirements}</p>

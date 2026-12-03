@@ -1,3 +1,4 @@
+// Claude Fable 5.2, 2026-12-02: Hallmark pass leftovers found in the preview check: sentence-case labels, no trailing arrow on links.
 'use client'
 
 import { useActionState } from 'react'
@@ -65,7 +66,7 @@ export function ChecklistOptin({ source = 'homepage_checklist', variant = 'hero'
         </div>
         <div>
           <p className="font-sans text-xs font-bold text-gold-text">
-            Free Checklist
+            Free checklist
           </p>
           <h3 className="font-display text-2xl font-bold text-navy mt-1 leading-tight">
             10 questions to ask before adopting any AI tool at your firm.

@@ -1,3 +1,4 @@
+// Claude Fable 5.2, 2026-12-02: Hallmark pass leftovers found in the preview check: sentence-case labels, no trailing arrow on links.
 'use client'
 
 import { useMemo, useState } from 'react'
@@ -59,7 +60,7 @@ export function PricingCheckoutPicker({
       {listings.length === 0 ? (
         <div>
           <Link href="/servers" className="btn-primary inline-flex">
-            Pick a published listing →
+            Pick a published listing
           </Link>
         </div>
       ) : (
@@ -68,7 +69,7 @@ export function PricingCheckoutPicker({
             <div>
               <label
                 htmlFor="pricing-listing-search"
-                className="block font-sans text-xs font-semibold uppercase tracking-wide text-navy mb-1"
+                className="block font-sans text-xs font-semibold text-navy mb-1"
               >
                 Find your listing
               </label>
@@ -88,7 +89,7 @@ export function PricingCheckoutPicker({
             <div>
               <label
                 htmlFor="pricing-listing-select"
-                className="block font-sans text-xs font-semibold uppercase tracking-wide text-navy mb-1"
+                className="block font-sans text-xs font-semibold text-navy mb-1"
               >
                 Published listing
               </label>
@@ -159,7 +160,7 @@ export function PricingCheckoutPicker({
         <p>
           Not listed yet?{' '}
           <Link href="/submit" className="text-gold-text font-semibold hover:underline">
-            Submit your tool free →
+            Submit your tool free
           </Link>
         </p>
       </div>
