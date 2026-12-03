@@ -708,7 +708,7 @@
           "id": "site",
           "result": "pass",
           "observed": "The site answered HTTP 200 at concord.app.",
-          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://www.concord.app/",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://concord.app/",
           "public": true
         },
         {
@@ -729,8 +729,8 @@
         {
           "id": "security_resolver",
           "result": "pass",
-          "observed": "www.concord.app resolves on both the plain and the security resolver.",
-          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=www.concord.app&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=www.concord.app&type=A'",
+          "observed": "concord.app resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=concord.app&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=concord.app&type=A'",
           "public": false
         },
         {
