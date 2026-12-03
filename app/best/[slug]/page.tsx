@@ -1,10 +1,12 @@
+import { fitTitle, fitDescription, FILLER, withSocial } from '@/lib/seo-meta'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import { RoundupItem } from '../../components/RoundupItem'
 import { LeadGenCTA } from '../../components/LeadGenCTA'
-import { ItemListJsonLd, BreadcrumbJsonLd } from '../../components/JsonLd'
+import { CategoryFocusSections } from '../../components/CategoryFocusSections'
+import { ItemListJsonLd, BreadcrumbJsonLd, RoundupArticleJsonLd } from '../../components/JsonLd'
 import { LISTING_CARD_COLUMNS, type ListingCardData } from '@/lib/types'
 import { SITE_URL } from '@/lib/constants'
 import { CATEGORY_CONTENT } from '@/lib/category-content'
@@ -34,7 +36,15 @@ function categorySlugFromParam(param: string): string | null {
   return CATEGORY_CONTENT[categorySlug] ? categorySlug : null
 }
 
-export async function generateMetadata({
+function roundupDescription(mcpRoundupTitle: string): string {
+  const topic = mcpRoundupTitle.replace(/^Best /, '')
+  return fitDescription(
+    `Compare ${topic} and AI assistant tools in directory order, with pricing, source links and documented MCP setup.`,
+    FILLER.best,
+  )
+}
+
+async function buildMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>
@@ -44,11 +54,12 @@ export async function generateMetadata({
   if (!categorySlug) return { title: 'Not Found' }
 
   const content = CATEGORY_CONTENT[categorySlug]
-  const title = `Best ${content.headline} — Ranked`
-  const description = `The top-ranked ${content.headline.toLowerCase()} in our directory, with pricing and MCP install details for each.`
+  // 2026-11-29: own MCP server roundup intent cleanly so /best/[slug]-mcp-servers does not duplicate /categories/[slug].
+  const title = content.mcpRoundupTitle
+  const description = roundupDescription(title)
 
   return {
-    title,
+    title: fitTitle(title),
     description,
     alternates: { canonical: `${SITE_URL}/best/${slug}` },
     openGraph: { title, description, type: 'article' },
@@ -81,16 +92,25 @@ export default async function BestCategoryPage({
     .eq('status', 'published')
     .eq('category', categoryEnum)
     .order('verified', { ascending: false })
+    // Claude Sonnet 5.5, 2026-11-22: paid placements before editorial picks.
     .order('featured', { ascending: false })
+    .order('featured_until', { ascending: false, nullsFirst: false })
     .order('name', { ascending: true })
     .limit(ROUNDUP_SIZE)
 
   const listings: ListingCardData[] = data ?? []
 
-  const pageTitle = `Best ${content.headline}`
+  const pageTitle = content.mcpRoundupTitle
+  const pageDescription = roundupDescription(pageTitle)
 
   return (
     <>
+      {/* Claude Sonnet 5.5, 2026-11-19: Article schema next to the existing ItemList (Ahrefs: Article schema missing) */}
+      <RoundupArticleJsonLd
+        headline={pageTitle}
+        description={pageDescription}
+        path={`/best/${slug}`}
+      />
       <ItemListJsonLd listings={listings} name={pageTitle} />
       <BreadcrumbJsonLd
         items={[
@@ -119,14 +139,29 @@ export default async function BestCategoryPage({
         {/* Header */}
         <div className="mb-10 max-w-3xl">
           <p className="font-sans text-xs font-bold text-gold-text mb-3">
-            Ranked
+            {/* Claude Sonnet 5.5, 2026-11-12: was "Ranked"; the order is not a performance ranking. */}
+            Directory order
           </p>
           <h1 className="font-display text-4xl font-bold text-navy leading-tight">{pageTitle}</h1>
+          {/* Claude Sonnet 5.5, 2026-11-12: answer-first lead per category, then the ordering rule.
+              Ordering matches the query below: listings whose links passed an automated check,
+              then Featured, then name. It is not a performance ranking. */}
+          {content.bestLead && (
+            <p className="font-body text-lg text-charcoal/75 mt-4 leading-relaxed">{content.bestLead}</p>
+          )}
+          {content.bestAlso && (
+            <p className="font-body text-charcoal/75 mt-3">
+              <Link href={content.bestAlso.href} className="text-gold-text font-semibold hover:underline">
+                {content.bestAlso.label}
+              </Link>
+            </p>
+          )}
           <p className="font-body text-lg text-charcoal/75 mt-4 leading-relaxed">
-            The top-ranked tools in this category from our directory, ordered
-            by verification status and featured placement. For the full
-            buyer&apos;s guide — what this category covers, what to check
-            before you buy, and answers to common questions — see the{' '}
+            Order: listings whose links passed an automated check come first,
+            then Featured listings (paid placements can affect position), then
+            name. This is not a performance ranking. For the full
+            buyer&apos;s guide, including what this category covers, what to
+            check before you buy and answers to common questions, see the{' '}
             <Link
               href={`/categories/${categorySlug}`}
               className="text-gold-text font-semibold hover:underline"
@@ -153,6 +188,10 @@ export default async function BestCategoryPage({
           </p>
         )}
 
+        {/* Claude Fable 5.2, 2026-11-15: related listings from other categories, same sections as the
+            category guide. They sit below the roundup and outside its ItemList on purpose. */}
+        <CategoryFocusSections categorySlug={categorySlug} className="mt-14 max-w-3xl" />
+
         {/* Cross-link back to the flagship roundup and every other category */}
         <section className="mt-14 border-t border-slate-200 pt-10">
           <h2 className="font-sans text-xs font-bold text-gold-text mb-4">
@@ -173,7 +212,7 @@ export default async function BestCategoryPage({
                   href={`/best/${s}${ROUNDUP_SUFFIX}`}
                   className="font-body text-sm border border-slate-200 rounded-full px-4 py-2 text-charcoal hover:border-navy/30 hover:text-navy transition-colors"
                 >
-                  {c.headline}
+                  {c.mcpRoundupTitle}
                 </Link>
               ))}
           </div>
@@ -186,4 +225,9 @@ export default async function BestCategoryPage({
       </main>
     </>
   )
+}
+
+// Claude Sonnet 5.5, 2026-11-16: og:url and og:image follow this page's own canonical (see withSocial).
+export async function generateMetadata(...args: Parameters<typeof buildMetadata>): Promise<Metadata> {
+  return withSocial(await buildMetadata(...args))
 }

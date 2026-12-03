@@ -4,12 +4,15 @@ vi.mock('next/cache', () => ({ revalidatePath: vi.fn() }))
 vi.mock('next/headers', () => ({ headers: vi.fn() }))
 vi.mock('@/lib/admin-auth', () => ({ isAdminAuthenticated: vi.fn() }))
 vi.mock('@/lib/supabase-admin', () => ({ getAdminClient: vi.fn() }))
+// Claude Opus 5.5, 2026-11-22: keep the real generateSlug (moved into this module) while mocking the gate.
+vi.mock('@/lib/catalog-review', async (importOriginal) => ({ ...(await importOriginal<typeof import('@/lib/catalog-review')>()), assertCatalogReview: vi.fn(), storeCatalogReview: vi.fn() }))
 
 import { revalidatePath } from 'next/cache'
 import { headers } from 'next/headers'
 import { isAdminAuthenticated } from '@/lib/admin-auth'
 import { getAdminClient } from '@/lib/supabase-admin'
-import { updateListingStatus, deleteListing, approveSubmission } from './actions'
+import { assertCatalogReview, storeCatalogReview } from '@/lib/catalog-review'
+import { updateListingStatus, deleteListing, approveSubmission, rejectSubmission } from './actions'
 
 type AnyRecord = Record<string, unknown>
 
@@ -29,7 +32,7 @@ const SAME_ORIGIN = {
  * Chainable fake of the supabase admin client covering the call shapes used
  * by app/admin/actions.ts. Captures insert/update payloads for assertions.
  */
-function makeDb(opts: { submission?: AnyRecord | null; slugTaken?: boolean; insertError?: { message: string } | null } = {}) {
+function makeDb(opts: { submission?: AnyRecord | null; listing?: AnyRecord; slugTaken?: boolean; insertError?: { message: string } | null } = {}) {
   const inserted: AnyRecord[] = []
   const updated: Array<{ table: string; payload: AnyRecord }> = []
 
@@ -40,7 +43,7 @@ function makeDb(opts: { submission?: AnyRecord | null; slugTaken?: boolean; inse
           single: async () =>
             table === 'submissions'
               ? { data: opts.submission ?? null, error: opts.submission ? null : { message: 'not found' } }
-              : { data: null, error: null },
+              : { data: opts.listing ?? null, error: null },
           maybeSingle: async () => ({ data: opts.slugTaken ? { slug: 'taken' } : null, error: null }),
         })),
       })),
@@ -72,6 +75,8 @@ beforeEach(() => {
   vi.clearAllMocks()
   mockHeaders(SAME_ORIGIN)
   vi.mocked(isAdminAuthenticated).mockResolvedValue(true)
+  vi.mocked(assertCatalogReview).mockResolvedValue(undefined)
+  vi.mocked(storeCatalogReview).mockResolvedValue(undefined)
 })
 
 describe('requireAdmin (via exported actions)', () => {
@@ -103,6 +108,22 @@ describe('requireAdmin (via exported actions)', () => {
 })
 
 describe('updateListingStatus', () => {
+  it('requires source evidence before republishing an existing listing', async () => {
+    const listing = { slug: 'deadlinewatch-mcp', name: 'DeadlineWatch MCP' }
+    const { updated } = makeDb({ listing })
+    const real = await vi.importActual<typeof import('@/lib/catalog-review')>('@/lib/catalog-review')
+    vi.mocked(assertCatalogReview).mockImplementation(candidate => real.assertCatalogReview(candidate))
+    await expect(updateListingStatus('id-1', 'published')).rejects.toThrow('misattribution')
+    expect(updated).toHaveLength(0)
+  })
+  it('runs the evidence gate on the fetched listing before allowing publication', async () => {
+    const listing = { slug: 'reviewed-tool', name: 'Reviewed Tool' }
+    const { updated } = makeDb({ listing })
+    await updateListingStatus('id-1', 'published')
+    expect(assertCatalogReview).toHaveBeenCalledWith(listing)
+    expect(storeCatalogReview).toHaveBeenCalledWith(expect.anything(), listing)
+    expect(updated).toEqual([{ table: 'listings', payload: { status: 'published' } }])
+  })
   it('updates with a valid status and revalidates', async () => {
     const { updated } = makeDb()
     await updateListingStatus('id-1', 'rejected')
@@ -130,6 +151,20 @@ describe('updateListingStatus', () => {
 })
 
 describe('approveSubmission', () => {
+  it('does not publish when the database approval cannot be staged', async () => {
+    const { inserted, updated } = makeDb({ submission: { id: 's1', listing_data: VALID_LISTING_DATA, submitter_name: 'Jane', status: 'pending' } })
+    vi.mocked(storeCatalogReview).mockRejectedValue(new Error('Could not stage approval'))
+    await expect(approveSubmission('s1')).rejects.toThrow('stage approval')
+    expect(inserted).toHaveLength(0)
+    expect(updated).toHaveLength(0)
+  })
+  it('does not publish or mark a submission approved when its capability review fails', async () => {
+    const { inserted, updated } = makeDb({ submission: { id: 's1', listing_data: VALID_LISTING_DATA, submitter_name: 'Jane', status: 'pending' } })
+    vi.mocked(assertCatalogReview).mockRejectedValue(new Error('Publication blocked: primary-source review required'))
+    await expect(approveSubmission('s1')).rejects.toThrow('primary-source review')
+    expect(inserted).toHaveLength(0)
+    expect(updated).toHaveLength(0)
+  })
   it('throws when the submission does not exist', async () => {
     makeDb({ submission: null })
     await expect(approveSubmission('missing-id')).rejects.toThrow('Submission not found')
@@ -147,6 +182,7 @@ describe('approveSubmission', () => {
     await approveSubmission('s1')
 
     expect(inserted).toHaveLength(1)
+    expect(assertCatalogReview).toHaveBeenCalledWith(inserted[0])
     expect(inserted[0]).toMatchObject({
       name: 'Cool Legal Tool',
       slug: 'cool-legal-tool',
@@ -237,5 +273,32 @@ describe('approveSubmission', () => {
       insertError: { message: 'duplicate key' },
     })
     await expect(approveSubmission('s1')).rejects.toThrow('Failed to create listing: duplicate key')
+  })
+})
+
+// Claude Sonnet 5.5, 2026-11-22: approve and reject must only act on pending rows, so a double click or a stale tab cannot republish or flip a decided submission.
+describe.each(['approved', 'rejected'])('submission already %s', (status) => {
+  it('approveSubmission refuses and writes nothing', async () => {
+    const { inserted, updated } = makeDb({ submission: { id: 's1', listing_data: VALID_LISTING_DATA, submitter_name: 'Jane', status } })
+    await expect(approveSubmission('s1')).rejects.toThrow('Submission is not pending')
+    expect(inserted).toHaveLength(0)
+    expect(updated).toHaveLength(0)
+  })
+  it('rejectSubmission refuses and writes nothing', async () => {
+    const { updated } = makeDb({ submission: { id: 's1', listing_data: VALID_LISTING_DATA, submitter_name: 'Jane', status } })
+    await expect(rejectSubmission('s1')).rejects.toThrow('Submission is not pending')
+    expect(updated).toHaveLength(0)
+  })
+})
+
+describe('rejectSubmission', () => {
+  it('rejects a pending submission with a note', async () => {
+    const { updated } = makeDb({ submission: { id: 's1', listing_data: VALID_LISTING_DATA, submitter_name: 'Jane', status: 'pending' } })
+    await rejectSubmission('s1', 'spam')
+    expect(updated).toContainEqual({ table: 'submissions', payload: { status: 'rejected', notes: 'spam' } })
+  })
+  it('throws when the submission does not exist', async () => {
+    makeDb({ submission: null })
+    await expect(rejectSubmission('missing')).rejects.toThrow('Submission not found')
   })
 })

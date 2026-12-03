@@ -2,15 +2,18 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { NYCLAW_CONTACT } from '@/lib/constants'
 import { PrintButton } from '../components/PrintButton'
+import { withSocial } from '@/lib/seo-meta'
 
-export const metadata: Metadata = {
-  title: 'AI Tool Selection Checklist — 10 questions for law firms',
+const baseMetadata: Metadata = {
+  // Claude, 2026-11-26: was 69 characters with the brand (Ahrefs 11/26 "Title too long"); now 54.
+  title: 'AI Tool Selection Checklist for Law Firms',
   description:
     'A free 10-question checklist attorneys use to vet AI tools for bar compliance, client data privacy, and actual ROI before buying.',
   // No-index: this is the lead-magnet payload page. We want it accessible to
   // subscribers (so it can be bookmarked) but not competing with our SEO
   // landing pages for organic traffic.
-  robots: { index: false, follow: false },
+  // Claude Sonnet 5.5, 2026-11-19: follow stays on so the page's own links count; Ahrefs flagged nofollow (noindex kept)
+  robots: { index: false, follow: true },
   alternates: { canonical: 'https://legalaimcp.com/checklist' },
 }
 
@@ -132,3 +135,6 @@ export default function ChecklistPage() {
     </main>
   )
 }
+
+// Claude Sonnet 5.5, 2026-11-16: og:url and og:image follow this page's own canonical (see withSocial).
+export const metadata: Metadata = withSocial(baseMetadata)

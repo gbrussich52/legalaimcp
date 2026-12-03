@@ -1,11 +1,13 @@
+import { fitTitle, fitDescription, FILLER, withSocial } from '@/lib/seo-meta'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getPostBySlug, getAllSlugs } from '@/lib/blog'
 import { SITE_URL } from '@/lib/constants'
 import { LeadGenCTA } from '../../components/LeadGenCTA'
+import { FAQJsonLd } from '../../components/JsonLd'
 
-export async function generateMetadata({
+async function buildMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>
@@ -15,14 +17,16 @@ export async function generateMetadata({
   if (!post) return { title: 'Post Not Found' }
 
   return {
-    title: post.title,
-    description: post.description,
+    // Claude Sonnet 5.5, 2026-11-12: fit title <= 60 and description >= 110 chars (Ahrefs 11/12)
+    title: fitTitle(post.title),
+    description: fitDescription(post.description, FILLER.post),
     alternates: { canonical: `${SITE_URL}/blog/${post.slug}` },
     openGraph: {
       title: post.title,
       description: post.description,
       type: 'article',
       publishedTime: post.date,
+      modifiedTime: post.updatedDate ?? post.date,
     },
   }
 }
@@ -75,6 +79,7 @@ export default async function BlogPostPage({
           </h1>
           <p className="font-body text-lg text-charcoal/75 mt-3">{post.description}</p>
           <p className="font-body text-sm text-charcoal/75 mt-4">By {post.author}</p>
+          {post.updatedDate && <p className="font-body text-sm text-charcoal/75 mt-2">Sources and wording reviewed <time dateTime={post.updatedDate}>{post.updatedDate}</time></p>}
         </div>
 
         {/* Article content — safe: sourced from our own lib/blog.ts, not user input */}
@@ -84,6 +89,27 @@ export default async function BlogPostPage({
           dangerouslySetInnerHTML={articleHtml}
         />
 
+        {/* Claude Sonnet 5.5, 2026-11-12: optional FAQ; the same strings feed the visible text and the FAQPage schema. */}
+        {post.faqs && post.faqs.length > 0 && (
+          <section className="mt-12">
+            <FAQJsonLd faqs={post.faqs} />
+            <h2 className="font-display text-2xl font-bold text-navy mb-5">Common questions</h2>
+            <ul className="space-y-3">
+              {post.faqs.map(({ q, a }) => (
+                <li key={q}>
+                  <details className="group rounded-xl border border-slate-200 bg-white open:bg-warm-white open:border-navy/20 transition-colors">
+                    <summary className="cursor-pointer list-none px-5 py-4 font-display text-lg font-semibold text-navy flex items-center justify-between gap-4">
+                      <span>{q}</span>
+                      <span aria-hidden="true" className="text-2xl text-gold-text group-open:rotate-45 transition-transform leading-none">+</span>
+                    </summary>
+                    <div className="px-5 pb-5 font-body text-charcoal/80 leading-relaxed">{a}</div>
+                  </details>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* CTA */}
         <div className="mt-16">
           <LeadGenCTA />
@@ -91,4 +117,9 @@ export default async function BlogPostPage({
       </div>
     </main>
   )
+}
+
+// Claude Sonnet 5.5, 2026-11-16: og:url and og:image follow this page's own canonical (see withSocial).
+export async function generateMetadata(...args: Parameters<typeof buildMetadata>): Promise<Metadata> {
+  return withSocial(await buildMetadata(...args))
 }

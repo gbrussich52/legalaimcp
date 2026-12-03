@@ -3,8 +3,9 @@ import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
 import { RoundupItem } from '../../components/RoundupItem'
 import { LeadGenCTA } from '../../components/LeadGenCTA'
-import { ItemListJsonLd, BreadcrumbJsonLd } from '../../components/JsonLd'
+import { ItemListJsonLd, BreadcrumbJsonLd, RoundupArticleJsonLd } from '../../components/JsonLd'
 import { LISTING_CARD_COLUMNS, type ListingCardData } from '@/lib/types'
+import { fitTitle, withSocial } from '@/lib/seo-meta'
 import { SITE_URL } from '@/lib/constants'
 import { CATEGORY_CONTENT } from '@/lib/category-content'
 
@@ -12,8 +13,9 @@ const PAGE_TITLE = 'Legal MCP Servers & AI Tools: Compare Before Setup'
 const PAGE_DESCRIPTION =
   'Compare legal MCP servers and AI tools by workflow, pricing, and connection requirements. Understand listing order and link checks before choosing.'
 
-export const metadata: Metadata = {
-  title: PAGE_TITLE,
+const baseMetadata: Metadata = {
+  // Claude Sonnet 5.5, 2026-11-12: fit title <= 60 (was 63 with brand)
+  title: fitTitle(PAGE_TITLE),
   description: PAGE_DESCRIPTION,
   alternates: { canonical: `${SITE_URL}/best/legal-mcp-servers` },
   openGraph: {
@@ -35,7 +37,9 @@ export default async function BestLegalMcpServersPage() {
       .from('listings')
       .select(LISTING_CARD_COLUMNS)
       .eq('status', 'published')
+      // Claude Sonnet 5.5, 2026-11-22: paid placements before editorial picks.
       .order('featured', { ascending: false })
+      .order('featured_until', { ascending: false, nullsFirst: false })
       .order('verified', { ascending: false })
       .order('name', { ascending: true })
       .limit(ROUNDUP_SIZE)
@@ -47,6 +51,8 @@ export default async function BestLegalMcpServersPage() {
 
   return (
     <>
+      {/* Claude Sonnet 5.5, 2026-11-19: Article schema next to the existing ItemList (Ahrefs: Article schema missing) */}
+      <RoundupArticleJsonLd headline={PAGE_TITLE} description={PAGE_DESCRIPTION} path="/best/legal-mcp-servers" />
       <ItemListJsonLd listings={listings} name="Legal MCP Servers and AI Tools" />
       <BreadcrumbJsonLd
         items={[
@@ -104,6 +110,9 @@ export default async function BestLegalMcpServersPage() {
 
         <section className="mb-10 max-w-3xl font-body text-charcoal/80 space-y-3">
           <h2 className="font-display text-2xl font-bold text-navy">How to choose a legal MCP server</h2>
+          {/* Claude Sonnet 5.5, 2026-11-12: definition paragraph for "legal mcp server" and "lawtech mcp" queries. */}
+          <p>A legal MCP server connects an AI assistant to a lawtech product or a legal data source.
+            Some connect to research databases, some to practice management, and some to document systems.</p>
           <p>Start with one workflow: <Link href="/categories/legal-research" className="text-gold-text underline">legal research</Link>,{' '}
             <Link href="/categories/document-processing" className="text-gold-text underline">document processing</Link>, or{' '}
             <Link href="/categories/case-management" className="text-gold-text underline">case management</Link>.
@@ -172,7 +181,7 @@ export default async function BestLegalMcpServersPage() {
                   href={`/best/${slug}-mcp-servers`}
                   className="font-body text-sm border border-slate-200 rounded-full px-4 py-2 text-charcoal hover:border-navy/30 hover:text-navy transition-colors"
                 >
-                  {content.headline}
+                  {content.mcpRoundupTitle}
                 </Link>
               ))}
             </div>
@@ -187,3 +196,6 @@ export default async function BestLegalMcpServersPage() {
     </>
   )
 }
+
+// Claude Sonnet 5.5, 2026-11-16: og:url and og:image follow this page's own canonical (see withSocial).
+export const metadata: Metadata = withSocial(baseMetadata)

@@ -7,6 +7,9 @@ import { getAdminClient } from '@/lib/supabase-admin'
 import { isSameOriginRequest } from '@/lib/origin'
 import { CATEGORY_LABELS, PRICING_LABELS } from '@/lib/constants'
 import { z } from 'zod'
+// Claude Opus 5.5, 2026-11-22: generateSlug now lives in lib/catalog-review.ts, shared with scripts/admit-submissions.mjs.
+import { assertCatalogReview, storeCatalogReview, generateSlug } from '@/lib/catalog-review'
+import { LISTING_ADMIN_COLUMNS } from '@/lib/types'
 
 /**
  * Schema matching the shape of listing_data stored in the submissions table.
@@ -97,6 +100,12 @@ const VALID_LISTING_STATUSES = new Set(['published', 'pending_review', 'rejected
 export async function updateListingStatus(id: string, status: 'published' | 'pending_review' | 'rejected') {
   const db = await requireAdmin()
   if (!VALID_LISTING_STATUSES.has(status)) throw new Error('Invalid status')
+  if (status === 'published') {
+    const { data: listing, error } = await db.from('listings').select(LISTING_ADMIN_COLUMNS).eq('id', id).single()
+    if (error || !listing) throw new Error('Listing not found')
+    await assertCatalogReview(listing)
+    await storeCatalogReview(db, listing)
+  }
   const { error } = await db.from('listings').update({ status }).eq('id', id)
   if (error) throw new Error(`Failed to update status: ${error.message}`)
   revalidateAll()
@@ -137,15 +146,6 @@ export async function deleteListing(id: string) {
   revalidateAll()
 }
 
-function generateSlug(name: string): string {
-  return name
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')
-    .replace(/^-|-$/g, '')
-}
-
 export async function approveSubmission(submissionId: string) {
   const db = await requireAdmin()
 
@@ -156,6 +156,8 @@ export async function approveSubmission(submissionId: string) {
     .eq('id', submissionId)
     .single()
   if (fetchErr || !sub) throw new Error('Submission not found')
+  // Claude Sonnet 5.5, 2026-11-22: only pending submissions can be approved; a decided one must not republish.
+  if (sub.status !== 'pending') throw new Error('Submission is not pending')
 
   // Cast to Record<string, unknown> for safe property access; individual
   // string fields are cast to string at the insert site via String() or '|| ""'.
@@ -221,7 +223,7 @@ export async function approveSubmission(submissionId: string) {
     }
   }
 
-  const { error: insertErr } = await db.from('listings').insert({
+  const candidate = {
     name: v?.name ?? data.name,
     slug,
     tagline: v?.tagline ?? data.tagline ?? '',
@@ -237,7 +239,10 @@ export async function approveSubmission(submissionId: string) {
     status: 'published' as const,
     creator_name: sub.submitter_name || null,
     creator_url: v ? v.creator_url || null : safeHttpUrl(data.creator_url),
-  })
+  }
+  await assertCatalogReview(candidate)
+  await storeCatalogReview(db, candidate)
+  const { error: insertErr } = await db.from('listings').insert(candidate)
   if (insertErr) throw new Error(`Failed to create listing: ${insertErr.message}`)
 
   await db.from('submissions').update({ status: 'approved' }).eq('id', submissionId)
@@ -246,6 +251,14 @@ export async function approveSubmission(submissionId: string) {
 
 export async function rejectSubmission(submissionId: string, notes?: string) {
   const db = await requireAdmin()
+  // Claude Sonnet 5.5, 2026-11-22: same pending-only rule as approve; do not flip a decided submission.
+  const { data: sub, error: fetchErr } = await db
+    .from('submissions')
+    .select('id, status')
+    .eq('id', submissionId)
+    .single()
+  if (fetchErr || !sub) throw new Error('Submission not found')
+  if (sub.status !== 'pending') throw new Error('Submission is not pending')
   const { error } = await db
     .from('submissions')
     .update({ status: 'rejected', notes: notes || 'Rejected by admin' })

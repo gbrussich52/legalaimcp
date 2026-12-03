@@ -1,7 +1,8 @@
 import type { MetadataRoute } from 'next'
 import { supabase } from '@/lib/supabase'
 import { getAllPosts } from '@/lib/blog'
-import { SITE_URL } from '@/lib/constants'
+import { SITE_URL, BEST_ROUNDUP_MODIFIED } from '@/lib/constants'
+import { CHATGPT_PAGES } from '@/lib/chatgpt-information'
 import { CATEGORY_CONTENT } from '@/lib/category-content'
 
 /**
@@ -17,21 +18,26 @@ import { CATEGORY_CONTENT } from '@/lib/category-content'
  *
  * Bump a date when that page's content meaningfully changes.
  */
+// Claude Sonnet 5.5, 2026-11-12: dates below bumped to 2026-11-12 for pages whose visible copy changed in the
+// gap-query pass (home FAQ, /servers, flagship roundup, /best template, category template, Clio guide).
 const MODIFIED = {
-  home: '2026-10-17',
+  home: '2026-11-12',
   privacy: '2026-09-19',
   terms: '2026-09-19',
-  servers: '2026-10-19',
+  servers: '2026-11-12',
   mcp: '2026-10-19',
   submit: '2026-06-10',
-  about: '2026-07-28',
+  about: '2026-11-23', // Claude Sonnet 5.5, 2026-11-23: one paragraph and a link to /how-we-verify added.
   blogIndex: '2026-04-13',
-  bestLegal: '2026-10-17',
+  bestLegal: BEST_ROUNDUP_MODIFIED,
   courtlistenerGuide: '2026-08-07',
   harveyGuide: '2026-10-19',
-  clioGuide: '2026-09-24',
-  bestCategoryTemplate: '2026-08-07',
-  categoryIndex: '2026-07-28',
+  clioGuide: '2026-11-12',
+  imanageGuide: '2026-11-27', // Grok Bot (Crack Bot), 2026-11-27: new iManage Work setup guide.
+  // Claude Sonnet 5.5, 2026-11-23: new method page; fixed date, never new Date().
+  howWeVerify: '2026-11-23',
+  bestCategoryTemplate: BEST_ROUNDUP_MODIFIED,
+  categoryIndex: '2026-11-12',
 } as const
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -85,6 +91,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.4,
     },
     {
+      url: `${SITE_URL}/how-we-verify`,
+      lastModified: MODIFIED.howWeVerify,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
       url: `${SITE_URL}/blog`,
       lastModified: MODIFIED.blogIndex,
       changeFrequency: 'weekly',
@@ -114,15 +126,31 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.7,
     },
     {
-      // Kill-test guide, 2026-09-24: Clio has no official MCP server (confirmed
+      // Kill-test guide, 2026-09-24: Clio had no official MCP server (confirmed
       // via clio.com + the live listing row), so this covers the two real
       // open-source community servers instead of an enrollment flow.
+      // Claude Sonnet 5.5, 2026-11-12: Clio's help center now documents an official
+      // Clio for Claude connector on Clio Work (updated 2026-10-29); the guide panel shows it.
       url: `${SITE_URL}/guides/connect-claude-to-clio`,
       lastModified: MODIFIED.clioGuide,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
+    {
+      url: `${SITE_URL}/guides/connect-claude-to-imanage`,
+      lastModified: MODIFIED.imanageGuide,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
   ]
+
+  // Claude Sonnet 5.5, 2026-11-19: the three ChatGPT app pages are indexable but were not listed (Ahrefs 11/19); dates are their last git change.
+  const chatgptPages: MetadataRoute.Sitemap = Object.entries(CHATGPT_PAGES).map(([path, page]) => ({
+    url: `${SITE_URL}${path}`,
+    lastModified: page.modified,
+    changeFrequency: 'yearly' as const,
+    priority: 0.3,
+  }))
 
   const bestCategoryPages: MetadataRoute.Sitemap = Object.keys(CATEGORY_CONTENT).map((slug) => ({
     url: `${SITE_URL}/best/${slug}-mcp-servers`,
@@ -151,10 +179,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogPages: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
+    lastModified: new Date(post.updatedDate ?? post.date),
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }))
 
-  return [...staticPages, ...bestCategoryPages, ...categoryPages, ...listingPages, ...blogPages]
+  return [...staticPages, ...chatgptPages, ...bestCategoryPages, ...categoryPages, ...listingPages, ...blogPages]
 }

@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_URL } from '@/lib/constants'
+import { withSocial } from '@/lib/seo-meta'
 
-export const metadata: Metadata = {
-  title: 'Featured payment received — LegalAIMCP',
+const baseMetadata: Metadata = {
+  // Claude Opus, 2026-11-12: the layout template already appends "| LegalAIMCP"; the old title printed the brand twice.
+  title: 'Featured Payment Received',
   robots: { index: false, follow: false },
   alternates: { canonical: `${SITE_URL}/featured/success` },
 }
@@ -25,9 +27,13 @@ export default async function FeaturedSuccessPage({
         Your Featured bump is on the way
       </h1>
       <p className="font-body text-charcoal/75 leading-relaxed mb-8">
-        Stripe Checkout completed successfully. The Featured badge and sort
-        boost usually appear within a minute after the webhook lands. If nothing
-        changes after a few minutes, email support with your session id.
+        Stripe Checkout completed successfully. The Sponsored badge and sort
+        {/* Claude Sonnet 5.5, 2026-11-23: listing pages cache for 300 seconds (lib/supabase.ts), so "a minute" was wrong. */}
+        boost usually appear within five minutes after the webhook lands. If nothing
+        changes after a few minutes, email{' '}
+        {/* %s: the page named support but gave no address. */}
+        <a className="text-gold-text underline" href="mailto:hello@legalaimcp.com">hello@legalaimcp.com</a>{' '}
+        with your session id.
       </p>
       {params.session_id && (
         <p className="font-mono text-xs text-charcoal/75 mb-8 break-all">
@@ -50,3 +56,6 @@ export default async function FeaturedSuccessPage({
     </main>
   )
 }
+
+// Claude Sonnet 5.5, 2026-11-16: og:url and og:image follow this page's own canonical (see withSocial).
+export const metadata: Metadata = withSocial(baseMetadata)

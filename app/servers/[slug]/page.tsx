@@ -1,16 +1,22 @@
+import { fitTitle, fitDescription, FILLER, withSocial } from '@/lib/seo-meta'
 import type { Metadata } from 'next'
+import { serverPageTitle } from '@/lib/server-title'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ExternalLink } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
-import { SoftwareAppJsonLd } from '../../components/JsonLd'
+import { isCatalogQuarantined } from '@/lib/catalog-review'
+import { mcpUrlLabel } from '@/lib/verification'
+import { CatalogSources } from '../../components/CatalogSources'
+import { BreadcrumbJsonLd } from '../../components/JsonLd'
+import { isMcpEndpointUrl } from '@/lib/mcp-endpoint'
 import { ListingCard } from '../../components/ListingCard'
 import { VerifiedBadge } from '../../components/VerifiedBadge'
 import { LeadGenCTA } from '../../components/LeadGenCTA'
 import { FeatureListingCTA } from '../../components/FeatureListingCTA'
 import { CATEGORY_LABELS, PRICING_LABELS, SITE_URL } from '@/lib/constants'
 import { sanitizeLogoUrl } from '@/lib/logo-url'
-import { SoftwareConnectionDetails } from '../../components/SoftwareConnection'
+import { SoftwareConnectionDetails, ConnectionLead, ConnectionFaqs } from '../../components/SoftwareConnection'
 import {
   LISTING_CARD_COLUMNS,
   LISTING_DETAIL_COLUMNS,
@@ -37,14 +43,20 @@ const SETUP_GUIDES: Record<string, { path: string; label: string }> = {
     path: '/guides/connect-claude-to-clio',
     label: 'How to connect Claude to Clio',
   },
+  // Grok Bot (Crack Bot), 2026-11-27: step-by-step setup page for the iManage Work listing.
+  'imanage-work': {
+    path: '/guides/connect-claude-to-imanage',
+    label: 'How to connect Claude to iManage Work',
+  },
 }
 
-export async function generateMetadata({
+async function buildMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
+  if (isCatalogQuarantined({ slug })) return { title: 'Tool Not Found' }
   if (!supabase) return { title: 'Tool Not Found' }
 
   // Q3: metadata only needs name/tagline/slug — skip the 2000-char description.
@@ -58,8 +70,9 @@ export async function generateMetadata({
   if (!listing) return { title: 'Tool Not Found' }
 
   return {
-    title: `${listing.name} — AI Tool for Law Firms`,
-    description: listing.tagline,
+    // Claude Sonnet 5.5, 2026-11-12: fit title <= 60 and description >= 110 chars (Ahrefs 11/12)
+    title: fitTitle(serverPageTitle(listing.name)),
+    description: fitDescription(listing.tagline, FILLER.listing),
     alternates: { canonical: `${SITE_URL}/servers/${listing.slug}` },
     openGraph: {
       title: listing.name,
@@ -75,7 +88,7 @@ export async function generateStaticParams() {
     .from('listings')
     .select('slug')
     .eq('status', 'published')
-  return (data ?? []).map((l: { slug: string }) => ({ slug: l.slug }))
+  return (data ?? []).filter((l: { slug: string }) => !isCatalogQuarantined(l)).map((l: { slug: string }) => ({ slug: l.slug }))
 }
 
 export default async function ListingDetailPage({
@@ -84,6 +97,8 @@ export default async function ListingDetailPage({
   params: Promise<{ slug: string }>
 }) {
   const { slug } = await params
+
+  if (isCatalogQuarantined({ slug })) notFound()
 
   if (!supabase) notFound()
 
@@ -115,10 +130,24 @@ export default async function ListingDetailPage({
 
   return (
     <main className="max-w-content mx-auto px-4 py-12">
-      <SoftwareAppJsonLd listing={listing} />
+      {/* Claude, 2026-11-26: The software app JSON-LD was removed. Google's software-app rich result requires a rating or
+          review, and this directory has neither (none may be invented), so every listing page failed validation
+          (Ahrefs 11/26: 69 pages). Product does not fit either: these are third-party tools, not goods sold here. */}
+      {/* Grok Bot (Crack Bot), 2026-11-09, why: BreadcrumbList for every tool page; mirrors the visible breadcrumb below. */}
+      <BreadcrumbJsonLd
+        items={[
+          { name: 'Home', path: '/' },
+          { name: 'Browse Tools', path: '/servers' },
+          { name: listing.name, path: `/servers/${listing.slug}` },
+        ]}
+      />
 
       {/* Breadcrumb */}
-      <nav className="text-sm font-body text-charcoal/80 mb-8">
+      <nav aria-label="Breadcrumb" className="text-sm font-body text-charcoal/80 mb-8">
+        <Link href="/" className="hover:text-gold-text transition-colors">
+          Home
+        </Link>
+        <span className="mx-2">/</span>
         <Link href="/servers" className="hover:text-gold-text transition-colors">
           Browse Tools
         </Link>
@@ -154,9 +183,14 @@ export default async function ListingDetailPage({
 
         {/* Badges */}
         <div className="flex items-center gap-2 flex-wrap">
-          <span className="text-xs bg-slate-100 text-charcoal rounded-full px-2.5 py-1">
+          {/* Claude Sonnet 5.5, 2026-11-12: the category label now links to its hub page. Listing pages
+              linked to no category page before, so the hubs got no relevance from the pages that rank. */}
+          <Link
+            href={`/categories/${listing.category.replace(/_/g, '-')}`}
+            className="text-xs bg-slate-100 text-charcoal rounded-full px-2.5 py-1 hover:text-gold-text transition-colors"
+          >
             {categoryLabel}
-          </span>
+          </Link>
           <span className="text-xs bg-amber-50 text-gold-text rounded-full px-2.5 py-1">
             {pricingLabel}
           </span>
@@ -176,7 +210,15 @@ export default async function ListingDetailPage({
         </div>
       </div>
 
+      {/* Claude Sonnet 5.5, 2026-11-12: answer-first paragraph (about 50 words) for listings with reviewed
+          connection data; sourced in lib/connections.ts. Renders nothing for other listings. */}
+      <ConnectionLead slug={listing.slug} />
+
       {/* Description */}
+      {listing.pricing_details && <section className="mb-8 rounded-xl border border-slate-200 p-5" aria-labelledby="pricing-access-heading">
+        <h2 id="pricing-access-heading" className="font-sans font-semibold text-navy">Pricing and access</h2>
+        <p className="font-body text-sm text-charcoal/80 mt-2">{listing.pricing_details}</p>
+      </section>}
       <section className="mb-10 max-w-content">
         <p className="font-body text-charcoal/80 leading-relaxed whitespace-pre-line">
           {listing.description}
@@ -184,6 +226,9 @@ export default async function ListingDetailPage({
       </section>
 
       <SoftwareConnectionDetails slug={listing.slug} />
+      <CatalogSources listing={listing} />
+      {/* Claude Sonnet 5.5, 2026-11-12: FAQ with matching FAQPage schema for question-shaped queries. */}
+      <ConnectionFaqs slug={listing.slug} />
 
       {/* Setup guide, when we have written one for this listing */}
       {SETUP_GUIDES[listing.slug] && (
@@ -212,10 +257,23 @@ export default async function ListingDetailPage({
             Technical Details
           </summary>
           <div className="mt-4 space-y-4">
-            {listing.mcp_repo_url && (
+            {/* Claude, 2026-11-26: an endpoint URL prints as text to copy; linking it gave visitors and crawlers a 4XX. */}
+            {listing.mcp_repo_url && isMcpEndpointUrl(listing.mcp_repo_url) && (
               <div>
                 <p className="text-xs text-charcoal/80 font-sans mb-1">
-                  MCP Repository
+                  MCP Server URL
+                </p>
+                <code className="block bg-slate-100 rounded px-3 py-2 font-mono text-sm text-charcoal break-all">
+                  {listing.mcp_repo_url}
+                </code>
+                <p className="text-xs text-charcoal/75 font-body mt-1">Add this address in your MCP client. It is not a web page.</p>
+              </div>
+            )}
+            {listing.mcp_repo_url && !isMcpEndpointUrl(listing.mcp_repo_url) && (
+              <div>
+                <p className="text-xs text-charcoal/80 font-sans mb-1">
+                  {/* Claude Sonnet 5.5, 2026-11-23: a live endpoint is not a repository; label it by what the URL is. */}
+                  {mcpUrlLabel(listing.mcp_repo_url)}
                 </p>
                 <a
                   href={listing.mcp_repo_url}
@@ -261,6 +319,7 @@ export default async function ListingDetailPage({
       <FeatureListingCTA
         listingId={listing.id}
         slug={listing.slug}
+        listingName={listing.name}
         alreadyFeatured={Boolean(listing.featured)}
         featuredUntil={listing.featured_until ?? null}
       />
@@ -294,4 +353,9 @@ export default async function ListingDetailPage({
       <LeadGenCTA />
     </main>
   )
+}
+
+// Claude Sonnet 5.5, 2026-11-16: og:url and og:image follow this page's own canonical (see withSocial).
+export async function generateMetadata(...args: Parameters<typeof buildMetadata>): Promise<Metadata> {
+  return withSocial(await buildMetadata(...args))
 }

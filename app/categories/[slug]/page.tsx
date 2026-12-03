@@ -1,11 +1,14 @@
+import { fitTitle, fitDescription, FILLER, withSocial } from '@/lib/seo-meta'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { supabase } from '@/lib/supabase'
+import { orderCategoryPage } from '@/lib/featured-order'
 import { ListingCard } from '../../components/ListingCard'
 import { LeadGenCTA } from '../../components/LeadGenCTA'
 import { ItemListJsonLd, FAQJsonLd, BreadcrumbJsonLd } from '../../components/JsonLd'
 import { SITE_URL } from '@/lib/constants'
+import { CategoryFocusSections } from '../../components/CategoryFocusSections'
 import { CATEGORY_CONTENT } from '@/lib/category-content'
 import {
   LISTING_CARD_COLUMNS,
@@ -31,7 +34,7 @@ import {
  * lib/category-content.ts before editing copy.
  */
 
-export async function generateMetadata({
+async function buildMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>
@@ -52,8 +55,10 @@ export async function generateMetadata({
     // The editorial headline carries search intent better than the bare
     // category name ("AI Document & Contract Tools for Law Firms" vs
     // "Document Processing").
-    title: content ? content.headline : `${category.name} — AI Tools for Law Firms`,
-    description: category.description,
+    // Claude Sonnet 5.5, 2026-11-12: fit title <= 60 and description >= 110 chars (Ahrefs 11/12)
+    // Claude Sonnet 5.5, 2026-11-12: use the query-shaped H1/meta text when the category has one (Search Console gap queries).
+    title: fitTitle(content ? (content.searchHeadline ?? content.headline) : `${category.name} — AI Tools for Law Firms`),
+    description: fitDescription(content?.metaDescription ?? category.description ?? '', FILLER.category),
     alternates: { canonical: `${SITE_URL}/categories/${slug}` },
   }
 }
@@ -79,16 +84,16 @@ export default async function CategoryPage({
   const categoryEnum = slug.replace(/-/g, '_')
   const [categoryRes, listingsRes, siblingsRes] = await Promise.all([
     supabase.from('categories').select(CATEGORY_COLUMNS).eq('slug', slug).single<Category>(),
-    supabase
-      .from('listings')
-      .select(LISTING_CARD_COLUMNS)
-      .eq('status', 'published')
-      .eq('category', categoryEnum)
-      // Verified first for the same reason the MCP server orders this way:
-      // surface what we can stand behind ahead of what we chose to highlight.
-      .order('verified', { ascending: false })
-      .order('featured', { ascending: false })
-      .order('name', { ascending: true }),
+    // Claude Sonnet 5.5, 2026-11-23: paid term first (non-null end date), then verified, then featured, then name.
+    // The pricing page promises a sort boost here; with verified first, a new paid listing (unverified) ranked below
+    // every verified plain one. Order spec and tests live in lib/featured-order.ts.
+    orderCategoryPage(
+      supabase
+        .from('listings')
+        .select(LISTING_CARD_COLUMNS)
+        .eq('status', 'published')
+        .eq('category', categoryEnum),
+    ),
     supabase.from('categories').select('slug, name').neq('slug', slug).order('name'),
   ])
 
@@ -131,11 +136,14 @@ export default async function CategoryPage({
         {/* Header */}
         <div className="mb-10">
           <h1 className="font-display text-4xl font-bold text-navy mb-3">
-            {content ? content.headline : category.name}
+            {content ? (content.searchHeadline ?? content.headline) : category.name}
           </h1>
-          {category.description && (
+          {/* Claude Sonnet 5.5, 2026-11-12: answer-first lead replaces the bare database sentence
+              for categories that have one. The database sentence still feeds the meta description
+              when no metaDescription is set. */}
+          {(content?.answer ?? category.description) && (
             <p className="font-body text-lg text-charcoal/75 max-w-content">
-              {category.description}
+              {content?.answer ?? category.description}
             </p>
           )}
           {/* Live counts only — both derived from the rows below, so this
@@ -178,6 +186,24 @@ export default async function CategoryPage({
               Know one that belongs here?
             </Link>
           </p>
+        )}
+
+        {/* Claude Sonnet 5.5, 2026-11-12: listing-backed sections for gap queries. A section shows only
+            the listings that are published right now. Claude Fable 5.2, 2026-11-15: rendering moved to
+            CategoryFocusSections, shared with the /best roundup; output here is unchanged. */}
+        <CategoryFocusSections categorySlug={slug} className="mt-16 max-w-3xl" />
+
+        {/* Claude Sonnet 5.5, 2026-11-12: numbered workflow for "how do I set this up" queries. */}
+        {content?.steps && (
+          <section className="mt-16 max-w-3xl">
+            <h2 className="font-display text-2xl font-bold text-navy mb-3">{content.steps.heading}</h2>
+            <p className="font-body text-charcoal/80 leading-relaxed mb-4">{content.steps.intro}</p>
+            <ol className="list-decimal pl-6 space-y-2 font-body text-charcoal/80 leading-relaxed">
+              {content.steps.items.map((item) => (
+                <li key={item.slice(0, 30)}>{item}</li>
+              ))}
+            </ol>
+          </section>
         )}
 
         {/* What to look for */}
@@ -224,6 +250,29 @@ export default async function CategoryPage({
           </section>
         )}
 
+        {/* Claude Sonnet 5.5, 2026-11-12: the ordered list for this category plus related guides.
+            Before this, category pages linked to no /best page, so the two never passed each
+            other relevance. Every href below is a route in this repo. */}
+        {content && (
+          <section className="mt-16 max-w-3xl">
+            <h2 className="font-display text-2xl font-bold text-navy mb-4">Related guides and lists</h2>
+            <ul className="space-y-2 font-body text-charcoal/80">
+              <li>
+                <Link href={`/best/${slug}-mcp-servers`} className="text-gold-text font-semibold hover:underline">
+                  See these tools in directory order: {content.mcpRoundupTitle}
+                </Link>
+              </li>
+              {content.links?.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="text-gold-text font-semibold hover:underline">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {/* Sibling categories — internal linking so category pages form a
             mesh instead of seven dead ends. */}
         {siblings.length > 0 && (
@@ -252,4 +301,9 @@ export default async function CategoryPage({
       </main>
     </>
   )
+}
+
+// Claude Sonnet 5.5, 2026-11-16: og:url and og:image follow this page's own canonical (see withSocial).
+export async function generateMetadata(...args: Parameters<typeof buildMetadata>): Promise<Metadata> {
+  return withSocial(await buildMetadata(...args))
 }

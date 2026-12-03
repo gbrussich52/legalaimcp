@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL, NYCLAW_URL, SITE_LAST_MODIFIED } from '@/lib/constants'
+import { SITE_NAME, SITE_URL, NYCLAW_URL, SITE_LAST_MODIFIED, BEST_ROUNDUP_PUBLISHED, BEST_ROUNDUP_MODIFIED } from '@/lib/constants'
 import type { Listing } from '@/lib/types'
 import { toJsonLd } from '@/lib/json-ld'
 
@@ -74,62 +74,9 @@ export function OrganizationJsonLd() {
   )
 }
 
-/**
- * SoftwareApplication schema for LegalAIMCP's own MCP server (the /mcp
- * install page) — the site's only first-party product, distinct from the
- * third-party listings SoftwareAppJsonLd below describes.
- */
-export function McpServerJsonLd() {
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: `${SITE_NAME} MCP Server`,
-    description:
-      'Free, read-only MCP server for searching the LegalAIMCP directory of AI tools for law firms from Claude, ChatGPT, or any MCP client. No API key or account required.',
-    applicationCategory: 'DeveloperApplication',
-    operatingSystem: 'Any',
-    url: `${SITE_URL}/mcp`,
-    offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-  }
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
-    />
-  )
-}
-
-export function SoftwareAppJsonLd({
-  listing,
-}: {
-  listing: Pick<Listing, 'pricing_model' | 'pricing_details' | 'name' | 'tagline' | 'slug'>
-}) {
-  const offers =
-    listing.pricing_model === 'free'
-      ? { '@type': 'Offer', price: '0', priceCurrency: 'USD' }
-      : {
-          '@type': 'Offer',
-          description: listing.pricing_details ?? listing.pricing_model,
-        }
-
-  const schema = {
-    '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
-    name: listing.name,
-    description: listing.tagline,
-    applicationCategory: 'Legal',
-    url: `${SITE_URL}/servers/${listing.slug}`,
-    offers,
-  }
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
-    />
-  )
-}
+// Claude, 2026-11-26: McpServerJsonLd and SoftwareAppJsonLd (SoftwareApplication for /mcp and every listing) removed.
+// Google's software-app rich result requires aggregateRating or review, the directory has no real ratings, and none may
+// be invented, so the markup failed validation on every page that carried it (Ahrefs 11/26: 69 pages).
 
 export function ItemListJsonLd({
   listings,
@@ -201,6 +148,37 @@ export function BreadcrumbJsonLd({
       name: item.name,
       item: `${SITE_URL}${item.path}`,
     })),
+  }
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
+    />
+  )
+}
+
+/**
+ * Article schema for the dated /best roundups.
+ * Claude Sonnet 5.5, 2026-11-19: Ahrefs flagged these pages as articles without Article schema. Dates come from
+ * lib/constants.ts (real git and sitemap dates). The site publishes them, so both author and publisher use the site's
+ * own Organization (@id matches OrganizationJsonLd); image points to the shared /opengraph-image card (2026-11-29:
+ * added image and Organization author to satisfy Google Article rich-result checks without inventing a personal author).
+ * No rating or review is added.
+ */
+export function RoundupArticleJsonLd({ headline, description, path }: { headline: string; description: string; path: string }) {
+  const organization = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL }
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline,
+    description,
+    image: `${SITE_URL}/opengraph-image`,
+    mainEntityOfPage: `${SITE_URL}${path}`,
+    datePublished: BEST_ROUNDUP_PUBLISHED,
+    dateModified: BEST_ROUNDUP_MODIFIED,
+    author: organization,
+    publisher: organization,
   }
 
   return (

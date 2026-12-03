@@ -2,6 +2,15 @@
 const nextConfig = {
   reactStrictMode: true,
 
+  // Claude Sonnet 5.5, 2026-11-13: /servers/clientintake-ai returned 404 but gets impressions for "ai client intake for lawyers".
+  // The listing was withheld on purpose in the 2026-10-27 catalog audit (#19: domain parking, product identity not established),
+  // so it is not a bug and the page stays gone. A 308 sends the query to the live category that lists intake tools.
+  async redirects() {
+    return [
+      { source: '/servers/clientintake-ai', destination: '/categories/client-communication', permanent: true },
+    ]
+  },
+
   /**
    * Security headers applied to all routes.
    * CSP below deliberately has no script-src/connect-src so it cannot break
@@ -10,6 +19,21 @@ const nextConfig = {
    */
   async headers() {
     return [
+      {
+        // Claude Sonnet 5.5, 2026-11-12: the /chatgpt routes are hand-built HTML with no <link rel=canonical>; Search Console
+        // listed them under "Duplicate without user-selected canonical". An HTTP Link header is
+        // honored by Google and leaves the CSP-hashed HTML untouched.
+        source: '/chatgpt',
+        headers: [{ key: 'Link', value: '<https://legalaimcp.com/chatgpt>; rel="canonical"' }],
+      },
+      {
+        source: '/chatgpt/privacy',
+        headers: [{ key: 'Link', value: '<https://legalaimcp.com/chatgpt/privacy>; rel="canonical"' }],
+      },
+      {
+        source: '/chatgpt/support',
+        headers: [{ key: 'Link', value: '<https://legalaimcp.com/chatgpt/support>; rel="canonical"' }],
+      },
       {
         source: '/(.*)',
         headers: [

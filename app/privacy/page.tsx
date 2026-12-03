@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { withSocial } from '@/lib/seo-meta'
 
-export const metadata: Metadata = {
-  title: 'Privacy Policy | LegalAIMCP',
+const baseMetadata: Metadata = {
+  // Claude Opus, 2026-11-12: the layout template already appends "| LegalAIMCP"; the old title printed the brand twice.
+  title: 'Privacy Policy',
   description:
     'How LegalAIMCP collects and uses information from directory forms, Stripe payments, and cookieless analytics. No accounts, no client data.',
   alternates: { canonical: 'https://legalaimcp.com/privacy' },
@@ -111,3 +113,6 @@ export default function PrivacyPage() {
     </main>
   )
 }
+
+// Claude Sonnet 5.5, 2026-11-16: og:url and og:image follow this page's own canonical (see withSocial).
+export const metadata: Metadata = withSocial(baseMetadata)

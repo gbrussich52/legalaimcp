@@ -1,7 +1,12 @@
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getAdminClient } from '@/lib/supabase-admin'
-import { SITE_URL } from '@/lib/constants'
+import { SITE_NAME, SITE_URL } from '@/lib/constants'
+import {
+  FEATURED_DURATION_DAYS,
+  featuredState,
+  formatFeaturedPrice,
+} from '@/lib/featured-pricing'
 import {
   FEATURED_PRICE_CENTS,
   getStripe,
@@ -56,10 +61,17 @@ export async function POST(req: Request) {
     )
   }
 
-  let listing: { id: string; slug: string; name: string; status: string } | null = null
+  let listing: {
+    id: string
+    slug: string
+    name: string
+    status: string
+    featured: boolean | null
+    featured_until: string | null
+  } | null = null
   try {
     const db = getAdminClient()
-    let query = db.from('listings').select('id, slug, name, status')
+    let query = db.from('listings').select('id, slug, name, status, featured, featured_until')
     if (parsed.data.listing_id) {
       query = query.eq('id', parsed.data.listing_id)
     } else {
@@ -86,8 +98,27 @@ export async function POST(req: Request) {
     )
   }
 
+  // Claude Sonnet 5.5, 2026-11-22: refuse editorial picks (featured, no end date). A payment would
+  // stamp featured_until and the expiry cron would then remove a placement that had no end.
+  // Claude Sonnet 5.5, 2026-11-23: also refuse during an active paid term. A second payment restarts the
+  // 30 days at the new payment and loses the unused days. Same helper as the buy box, so they agree.
+  const state = featuredState(listing.featured, listing.featured_until, new Date())
+  if (state === 'editorial') {
+    return NextResponse.json(
+      { error: 'This listing is already featured by our editors. There is nothing to buy.' },
+      { status: 409 },
+    )
+  }
+  if (state === 'paid-active') {
+    return NextResponse.json(
+      { error: 'This listing already has a paid placement. You can renew after it ends.' },
+      { status: 409 },
+    )
+  }
+
   // Checkout returns to this product, never to a caller-supplied Origin.
   const origin = SITE_URL
+  const priceDisplay = formatFeaturedPrice(FEATURED_PRICE_CENTS)
 
   try {
     const session = await stripe.checkout.sessions.create({
@@ -95,6 +126,18 @@ export async function POST(req: Request) {
       line_items: [{ price: priceId, quantity: 1 }],
       success_url: `${origin}/featured/success?session_id={CHECKOUT_SESSION_ID}&slug=${encodeURIComponent(listing.slug)}`,
       cancel_url: `${origin}/featured/cancel?slug=${encodeURIComponent(listing.slug)}`,
+      invoice_creation: { enabled: true },
+      after_expiration: { recovery: { enabled: true } },
+      allow_promotion_codes: true,
+      // Claude Sonnet 5.5, 2026-12-02: the Stripe account is shared with NYClaw, so Checkout headed
+      // the page "NYClaw.io". Six vendors opened it and left. This overrides the name shown at the top
+      // of this session only, so the account's own branding is untouched.
+      branding_settings: { display_name: SITE_NAME },
+      custom_text: {
+        submit: {
+          message: `One-time ${priceDisplay} payment for ${FEATURED_DURATION_DAYS} days. No auto-renewal. Sponsored placement activates within ~5 minutes, with a Stripe PDF invoice emailed automatically.`,
+        },
+      },
       metadata: {
         listing_id: listing.id,
         slug: listing.slug,

@@ -2,11 +2,15 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { OrganizationJsonLd } from '../components/JsonLd'
 import { NYCLAW_URL, NYCLAW_CALENDLY } from '@/lib/constants'
+import { withSocial } from '@/lib/seo-meta'
 
-export const metadata: Metadata = {
-  title: 'About LegalAIMCP',
+const baseMetadata: Metadata = {
+  // Claude Opus, 2026-11-12: the layout template already appends "| LegalAIMCP"; the old title printed the brand twice.
+  title: 'About the Directory',
+  // Claude Sonnet 5.5, 2026-11-13: description was 162 characters, over the 160 limit. Dropped "-powered" ("AI integrations" is the page's own wording) to get 154.
+  // Claude Sonnet 5.5, 2026-11-16: Ahrefs wants 150 or fewer; dropped "curated" (155 to 146).
   description:
-    'LegalAIMCP is the curated directory of AI-powered integrations for law firms. Built by NYClaw.io, the AI implementation agency serving Westchester County and NYC.',
+    'LegalAIMCP is the directory of AI integrations for law firms. Built by NYClaw.io, the AI implementation agency serving Westchester County and NYC.',
   alternates: { canonical: 'https://legalaimcp.com/about' },
 }
 
@@ -44,8 +48,9 @@ export default function AboutPage() {
             costs, and how it connects to your existing systems.
           </p>
 
+          {/* Claude Sonnet 5.5, 2026-12-02: keep main's heading text; re-apply the PR's overflow classes (break-words min-w-0). */}
           <h2 id="verified" className="font-display text-2xl font-bold text-navy scroll-mt-24 break-words min-w-0">
-            What &ldquo;Verified&rdquo; means here
+            What &ldquo;Links checked&rdquo; means here
           </h2>
 
           <p>
@@ -54,7 +59,10 @@ export default function AboutPage() {
               on the date shown, an automated check confirmed every link on
               that listing resolved
             </strong>
-            . Nothing more. The check runs on a schedule, not once at launch,
+            . It does not verify product identity, advertised features or MCP support.
+            New publication and republishing also require a separate, dated primary-source review
+            of the exact listing claims. Older listings remain subject to that review; the link badge does not imply they passed it.
+            The link check runs on a schedule, not once at launch,
             and a listing that stops responding loses the badge on the next run
             and is removed entirely after three consecutive failures.
           </p>
@@ -66,6 +74,16 @@ export default function AboutPage() {
             less than no badge at all. Tools without the badge aren&apos;t
             suspect; they&apos;re usually just behind bot protection that blocks
             automated checks, which we treat as unknown rather than bad.
+          </p>
+
+          {/* Claude Sonnet 5.5, 2026-11-23: link to the method page. */}
+          <p>
+            Each listing has a block called Check this yourself, with what we looked at and how to repeat
+            each check without us. The method is on{' '}
+            <Link href="/how-we-verify" className="text-gold-text font-semibold hover:underline">
+              How we check listings
+            </Link>
+            .
           </p>
 
           <p>
@@ -113,3 +131,6 @@ export default function AboutPage() {
     </main>
   )
 }
+
+// Claude Sonnet 5.5, 2026-11-16: og:url and og:image follow this page's own canonical (see withSocial).
+export const metadata: Metadata = withSocial(baseMetadata)

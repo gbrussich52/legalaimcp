@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { withSocial } from '@/lib/seo-meta'
 
-export const metadata: Metadata = {
-  title: 'Terms of Use | LegalAIMCP',
+const baseMetadata: Metadata = {
+  // Claude Opus, 2026-11-12: the layout template already appends "| LegalAIMCP"; the old title printed the brand twice.
+  title: 'Terms of Use',
   description:
     'Terms governing use of the LegalAIMCP directory, workflow planner, and featured-listing purchases. Informational only, not legal advice.',
   alternates: { canonical: 'https://legalaimcp.com/terms' },
@@ -61,7 +63,9 @@ export default function TermsPage() {
           <div>
             <h2 className="font-display text-2xl font-semibold text-navy mb-4">Featured listings</h2>
             <p className="text-base text-charcoal/75 leading-relaxed">
-              Featured placements are paid and always labeled as featured. Payment secures visibility
+              {/* Claude Sonnet 5.5, 2026-11-22: old text said Featured was always paid; Featured is editorial, Sponsored is paid. */}
+              Paid placements are labeled Sponsored. Listings labeled Featured are editorial picks and
+              are not paid. Payment secures visibility
               for the purchased period; it does not constitute our endorsement of the tool&apos;s
               quality, security, or fitness for any purpose. Purchases are processed by Stripe and
               described further on our{' '}
@@ -138,3 +142,6 @@ export default function TermsPage() {
     </main>
   )
 }
+
+// Claude Sonnet 5.5, 2026-11-16: og:url and og:image follow this page's own canonical (see withSocial).
+export const metadata: Metadata = withSocial(baseMetadata)
