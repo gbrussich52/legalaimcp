@@ -78,7 +78,7 @@ const toolItems = (key: 'receives' | 'returns') =>
 export const PRIVACY_HTML = `<p>Effective ${EFFECTIVE_DATE}.</p>
 
 <h2>Who runs this app</h2>
-<p>This policy covers the LegalAIMCP workflow desk. That is the LegalAIMCP app in ChatGPT, its tool server at legalaimcp.com/api/mcp, and the free web preview at legalaimcp.com/chatgpt. LegalAIMCP is run by Giani Brussich. You can reach us at ${mail}. The rest of legalaimcp.com is covered by our <a href="/privacy">website privacy policy</a>.</p>
+<p>This policy covers the LegalAIMCP workflow desk. That is the LegalAIMCP app in ChatGPT, its tool server at legalaimcp.com/api/mcp, and the free web preview at legalaimcp.com/chatgpt. LegalAIMCP is operated by NYClaw. You can reach us at ${mail}. The rest of legalaimcp.com is covered by our <a href="/privacy">website privacy policy</a>.</p>
 <p>The app is a free, read only directory of legal software. It has no accounts and no login. It takes no document uploads, payments, contact forms or legal matter intake.</p>
 
 <h2>Data each tool receives</h2>

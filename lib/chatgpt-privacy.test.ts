@@ -71,7 +71,7 @@ describe('ChatGPT app privacy policy', () => {
     for (const heading of ['Who runs this app', 'Data each tool receives', 'Data the app returns', 'How we use it', 'Who receives it', 'How long we keep it', 'Your choices and controls', 'Children', 'Changes']) {
       expect(PRIVACY_HTML).toContain(`<h2>${heading}</h2>`)
     }
-    for (const name of ['Vercel', 'Supabase', 'OpenAI', 'Giani Brussich', 'hello@legalaimcp.com']) expect(PRIVACY_HTML).toContain(name)
+    for (const name of ['Vercel', 'Supabase', 'OpenAI', 'operated by NYClaw', 'hello@legalaimcp.com']) expect(PRIVACY_HTML).toContain(name)
     expect(EFFECTIVE_DATE).toBe('December 4, 2026')
     expect(CHATGPT_PAGES['/chatgpt/privacy'].modified).toBe('2026-12-04')
   })

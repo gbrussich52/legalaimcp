@@ -32,5 +32,5 @@ OpenAI rejected the LegalAI Workflow Desk app on 2026-11-04: "Your privacy polic
 ## Open before merge
 
 - Confirm the Vercel plan and whether Observability Plus or a log drain is on, then replace the Vercel range with the exact figure. The Vercel API did not report the plan and the drains endpoint returned 404.
-- The website privacy page says LegalAIMCP is "operated by NYClaw". This policy says it is run by Giani Brussich, as instructed. Make the two agree if needed.
+- The policy says LegalAIMCP is "operated by NYClaw", the same wording as the website privacy page and the terms page.
 - The 30 day reply time and the email handling are commitments, not code. Confirm them and that hello@legalaimcp.com receives mail.
