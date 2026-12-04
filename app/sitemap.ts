@@ -34,6 +34,7 @@ const MODIFIED = {
   harveyGuide: '2026-10-19',
   clioGuide: '2026-11-12',
   imanageGuide: '2026-11-27', // Grok Bot (Crack Bot), 2026-11-27: new iManage Work setup guide.
+  netdocumentsGuide: '2026-12-04', // Grok Bot (Crack Bot), 2026-12-04: new NetDocuments setup guide.
   // Claude Sonnet 5.5, 2026-11-23: new method page; fixed date, never new Date().
   howWeVerify: '2026-11-23',
   bestCategoryTemplate: BEST_ROUNDUP_MODIFIED,
@@ -139,6 +140,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${SITE_URL}/guides/connect-claude-to-imanage`,
       lastModified: MODIFIED.imanageGuide,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
+      url: `${SITE_URL}/guides/connect-claude-to-netdocuments`,
+      lastModified: MODIFIED.netdocumentsGuide,
       changeFrequency: 'monthly',
       priority: 0.7,
     },

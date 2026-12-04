@@ -8,6 +8,8 @@ const SETUP_GUIDES = [
   { slug: 'harvey-mcp', href: '/guides/connect-claude-to-harvey', label: 'Connect Claude to Harvey' },
   { slug: 'clio-matter-manager', href: '/guides/connect-claude-to-clio', label: 'Connect Claude to Clio' },
   { slug: 'imanage-work', href: '/guides/connect-claude-to-imanage', label: 'Connect Claude to iManage Work' },
+  // Grok Bot (Crack Bot), 2026-12-04: NetDocuments guide has no listing slug, so it shows on every reviewed guide.
+  { slug: 'netdocuments-guide', href: '/guides/connect-claude-to-netdocuments', label: 'Connect Claude to NetDocuments' },
 ] as const
 
 /** The same reviewed source/permission record drives the guide, listing and MCP. */

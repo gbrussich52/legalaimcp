@@ -127,6 +127,7 @@ export default function Guide() {
             <h2 id="more" className={h2}>More</h2>
             <ul className="list-disc pl-6 mt-2 space-y-1">
               <li><Link href="/servers/imanage-work" className={link}>iManage Work listing: product details and primary sources</Link></li>
+              <li><Link href="/guides/connect-claude-to-netdocuments" className={link}>Connect Claude to NetDocuments</Link></li>
               <li><Link href="/guides/connect-claude-to-clio" className={link}>Connect Claude to Clio</Link></li>
               <li><Link href="/guides/connect-claude-to-harvey" className={link}>Connect Claude to Harvey</Link></li>
               <li><Link href="/guides/connect-claude-to-courtlistener" className={link}>Connect Claude to CourtListener</Link></li>
