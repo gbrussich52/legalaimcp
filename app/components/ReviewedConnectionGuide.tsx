@@ -1,6 +1,8 @@
 // Claude Fable 5.2, 2026-12-02: Hallmark pass leftovers found in the preview check: sentence-case labels, no trailing arrow on links.
 import Link from 'next/link'
 import { SoftwareConnectionDetails } from './SoftwareConnection'
+import { ArticleJsonLd } from './JsonLd'
+import { getSoftwareConnection } from '@/lib/connections'
 
 // Grok Bot (Crack Bot), 2026-11-27: every setup guide links to the others (the iManage guide was added today).
 const SETUP_GUIDES = [
@@ -13,8 +15,13 @@ const SETUP_GUIDES = [
 ] as const
 
 /** The same reviewed source/permission record drives the guide, listing and MCP. */
-export function ReviewedConnectionGuide({ slug, title, lead }: { slug: string; title: string; lead: string }) {
+export function ReviewedConnectionGuide({ slug, title, lead, path }: { slug: string; title: string; lead: string; path: string }) {
+  // Claude Sonnet 5.5, 2026-12-03: Article schema for the three reviewed guides (Ahrefs 12/03: missing Article schema; harvey:
+  // empty dateModified). The only real date these pages carry is the reviewed date shown on the page, so it is both dates,
+  // the same rule the iManage guide already uses. No review date, no schema.
+  const reviewed = getSoftwareConnection(slug)?.reviewed
   return <main className="section-padding">
+    {reviewed && <ArticleJsonLd headline={title} description={lead} path={path} datePublished={reviewed} dateModified={reviewed} />}
     <div className="max-w-content mx-auto">
       <nav className="text-sm font-body text-charcoal/80 mb-8"><Link href="/servers" className="underline">Browse tools</Link> / Setup reference</nav>
       <p className="font-sans text-xs font-bold text-gold-text">Source-backed setup reference</p>
