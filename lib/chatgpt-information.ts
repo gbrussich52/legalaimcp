@@ -12,7 +12,8 @@ export const CHATGPT_PAGES = {
   '/chatgpt/privacy': {
     title: 'ChatGPT app privacy · LegalAIMCP',
     description: 'How the free LegalAIMCP workflow desk for ChatGPT handles your choices, search words and server logs. No account, upload or tracking pixel.',
-    modified: '2026-10-23',
+    // Claude Opus 5.5, 2026-12-04: policy rewritten for OpenAI app review (lib/chatgpt-privacy.ts).
+    modified: '2026-12-04',
   },
   '/chatgpt/support': {
     title: 'Workflow desk support · LegalAIMCP',
