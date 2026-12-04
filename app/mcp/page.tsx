@@ -142,6 +142,11 @@ export default function McpPage() {
             <p className="font-body mt-3">
               Try the free <Link href="/chatgpt" className="text-gold-text underline">workflow desk preview</Link>, or browse our <Link href="/best/legal-mcp-servers" className="text-gold-text underline">comparison of legal MCP servers and AI tools</Link>.
             </p>
+            <p className="font-body text-charcoal/75 mt-3">
+              LegalAIMCP is also listed in the{' '}
+              <a href="https://glama.ai/mcp/connectors/com.legalaimcp/directory" className="text-gold-text underline">Glama connector directory</a>,
+              which checks the endpoint&apos;s health and rates its tool definitions.
+            </p>
           </div>
 
           <div>
