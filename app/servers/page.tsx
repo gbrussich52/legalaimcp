@@ -45,25 +45,17 @@ export default async function BrowsePage({
   // Sanitize q: strip PostgREST structural chars and cap at 100 chars.
   const q = params.q ? sanitizeSearchQuery(params.q) : undefined
 
-  const currentPage = Math.max(1, parseInt(params.page || '1', 10))
+  const currentPage = Math.max(1, parseInt(params.page || '1', 10) || 1)
 
   let listings: ListingCardData[] = []
   let totalCount = 0
 
   if (supabase) {
-    // Count query for pagination
-    let countQuery = supabase
+    // Single query for paginated card columns + exact total count (Q3: card columns only — no description)
+    let query = supabase
       .from('listings')
-      .select('id', { count: 'exact', head: true })
+      .select(LISTING_CARD_COLUMNS, { count: 'exact' })
       .eq('status', 'published')
-    if (category) countQuery = countQuery.eq('category', category)
-    if (pricing) countQuery = countQuery.eq('pricing_model', pricing)
-    if (q) countQuery = countQuery.or(`name.ilike.%${q}%,tagline.ilike.%${q}%`)
-    const { count } = await countQuery
-    totalCount = count ?? 0
-
-    // Data query with pagination (Q3: card columns only — no description)
-    let query = supabase.from('listings').select(LISTING_CARD_COLUMNS).eq('status', 'published')
     if (category) query = query.eq('category', category)
     if (pricing) query = query.eq('pricing_model', pricing)
     if (q) query = query.or(`name.ilike.%${q}%,tagline.ilike.%${q}%`)
@@ -73,8 +65,9 @@ export default async function BrowsePage({
       .order('name')
       .range((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE - 1)
 
-    const { data, error } = await query
+    const { data, count, error } = await query
     listings = error ? [] : (data ?? [])
+    totalCount = count ?? 0
   }
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE)

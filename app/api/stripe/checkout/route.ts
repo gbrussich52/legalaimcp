@@ -16,10 +16,16 @@ import {
 
 export const runtime = 'nodejs'
 
+const optionalCustomerEmailSchema = z.preprocess(
+  (value) => (typeof value === 'string' && value.trim() === '' ? undefined : value),
+  z.string().trim().email().max(254).optional(),
+)
+
 const bodySchema = z
   .object({
     listing_id: z.string().uuid().optional(),
     slug: z.string().min(1).max(200).optional(),
+    customer_email: optionalCustomerEmailSchema,
   })
   .refine((b) => Boolean(b.listing_id || b.slug), {
     message: 'listing_id or slug is required',
@@ -55,8 +61,14 @@ export async function POST(req: Request) {
 
   const parsed = bodySchema.safeParse(json)
   if (!parsed.success) {
+    const hasEmailIssue = parsed.error.issues.some((issue) => issue.path[0] === 'customer_email')
     return NextResponse.json(
-      { error: 'listing_id or slug is required', issues: parsed.error.issues },
+      {
+        error: hasEmailIssue
+          ? 'Enter a valid email address or leave it blank.'
+          : 'listing_id or slug is required',
+        issues: parsed.error.issues,
+      },
       { status: 400 },
     )
   }
@@ -124,6 +136,7 @@ export async function POST(req: Request) {
     const session = await stripe.checkout.sessions.create({
       mode: 'payment',
       line_items: [{ price: priceId, quantity: 1 }],
+      ...(parsed.data.customer_email ? { customer_email: parsed.data.customer_email } : {}),
       success_url: `${origin}/featured/success?session_id={CHECKOUT_SESSION_ID}&slug=${encodeURIComponent(listing.slug)}`,
       cancel_url: `${origin}/featured/cancel?slug=${encodeURIComponent(listing.slug)}`,
       invoice_creation: { enabled: true },

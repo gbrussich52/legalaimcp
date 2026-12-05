@@ -15,10 +15,10 @@ let row: Record<string, unknown>
 let selected: string
 const create = vi.fn()
 
-function req() {
+function req(body: Record<string, unknown> = { slug: 'acme' }) {
   return new Request('https://example.com/api/stripe/checkout', {
     method: 'POST',
-    body: JSON.stringify({ slug: 'acme' }),
+    body: JSON.stringify(body),
   })
 }
 
@@ -92,4 +92,36 @@ it('sets the Checkout display name to LegalAIMCP', async () => {
   expect(create).toHaveBeenCalledWith(
     expect.objectContaining({ branding_settings: { display_name: 'LegalAIMCP' } }),
   )
+})
+
+it('forwards trimmed optional customer_email to Stripe Checkout when provided', async () => {
+  row = { id: 'l1', slug: 'acme', name: 'Acme', status: 'published', featured: false, featured_until: null }
+  const res = await POST(req({ slug: 'acme', customer_email: '  buyer@lawfirm.com  ' }))
+  expect(res.status).toBe(200)
+  expect(create).toHaveBeenCalledWith(
+    expect.objectContaining({ customer_email: 'buyer@lawfirm.com' }),
+  )
+})
+
+it('treats blank or whitespace customer_email as omitted and keeps 1-click checkout working', async () => {
+  row = { id: 'l1', slug: 'acme', name: 'Acme', status: 'published', featured: false, featured_until: null }
+  for (const body of [{ slug: 'acme' }, { slug: 'acme', customer_email: '' }, { slug: 'acme', customer_email: '   ' }]) {
+    create.mockClear()
+    const res = await POST(req(body))
+    expect(res.status).toBe(200)
+    expect(create).toHaveBeenCalledTimes(1)
+    const params = create.mock.calls[0][0] as Record<string, unknown>
+    expect('customer_email' in params).toBe(false)
+  }
+})
+
+it('rejects malformed or overlong customer_email with 400 and creates no session', async () => {
+  row = { id: 'l1', slug: 'acme', name: 'Acme', status: 'published', featured: false, featured_until: null }
+  const bad = await POST(req({ slug: 'acme', customer_email: 'not-an-email' }))
+  expect(bad.status).toBe(400)
+  expect(await bad.json()).toMatchObject({ error: 'Enter a valid email address or leave it blank.' })
+
+  const tooLong = await POST(req({ slug: 'acme', customer_email: `${'a'.repeat(250)}@b.com` }))
+  expect(tooLong.status).toBe(400)
+  expect(create).not.toHaveBeenCalled()
 })

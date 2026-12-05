@@ -4,6 +4,31 @@
  */
 export const FEATURED_PRICE_CENTS = 6900
 export const FEATURED_DURATION_DAYS = 30
+export const FEATURED_CONTACT_EMAIL = 'hello@legalaimcp.com'
+
+const SIMPLE_EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+/**
+ * Light client-side email check used only when the optional checkout email field
+ * is non-empty. Blank or whitespace-only input is always accepted.
+ */
+export function isValidOptionalEmail(value: string): boolean {
+  const trimmed = value.trim()
+  if (!trimmed) return true
+  return trimmed.length <= 254 && SIMPLE_EMAIL_RE.test(trimmed)
+}
+
+/**
+ * Build a mailto link for invoice or multi-month Featured questions, pre-filled
+ * with the listing slug when available.
+ */
+export function featuredInquiryMailto(slug?: string): string {
+  const cleanSlug = slug?.trim()
+  const subject = cleanSlug
+    ? `Featured listing question (${cleanSlug})`
+    : 'Featured listing question'
+  return `mailto:${FEATURED_CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}`
+}
 
 // Claude Sonnet 5.5, 2026-11-22: one place that says what a listing's placement is, so the buy
 // button and the checkout route agree. Editorial = featured with no end date; paying on one
@@ -60,14 +85,20 @@ export type CheckoutRequestResult =
  * Used by /pricing picker, /servers/[slug] CTA, and /featured/cancel resume.
  */
 export async function requestFeaturedCheckout(
-  payload: { listing_id?: string; slug?: string },
+  payload: { listing_id?: string; slug?: string; customer_email?: string },
   fetcher: typeof fetch = fetch,
 ): Promise<CheckoutRequestResult> {
+  const body: { listing_id?: string; slug?: string; customer_email?: string } = {}
+  if (payload.listing_id !== undefined) body.listing_id = payload.listing_id
+  if (payload.slug !== undefined) body.slug = payload.slug
+  const trimmedEmail = payload.customer_email?.trim()
+  if (trimmedEmail) body.customer_email = trimmedEmail
+
   try {
     const res = await fetcher('/api/stripe/checkout', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+      body: JSON.stringify(body),
     })
     const data = (await res.json().catch(() => ({}))) as {
       url?: string
