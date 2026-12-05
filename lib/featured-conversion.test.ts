@@ -18,23 +18,30 @@ describe('PricingCheckoutPicker', () => {
     )
     expect(html).toContain('id="pricing-listing-search"')
     expect(html).toContain('id="pricing-listing-select"')
+    expect(html).toContain('id="pricing-customer-email"')
+    expect(html).toContain('type="email"')
+    expect(html).toContain('Work email for Stripe receipt (optional)')
+    expect(html).toContain('See what Featured includes')
     expect(html).toContain('Acme Legal')
     expect(html).toContain('Beta Law')
     expect(html).toContain('One-time $69')
     expect(html).toContain('No auto-renewal')
     expect(html).toContain('Stripe PDF invoice included')
     expect(html).toContain('Live within ~5 min')
+    expect(html).toContain('mailto:hello@legalaimcp.com?subject=Featured%20listing%20question')
     expect(html).toContain('href="/submit"')
     expect(html).toContain('Submit your tool free')
+    expect(html).not.toContain('Featured badge')
   })
 
-  it('auto-selects a single eligible listing so the CTA names it directly', () => {
+  it('auto-selects a single eligible listing so the CTA names it directly and pre-fills mailto slug', () => {
     const html = renderToStaticMarkup(
       createElement(PricingCheckoutPicker, {
         listings: [{ id: '1', slug: 'acme-mcp', name: 'Acme Legal' }],
       }),
     )
     expect(html).toContain('Feature Acme Legal — $69')
+    expect(html).toContain('mailto:hello@legalaimcp.com?subject=Featured%20listing%20question%20(acme-mcp)')
   })
 
   it('falls back cleanly to /servers when no eligible listings are passed', () => {
@@ -72,7 +79,11 @@ describe('FeatureListingCTA', () => {
     expect(html).toContain('Sponsored badge')
     expect(html).not.toContain('Featured badge')
     expect(html).toContain('One-time $69 · No auto-renewal · Stripe PDF invoice included · Live within ~5 min')
-    expect(html).toContain('mailto:hello@legalaimcp.com')
+    expect(html).toContain('id="feature-email-acme"')
+    expect(html).toContain('type="email"')
+    expect(html).toContain('Work email for Stripe receipt (optional)')
+    expect(html).toContain('See what Featured includes')
+    expect(html).toContain('mailto:hello@legalaimcp.com?subject=Featured%20listing%20question%20(acme)')
     expect(html).toContain('Feature Acme Legal — $69')
   })
 

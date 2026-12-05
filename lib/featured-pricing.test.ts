@@ -1,9 +1,11 @@
 import { describe, expect, it, vi } from 'vitest'
 import {
+  featuredInquiryMailto,
   featuredState,
   filterEligibleFeaturedListings,
   filterPickerListings,
   formatFeaturedPrice,
+  isValidOptionalEmail,
   requestFeaturedCheckout,
 } from './featured-pricing'
 
@@ -112,5 +114,53 @@ describe('requestFeaturedCheckout', () => {
       ok: false,
       error: 'Network error starting checkout.',
     })
+  })
+
+  it('includes trimmed customer_email only when non-empty', async () => {
+    const fetcher = vi.fn().mockImplementation(async () =>
+      new Response(JSON.stringify({ url: 'https://checkout.stripe.test/cs_email' }), { status: 200 }),
+    )
+
+    await requestFeaturedCheckout(
+      { listing_id: 'l1', slug: 'acme', customer_email: '  ops@firm.com ' },
+      fetcher,
+    )
+    expect(fetcher).toHaveBeenLastCalledWith('/api/stripe/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ listing_id: 'l1', slug: 'acme', customer_email: 'ops@firm.com' }),
+    })
+
+    await requestFeaturedCheckout(
+      { listing_id: 'l1', slug: 'acme', customer_email: '   ' },
+      fetcher,
+    )
+    expect(fetcher).toHaveBeenLastCalledWith('/api/stripe/checkout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ listing_id: 'l1', slug: 'acme' }),
+    })
+  })
+})
+
+describe('isValidOptionalEmail', () => {
+  it('allows empty or whitespace values and valid emails while rejecting malformed ones', () => {
+    expect(isValidOptionalEmail('')).toBe(true)
+    expect(isValidOptionalEmail('   ')).toBe(true)
+    expect(isValidOptionalEmail('  partner@lawfirm.com ')).toBe(true)
+    expect(isValidOptionalEmail('not-an-email')).toBe(false)
+    expect(isValidOptionalEmail('missing@tld')).toBe(false)
+    expect(isValidOptionalEmail(`${'a'.repeat(250)}@b.com`)).toBe(false)
+  })
+})
+
+describe('featuredInquiryMailto', () => {
+  it('pre-fills the tool slug when provided and falls back cleanly when omitted', () => {
+    expect(featuredInquiryMailto('acme-mcp')).toBe(
+      'mailto:hello@legalaimcp.com?subject=Featured%20listing%20question%20(acme-mcp)',
+    )
+    expect(featuredInquiryMailto()).toBe(
+      'mailto:hello@legalaimcp.com?subject=Featured%20listing%20question',
+    )
   })
 })
