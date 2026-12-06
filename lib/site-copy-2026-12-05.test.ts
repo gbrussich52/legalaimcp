@@ -60,15 +60,16 @@ describe('privacy and terms', () => {
     expect(t).toContain('your email address, a short label for which form on our site you used, and the date and time')
     expect(t).not.toMatch(/—/)
   })
-  it('terms carry the date of their last content change, not the old launch date', () => {
+  it('terms carry the date of their last content change (refund line added 2026-12-05), not the old launch date', () => {
     const t = read('app/terms/page.tsx')
-    expect(t).toContain('Effective November 23, 2026')
+    expect(t).toContain('Effective December 5, 2026')
     expect(t).not.toContain('Effective September 19, 2026')
+    expect(t).not.toContain('Effective November 23, 2026')
   })
   it('the sitemap dates match', () => {
     const s = read('app/sitemap.ts')
     expect(s).toMatch(/privacy: '2026-12-05'/)
-    expect(s).toMatch(/terms: '2026-11-23'/)
+    expect(s).toMatch(/terms: '2026-12-05'/)
   })
 })
 
@@ -77,5 +78,29 @@ describe('home page fallbacks', () => {
     const p = read('app/page.tsx')
     expect(p).not.toMatch(/>\s*Coming soon|Categories coming soon/)
     expect(p.match(/The catalog could not be loaded just now\. Please try again in a minute\./g)).toHaveLength(2)
+  })
+})
+
+// Claude Sonnet 5.5, 2026-12-05: owner approved the refund policy in chat on 2026-12-05.
+describe('refund line', () => {
+  const REFUND = 'If we remove the listing, or it fails our checks, during the 30 days, we refund the $69 in full. Otherwise there is no refund once the placement is live. Write to hello@legalaimcp.com.'
+  const NEUTRAL = 'Payment does not change what we check or what a listing page says.'
+  it('is on /pricing in the terms block and the FAQ, with the neutrality sentence', async () => {
+    const src = read('app/pricing/page.tsx')
+    expect(src).toContain('`' + REFUND.replace('$69', '${PRICE_DISPLAY}').replace('30 days', '${FEATURED_DURATION_DAYS} days') + '`')
+    expect(src.match(/REFUND_LINE/g)!.length).toBeGreaterThanOrEqual(3) // defined once, used in the terms block and the FAQ
+    expect(src).toContain(NEUTRAL)
+    expect(src).toContain("q: 'Can I get a refund?'")
+  })
+  it('is in the paid placement text of /terms', () => {
+    const t = flat(read('app/terms/page.tsx'))
+    expect(t).toContain(REFUND.replace(' Write to hello@legalaimcp.com.', ''))
+    expect(t).toMatch(/Write to\s*\{' '\}\s*hello@legalaimcp\.com/)
+    expect(read('app/terms/page.tsx')).toContain('href="mailto:hello@legalaimcp.com"')
+  })
+  it('uses the same price as the code', async () => {
+    const { FEATURED_PRICE_CENTS, FEATURED_DURATION_DAYS } = await import('./featured-pricing')
+    expect(FEATURED_PRICE_CENTS).toBe(6900)
+    expect(FEATURED_DURATION_DAYS).toBe(30)
   })
 })

@@ -1,6 +1,6 @@
 # 2026-12-05 legit-directory batch
 
-Claude Sonnet 5.5, 2026-12-05. Branch `batch/legit-2026-12-05`. Seven edits, two report-only items (8 and 9, below).
+Claude Sonnet 5.5, 2026-12-05. Branch `batch/legit-2026-12-05`. Seven edits, two report-only items (8 and 9, below), then a second pass (A refund line, B operator records) at the end.
 
 ## 1. /contact page
 
@@ -47,3 +47,21 @@ Claude Sonnet 5.5, 2026-12-05. Branch `batch/legit-2026-12-05`. Seven edits, two
 ## Not changed: items 8 and 9
 
 Report only. Submit copy ("within 48 hours") is untouched.
+
+## Second pass A. Refund line
+
+- Changed: /pricing (next to the price, and as a new FAQ item "Can I get a refund?") and /terms (paid placement section) carry the owner-approved line: "If we remove the listing, or it fails our checks, during the 30 days, we refund the $69 in full. Otherwise there is no refund once the placement is live. Write to hello@legalaimcp.com." /pricing also says "Payment does not change what we check or what a listing page says." The /pricing text is built from the price and day constants, so it cannot drift. Terms "Effective" date is now December 5, 2026; sitemap `terms` date and its test match.
+- Before: no refund terms anywhere. Approved by the owner in chat on 2026-12-05.
+- Not changed: checkout code and Stripe. The refund itself is by email, by hand.
+
+## Second pass B. Operator register records
+
+Source: the 46 research leads in the 2026-12-05 lookup file, treated as leads. Each found register entry was fetched again on 2026-12-05 before it was written. Only the `operator` key was added to a review record; no claim, source or `listing_sha256` changed.
+
+- Found, 16 added: the 15 listings from the lookup plus `courtlistener-mcp` (owner re-verified: exact name, and the tax number on the vendor's donate page matched the IRS record; the number itself is not written anywhere). Ten rest on a GLEIF record (re-read through the GLEIF API for the same record); the others on SEC EDGAR, New York DOS, Oregon, Companies House, the Estonian register and ProPublica. `lex-machina` says "matched on exact name only" in the status text (the shape has no note field on a found record).
+- Looked, found nothing, 11 added as `not_found` with a note naming the registers tried and the date. Where a same-name entry exists but nothing ties it to the vendor (Checkbox, Diligent, Smith.ai, Luminance), the note says so and the entry is not recorded as the operator. Where a register has no open search, the note says we could not check it.
+- No company stated, 14 added as `not_found` with a note that the project names no company. No individual's name is recorded.
+- `canlii-legal-research` reuses the Aralsura Solutions LLP record already on file for `vaquill-ai` (same vendor, same two readers, dated 2026-11-23).
+- Left out: `nyclaw-custom-development` (owner has not chosen the entity name); `cerebra-legal-server` and `kira-systems` (vendor pages blocked us, so no entity name and no search was run); `german-law-mcp` (the vendor names a Swedish AB with a number, but the Swedish registers blocked us). The shape cannot say "we could not read the register", and "We did not find" would mislead there.
+- Before: 46 of 70 reviewed listings printed "We have not yet looked this operator up in a company register." Now 4 of 70 do.
+- Weak spot: the fixed words on a `not_found` record read "We did not find the operator in a public company register." For a real company whose register has no open search (for example Supabase, Inc.) the note explains the limit. If that reads too harsh, the fix is a new shape field, which the admission gate and page schema would need first.

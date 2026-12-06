@@ -15,8 +15,8 @@ export default function TermsPage() {
     <main className="bg-warm-white">
       <section className="max-w-3xl mx-auto px-6 py-20">
         <p className="font-sans text-xs font-bold text-gold-text mb-3">
-          {/* Claude Sonnet 5.5, 2026-12-05: was September 19. Content last changed in 3c8df1a, committed 2026-11-23 (Featured is editorial, Sponsored is paid). */}
-          Effective November 23, 2026
+          {/* Claude Sonnet 5.5, 2026-12-05: was September 19 (content changed 2026-11-23 in 3c8df1a). Bumped again 2026-12-05: refund line added below. */}
+          Effective December 5, 2026
         </p>
         <h1 className="font-display text-4xl sm:text-5xl font-bold text-navy mb-6">Terms of Use</h1>
         <p className="text-lg text-charcoal/75 leading-relaxed mb-14">
@@ -71,6 +71,12 @@ export default function TermsPage() {
               quality, security, or fitness for any purpose. Purchases are processed by Stripe and
               described further on our{' '}
               <Link className="text-gold-text underline" href="/pricing">pricing</Link> page.
+            </p>
+            {/* Claude Sonnet 5.5, 2026-12-05: refund policy the owner approved in chat on 2026-12-05. */}
+            <p className="text-base text-charcoal/75 leading-relaxed mt-4">
+              If we remove the listing, or it fails our checks, during the 30 days, we refund the $69
+              in full. Otherwise there is no refund once the placement is live. Write to{' '}
+              <a className="text-gold-text underline" href="mailto:hello@legalaimcp.com">hello@legalaimcp.com</a>.
             </p>
           </div>
 
