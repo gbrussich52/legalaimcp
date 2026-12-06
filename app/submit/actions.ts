@@ -1,6 +1,11 @@
 'use server'
 
+import { headers } from 'next/headers'
 import { supabase } from '@/lib/supabase'
+import { pilotSourceKey } from '@/lib/pilot-store'
+import { allowSubmission } from '@/lib/submit-rate-limit'
+// Claude Sonnet 5.5, 2026-12-05: hidden trap field. People never see it, so only a bot fills it.
+import { HONEYPOT_FIELD } from '@/lib/submit-honeypot'
 import { z } from 'zod'
 
 /**
@@ -68,10 +73,27 @@ export async function submitListing(
   _prevState: SubmissionState,
   formData: FormData
 ): Promise<SubmissionState> {
+  // Claude Sonnet 5.5, 2026-12-05: a filled trap field gets the normal success screen and no insert, so a bot learns nothing.
+  if (String(formData.get(HONEYPOT_FIELD) ?? '').trim() !== '') {
+    return { success: true, error: null }
+  }
+
   const raw = Object.fromEntries(formData.entries())
   const parsed = submissionSchema.safeParse(raw)
   if (!parsed.success) {
     return { success: false, error: parsed.error.issues[0].message }
+  }
+
+  // Claude Sonnet 5.5, 2026-12-05: per-source hourly limit. pilotSourceKey returns null when the key or the
+  // Vercel address header is missing (local dev, tests); then we skip the limit rather than block real people.
+  let sourceKey: string | null = null
+  try {
+    sourceKey = pilotSourceKey(await headers())
+  } catch {
+    sourceKey = null
+  }
+  if (sourceKey && !allowSubmission(sourceKey)) {
+    return { success: false, error: 'Too many submissions from your connection. Please try again in an hour.' }
   }
 
   const { submitter_email, creator_name, ...listingData } = parsed.data

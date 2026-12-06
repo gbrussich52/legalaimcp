@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { FAQJsonLd } from '../components/JsonLd'
 import { withSocial } from '@/lib/seo-meta'
-import { CHECK_METHODS, FAQS, OPERATOR_METHOD, PAID_SENTENCE } from '@/lib/how-we-verify'
+import { CHECK_METHODS, FAQS, OPERATOR_METHOD, PAID_SENTENCE, REGISTER_LOOKUP_SINCE } from '@/lib/how-we-verify'
 import { NOT_CHECKED } from '@/lib/verification'
 
 // Claude Sonnet 5.5, 2026-11-23: the method page the "Check this yourself" block on every listing links to. It says we are
@@ -45,7 +45,8 @@ export default function HowWeVerifyPage() {
             <ol className="list-decimal pl-6 mt-3 space-y-2">
               <li>We read the vendor&apos;s own pages and keep short quotes from them. The quotes show what the vendor claims. They do not show that the claims are true.</li>
               <li>We run the checks in the table below and record what we saw, with the date.</li>
-              <li>We look for the operator in a public company register. We record what we found, or that we found nothing.</li>
+              {/* Claude Sonnet 5.5, 2026-12-05: was stated for every listing, but 46 of 70 reviewed listings carry no register lookup. The first lookups are dated 2026-11-23 (docs/changes/2026-11-24-followup.md). */}
+              <li>For listings added since {REGISTER_LOOKUP_SINCE}, we look for the operator in a public company register. We record what we found, or that we found nothing. Older listings are being worked through. Each listing page says whether the lookup has been done.</li>
               <li>A person reads the result and says yes before the listing goes up.</li>
             </ol>
           </section>
@@ -94,7 +95,8 @@ export default function HowWeVerifyPage() {
 
           <section aria-labelledby="report">
             <h2 id="report" className={h2}>Report an error</h2>
-            <p className="mt-3">Write to <a href="mailto:hello@legalaimcp.com" className={link}>hello@legalaimcp.com</a>. Say which listing and which line is wrong.</p>
+            {/* Claude Sonnet 5.5, 2026-12-05: links the new /contact page, which says what to send. */}
+            <p className="mt-3">Write to <a href="mailto:hello@legalaimcp.com" className={link}>hello@legalaimcp.com</a>. Say which listing and which line is wrong. The <Link href="/contact" className={link}>contact page</Link> says what to send.</p>
           </section>
 
           <section aria-labelledby="faq">

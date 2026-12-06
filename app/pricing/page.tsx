@@ -30,6 +30,9 @@ const PRICE_DISPLAY = formatFeaturedPrice(FEATURED_PRICE_CENTS)
 // the page and as FAQPage JSON-LD (house SEO standard). Every answer restates
 // how the code works today: free review-gated listing, one Checkout payment,
 // a fixed run, the Sponsored label, and tie-only effect in MCP search.
+// Claude Sonnet 5.5, 2026-12-05: refund policy the owner approved in chat on 2026-12-05. One string so the page, the FAQ and /terms cannot drift.
+const REFUND_LINE = `If we remove the listing, or it fails our checks, during the ${FEATURED_DURATION_DAYS} days, we refund the ${PRICE_DISPLAY} in full. Otherwise there is no refund once the placement is live. Write to hello@legalaimcp.com.`
+
 const PRICING_FAQS = [
   {
     q: 'Does it cost anything to be listed?',
@@ -46,6 +49,10 @@ const PRICING_FAQS = [
   {
     q: 'Does Featured change MCP search results?',
     a: 'Only for ties. Search ranks by how well a tool matches the question first. Featured moves a tool up only among equally good matches.',
+  },
+  {
+    q: 'Can I get a refund?',
+    a: REFUND_LINE,
   },
   {
     q: 'Does Featured guarantee traffic or leads?',
@@ -103,6 +110,10 @@ export default async function PricingPage() {
         <p className="font-body text-sm text-charcoal/75 mb-6">
           One payment. No automatic renewal. Placement does not guarantee
           impressions, clicks, leads, or sales.
+        </p>
+        {/* Claude Sonnet 5.5, 2026-12-05: refund terms next to the price, plus the neutrality sentence. */}
+        <p className="font-body text-sm text-charcoal/75 mb-6">
+          {REFUND_LINE} Payment does not change what we check or what a listing page says.
         </p>
         <ul className="space-y-2 font-body text-charcoal/80 mb-8">
           <li>✓ Sort boost on /servers, category pages, and homepage Featured grid</li>

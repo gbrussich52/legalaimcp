@@ -4,6 +4,7 @@ import React, { useActionState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import Link from 'next/link'
 import { submitListing, SubmissionState } from '../submit/actions'
+import { HONEYPOT_FIELD } from '@/lib/submit-honeypot'
 import { CATEGORY_LABELS } from '@/lib/constants'
 
 // ── Step definitions ─────────────────────────────────────────────────────────
@@ -120,6 +121,13 @@ export default function SubmitForm() {
     <form action={formAction}>
       {/* Hidden inputs so all field values are in FormData on submit */}
       {hiddenFields}
+      {/* Claude Sonnet 5.5, 2026-12-05: trap field for bots. Off screen, skipped by keyboard and screen readers, never autofilled. */}
+      <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
+        <label>
+          Leave this field empty
+          <input type="text" name={HONEYPOT_FIELD} tabIndex={-1} autoComplete="off" defaultValue="" />
+        </label>
+      </div>
 
       {/* Step indicator */}
       <div className="flex items-center gap-3 mb-10">

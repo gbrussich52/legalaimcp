@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { CATEGORY_LABELS, PRICING_LABELS } from '@/lib/constants'
 import { VerifiedBadge } from './VerifiedBadge'
+import { OwnOperatorLabel } from './OwnOperatorNote'
 import type { ListingCardData } from '@/lib/types'
 
 /**
@@ -54,6 +55,8 @@ export function RoundupItem({
             <span className="text-xs bg-amber-50 text-gold-text rounded-full px-2.5 py-1">
               {pricingLabel}
             </span>
+            {/* Claude Sonnet 5.5, 2026-12-05: label for a listing run by this site's own operator. */}
+            <OwnOperatorLabel slug={listing.slug} />
           </div>
 
           <Link

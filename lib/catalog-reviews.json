@@ -114,6 +114,13 @@
         "creator_url": "https://github.com/awslabs",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "AMAZON WEB SERVICES, INC.",
+        "register": "GLEIF, the global LEI database (the company reports its own record; it is not a government register)",
+        "url": "https://search.gleif.org/#/record/2549000I2PRQGGIGCA75",
+        "status": "an active LEI record, Delaware file 4152954",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -194,6 +201,14 @@
         "creator_url": "https://github.com/Vaquill-AI",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "Aralsura Solutions LLP",
+        "register": "two public mirrors of India's company register (ZaubaCorp and The Company Check)",
+        "url": "https://www.zaubacorp.com/ARALSURA-SOLUTIONS-LLP-ACK-2045",
+        "status": "active, LLPIN ACK-2045 (the official register needs a sign-in, so we read mirrors)",
+        "checked_at": "2026-11-23",
+        "formed": "2024-11-04"
       }
     },
     {
@@ -416,6 +431,13 @@
         "creator_url": "https://www.anthropic.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "ANTHROPIC, PBC",
+        "register": "GLEIF, the global LEI database (the company reports its own record; it is not a government register)",
+        "url": "https://search.gleif.org/#/record/984500B6DEB8CEBC4Z70",
+        "status": "an active LEI record, Delaware file 4860621",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -474,6 +496,13 @@
         "creator_url": "https://www.clio.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "Themis Solutions Inc.",
+        "register": "GLEIF, the global LEI database (the company reports its own record; it is not a government register)",
+        "url": "https://search.gleif.org/#/record/894500EI9JPDKH9LDJ36",
+        "status": "an active LEI record, British Columbia registration 1624097-6",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -515,6 +544,10 @@
         "creator_url": "https://github.com/CHLEGAL",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The project is kept under a personal GitHub account, and its README names no company. On 2026-12-05 we read it for a company name and found none, so there was nothing to look up in a register."
       }
     },
     {
@@ -555,6 +588,13 @@
         "creator_url": "https://www.thomsonreuters.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "THOMSON REUTERS CORP /CAN/",
+        "register": "the US SEC's EDGAR filer database",
+        "url": "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1075124",
+        "status": "an SEC filer, incorporated in Ontario, Canada, CIK 1075124",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -660,6 +700,13 @@
         "creator_url": "https://concord.app/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "CONCORD WORLDWIDE, INC.",
+        "register": "the New York Department of State corporation records",
+        "url": "https://data.ny.gov/resource/n9v6-gdp6.json?dos_id=5517318",
+        "status": "a Delaware corporation registered in New York since 2019-03-20, DOS ID 5517318",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -700,6 +747,10 @@
         "creator_url": "https://github.com/john-walkoe",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The project is kept under a personal GitHub account, and its README names no company. On 2026-12-05 we read it for a company name and found none, so there was nothing to look up in a register."
       }
     },
     {
@@ -760,6 +811,13 @@
         "creator_url": "https://free.law",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "Free Law Project",
+        "register": "IRS exempt-organization data, as shown by ProPublica Nonprofit Explorer",
+        "url": "https://projects.propublica.org/nonprofits/search?q=free+law+project",
+        "status": "a 501(c)(3) nonprofit, Oakland CA; tax number matches the vendor's donate page",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -800,6 +858,10 @@
         "creator_url": "https://github.com/blakeox",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The project is kept under a personal GitHub account, and its README names no company. On 2026-12-05 we read it for a company name and found none, so there was nothing to look up in a register."
       }
     },
     {
@@ -1109,6 +1171,13 @@
         "creator_url": "https://www.firecrawl.dev",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "SIDEGUIDE TECHNOLOGIES INC.",
+        "register": "the Oregon Secretary of State business registry",
+        "url": "https://data.oregon.gov/resource/tckn-sxa6.json?registry_number=265506395",
+        "status": "a Delaware corporation registered in Oregon since 2026-11-19, number 265506395",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -1151,6 +1220,10 @@
         "creator_url": "https://github.com/roboulos",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The project is kept under a personal GitHub account, and its README names no company. On 2026-12-05 we read it for a company name and found none, so there was nothing to look up in a register."
       }
     },
     {
@@ -1344,6 +1417,13 @@
         "creator_url": "https://www.harvey.ai/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "HARVEY AI CORPORATION",
+        "register": "GLEIF, the global LEI database (the company reports its own record; it is not a government register)",
+        "url": "https://search.gleif.org/#/record/2549005G9FKTMALDPE60",
+        "status": "an active LEI record, Delaware file 6912364",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -1385,6 +1465,13 @@
         "creator_url": "https://www.harvey.ai/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "HARVEY AI CORPORATION",
+        "register": "GLEIF, the global LEI database (the company reports its own record; it is not a government register)",
+        "url": "https://search.gleif.org/#/record/2549005G9FKTMALDPE60",
+        "status": "an active LEI record, Delaware file 6912364",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -1432,6 +1519,13 @@
         "creator_url": "https://imanage.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "IMANAGE LLC",
+        "register": "GLEIF, the global LEI database (the company reports its own record; it is not a government register)",
+        "url": "https://search.gleif.org/#/record/549300WE0S3LHTE5B264",
+        "status": "an active LEI record, Delaware file 5719134",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -1518,6 +1612,13 @@
         "creator_url": "https://ironcladapp.com/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "Ironclad, Inc.",
+        "register": "GLEIF, the global LEI database (the company reports its own record; it is not a government register)",
+        "url": "https://search.gleif.org/#/record/2549007VKNL4NPLHLI33",
+        "status": "an active LEI record, Delaware file 5592154",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -1711,6 +1812,10 @@
         "creator_url": "https://github.com/agentic-ops",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The project is kept under a personal GitHub account, and its README names no company. On 2026-12-05 we read it for a company name and found none, so there was nothing to look up in a register."
       }
     },
     {
@@ -1771,6 +1876,10 @@
         "creator_url": "https://github.com/Mahender22",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The project is kept under a personal GitHub account, and its license names only the project, not a company. On 2026-12-05 we read it for a company name and found none, so there was nothing to look up in a register."
       }
     },
     {
@@ -1810,6 +1919,13 @@
         "creator_url": "https://www.lexisnexis.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "RELX INC.",
+        "register": "GLEIF, the global LEI database (the company reports its own record; it is not a government register)",
+        "url": "https://search.gleif.org/#/record/549300TEN8O7HZZY5K14",
+        "status": "an active LEI record, Delaware file 6948609 (matched on exact name only)",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -2155,6 +2271,10 @@
         "creator_url": "https://github.com/TCoder920",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The project is kept under a personal GitHub account, and its README names no company. On 2026-12-05 we read it for a company name and found none, so there was nothing to look up in a register."
       }
     },
     {
@@ -2195,6 +2315,10 @@
         "creator_url": "https://www.getpageguard.com/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The vendor's terms and privacy pages name no legal entity, and its GitHub organization lists no company name. On 2026-12-05 we read them for one and found none, so there was nothing to look up in a register."
       }
     },
     {
@@ -2236,6 +2360,10 @@
         "creator_url": "https://github.com/feamster",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The project is kept under a personal GitHub account, and its README names no company. On 2026-12-05 we read it for a company name and found none, so there was nothing to look up in a register."
       }
     },
     {
@@ -2289,6 +2417,14 @@
         "creator_url": "https://sylphx.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "SYLPHX LIMITED",
+        "register": "UK Companies House",
+        "url": "https://find-and-update.company-information.service.gov.uk/company/16438428",
+        "status": "active private limited company, number 16438428",
+        "checked_at": "2026-12-05",
+        "formed": "2025-05-08"
       }
     },
     {
@@ -2349,6 +2485,10 @@
         "creator_url": "https://piiblackout.com/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The vendor's terms and privacy pages name an individual as the operator, not a company. We do not record an individual's name. On 2026-12-05 we found no company to look up in a register."
       }
     },
     {
@@ -2676,6 +2816,10 @@
         "creator_url": "https://1102tools.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The vendor's privacy page says the project is built and run by one person and is not a business. On 2026-12-05 we found no company to look up in a register."
       }
     },
     {
@@ -2716,6 +2860,13 @@
         "creator_url": "https://www.relativity.com/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "Relativity ODA LLC",
+        "register": "GLEIF, the global LEI database (the company reports its own record; it is not a government register)",
+        "url": "https://search.gleif.org/#/record/8945008LY0OO2SS3N857",
+        "status": "an active LEI record, Delaware file 5668816",
+        "checked_at": "2026-12-05"
       }
     },
     {
@@ -2781,6 +2932,14 @@
         "creator_url": "https://www.scoro.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "Scoro Software OÜ",
+        "register": "the Estonian e-Business Register (e-Äriregister)",
+        "url": "https://ariregister.rik.ee/eng/company/10806081",
+        "status": "entered in the register, code 10806081",
+        "checked_at": "2026-12-05",
+        "formed": "2001-09-27"
       }
     },
     {
@@ -3364,6 +3523,10 @@
         "creator_url": "https://github.com/georgejeffers",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The package lists an individual as its author and names no company. We do not record an individual's name. On 2026-12-05 we found no company to look up in a register."
       }
     },
     {
@@ -3502,6 +3665,10 @@
         "creator_url": "https://github.com/davendra",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The license names an individual trading under a business name, not a company. We do not record the name. On 2026-12-05 we found no company to look up in a register."
       }
     },
     {
@@ -3543,6 +3710,10 @@
         "creator_url": "https://github.com/JamesANZ",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The project is kept under a personal GitHub account, and its README names no company. On 2026-12-05 we read it for a company name and found none, so there was nothing to look up in a register."
       }
     },
     {
@@ -3741,6 +3912,13 @@
         "creator_url": "https://vlex.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "Themis Solutions Inc.",
+        "register": "GLEIF, the global LEI database (the company reports its own record; it is not a government register)",
+        "url": "https://search.gleif.org/#/record/894500EI9JPDKH9LDJ36",
+        "status": "an active LEI record, British Columbia registration 1624097-6",
+        "checked_at": "2026-12-05"
       }
     },
     {

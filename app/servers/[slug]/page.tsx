@@ -13,6 +13,7 @@ import { BreadcrumbJsonLd } from '../../components/JsonLd'
 import { isMcpEndpointUrl } from '@/lib/mcp-endpoint'
 import { ListingCard } from '../../components/ListingCard'
 import { VerifiedBadge } from '../../components/VerifiedBadge'
+import { OwnOperatorLabel, OwnOperatorDisclosure } from '../../components/OwnOperatorNote'
 import { LeadGenCTA } from '../../components/LeadGenCTA'
 import { FeatureListingCTA } from '../../components/FeatureListingCTA'
 import { CATEGORY_LABELS, PRICING_LABELS, SITE_URL } from '@/lib/constants'
@@ -194,6 +195,8 @@ export default async function ListingDetailPage({
             verifiedAt={listing.verified_at}
             showDate
           />
+          {/* Claude Sonnet 5.5, 2026-12-05: label and one-sentence disclosure for a listing run by this site's own operator. */}
+          <OwnOperatorLabel slug={listing.slug} />
           {listing.featured && (
             <span
               className="text-xs bg-navy text-white rounded-full px-2.5 py-1"
@@ -203,6 +206,7 @@ export default async function ListingDetailPage({
             </span>
           )}
         </div>
+        <OwnOperatorDisclosure slug={listing.slug} />
       </div>
 
       {/* Claude Sonnet 5.5, 2026-11-12: answer-first paragraph (about 50 words) for listings with reviewed

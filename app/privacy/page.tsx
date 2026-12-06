@@ -15,7 +15,8 @@ export default function PrivacyPage() {
     <main className="bg-warm-white">
       <section className="max-w-3xl mx-auto px-6 py-20">
         <p className="font-sans text-xs font-bold text-gold-text mb-3">
-          Effective September 19, 2026
+          {/* Claude Sonnet 5.5, 2026-12-05: date bumped because the checklist email form is now described below. */}
+          Effective December 5, 2026
         </p>
         <h1 className="font-display text-4xl sm:text-5xl font-bold text-navy mb-6">Privacy Policy</h1>
         <p className="text-lg text-charcoal/75 leading-relaxed mb-14">
@@ -55,9 +56,17 @@ export default function PrivacyPage() {
                 contact email, and &mdash; if you provide one &mdash; the integration endpoint you
                 want reviewed.
               </li>
+              {/* Claude Sonnet 5.5, 2026-12-05: the checklist email form stores data but the policy never named it. Fields match app/checklist/actions.ts and the subscribers table. */}
+              <li>
+                <span className="text-navy font-medium">Free checklist</span> (the email box that
+                leads to <Link className="text-gold-text underline" href="/checklist">/checklist</Link>):
+                your email address, a short label for which form on our site you used, and the date
+                and time. We keep it to know who asked for the checklist and which page they used. You
+                can read the checklist without giving an email.
+              </li>
             </ul>
             <p className="text-base text-charcoal/75 leading-relaxed mt-4">
-              Both forms ask you to keep examples fictional and free of real client or case data; we
+              The tool and pilot forms ask you to keep examples fictional and free of real client or case data; we
               don&apos;t want it and don&apos;t need it to review a submission or scope a pilot.
             </p>
           </div>
@@ -84,8 +93,8 @@ export default function PrivacyPage() {
           <div>
             <h2 className="font-display text-2xl font-semibold text-navy mb-4">How we use it</h2>
             <p className="text-base text-charcoal/75 leading-relaxed">
-              Form submissions are used only to review your listing or pilot request and to contact
-              you about it. We don&apos;t sell, rent, or share your information with third parties,
+              Form submissions are used only for what is said above: to review your listing or pilot request
+              and contact you about it, and to keep a list of people who asked for the checklist. We don&apos;t sell, rent, or share your information with third parties,
               and we don&apos;t send marketing email unless you explicitly asked for it.
             </p>
           </div>

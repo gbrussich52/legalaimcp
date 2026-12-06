@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { CATEGORY_LABELS, PRICING_LABELS } from '@/lib/constants'
 import { sanitizeLogoUrl } from '@/lib/logo-url'
 import { VerifiedBadge } from './VerifiedBadge'
+import { OwnOperatorLabel } from './OwnOperatorNote'
 import type { ListingCardData } from '@/lib/types'
 
 export function ListingCard({ listing }: { listing: ListingCardData }) {
@@ -51,6 +52,8 @@ export function ListingCard({ listing }: { listing: ListingCardData }) {
           {pricingLabel}
         </span>
         <VerifiedBadge verified={listing.verified} verifiedAt={listing.verified_at} />
+        {/* Claude Sonnet 5.5, 2026-12-05: label for a listing run by this site's own operator. */}
+        <OwnOperatorLabel slug={listing.slug} />
         {listing.featured && (
           <span
             className="text-xs bg-navy text-white rounded-full px-2.5 py-1"
