@@ -27,6 +27,8 @@ import { CATEGORY_CONTENT } from '@/lib/category-content'
  * underscores ('legal_research') — same mapping the category page uses.
  */
 
+export const revalidate = 300
+
 const ROUNDUP_SUFFIX = '-mcp-servers'
 const ROUNDUP_SIZE = 10
 

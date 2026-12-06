@@ -1,15 +1,16 @@
-// Claude Fable 5.2, 2026-12-02: Hallmark pass leftovers found in the preview check: sentence-case labels, no trailing arrow on links.
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo, useState, type FormEvent } from 'react'
 import Link from 'next/link'
 import {
   FEATURED_PRICE_CENTS,
   filterPickerListings,
   formatFeaturedPrice,
+  isValidOptionalEmail,
   requestFeaturedCheckout,
   type PickerListing,
 } from '@/lib/featured-pricing'
+import { FeaturedIncludesDetails } from './FeaturedIncludesDetails'
 
 const PRICE_LABEL = formatFeaturedPrice(FEATURED_PRICE_CENTS)
 
@@ -24,6 +25,7 @@ export function PricingCheckoutPicker({
 }) {
   const [query, setQuery] = useState('')
   const [selectedId, setSelectedId] = useState('')
+  const [customerEmail, setCustomerEmail] = useState('')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
 
@@ -39,13 +41,19 @@ export function PricingCheckoutPicker({
     return filtered.find((l) => l.id === selectedId) ?? null
   }, [filtered, selectedId])
 
-  async function handleCheckout() {
+  async function handleCheckout(e?: FormEvent<HTMLFormElement>) {
+    e?.preventDefault()
     if (!activeListing) return
+    if (!isValidOptionalEmail(customerEmail)) {
+      setError('Enter a valid email address or leave it blank.')
+      return
+    }
     setLoading(true)
     setError(null)
     const result = await requestFeaturedCheckout({
       listing_id: activeListing.id,
       slug: activeListing.slug,
+      customer_email: customerEmail,
     })
     if (!result.ok) {
       setError(result.error)
@@ -64,7 +72,7 @@ export function PricingCheckoutPicker({
           </Link>
         </div>
       ) : (
-        <div className="space-y-3">
+        <form noValidate onSubmit={handleCheckout} className="space-y-3">
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label
@@ -130,12 +138,32 @@ export function PricingCheckoutPicker({
             </p>
           )}
 
-          <div className="pt-1">
+          <div className="flex flex-col sm:flex-row sm:items-end gap-3 pt-1">
+            <div className="flex-1 min-w-0">
+              <label
+                htmlFor="pricing-customer-email"
+                className="block font-sans text-xs font-medium text-charcoal/80 mb-1"
+              >
+                Work email for Stripe receipt (optional)
+              </label>
+              <input
+                id="pricing-customer-email"
+                type="email"
+                inputMode="email"
+                autoComplete="email"
+                value={customerEmail}
+                onChange={(e) => {
+                  setCustomerEmail(e.target.value)
+                  if (error) setError(null)
+                }}
+                placeholder="you@company.com"
+                className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 font-body text-sm text-navy placeholder:text-charcoal/45 focus:border-navy focus:outline-none focus:ring-2 focus:ring-navy/15"
+              />
+            </div>
             <button
-              type="button"
-              onClick={handleCheckout}
+              type="submit"
               disabled={loading || !activeListing}
-              className="btn-primary w-full sm:w-auto text-center disabled:opacity-60 disabled:cursor-not-allowed"
+              className="btn-primary w-full sm:w-auto shrink-0 text-center disabled:opacity-60 disabled:cursor-not-allowed"
             >
               {loading
                 ? 'Starting checkout…'
@@ -150,8 +178,10 @@ export function PricingCheckoutPicker({
               {error}
             </p>
           )}
-        </div>
+        </form>
       )}
+
+      <FeaturedIncludesDetails slug={activeListing?.slug} />
 
       <div className="pt-2 border-t border-gold/25 space-y-1.5 font-body text-xs text-charcoal/75">
         <p>
