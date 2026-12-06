@@ -1338,8 +1338,8 @@
       "operator": {
         "name": "Ansvar Systems AB",
         "register": "the EU VIES VAT number check (a European Commission VAT register, not the Swedish company register)",
-        "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/SE/vat/559547222501",
-        "status": "a valid VAT registration, SE559547222501, at Ingemarsboda 565, 841 74 Fränsta; the number and address match the vendor's privacy notice",
+        "url": "https://ec.europa.eu/taxation_customs/vies/",
+        "status": "a valid VAT registration; the number and address match the vendor's privacy notice",
         "checked_at": "2026-12-06"
       }
     },
@@ -3152,7 +3152,7 @@
       "operator": {
         "name": "SMOKEBALL INC",
         "register": "the Texas Comptroller franchise tax records (data.texas.gov)",
-        "url": "https://data.texas.gov/resource/9cir-efmm.json?taxpayer_number=32070052363",
+        "url": "https://data.texas.gov/resource/9cir-efmm.json?taxpayer_name=SMOKEBALL%20INC",
         "status": "a foreign corporation at 200 W Adams St, Ste 1450, Chicago, the address the vendor's terms give for Smokeball Incorporated",
         "checked_at": "2026-12-06"
       }
@@ -3280,7 +3280,7 @@
       "operator": {
         "name": "SUPABASE, INC.",
         "register": "the Texas Comptroller franchise tax records (data.texas.gov)",
-        "url": "https://data.texas.gov/resource/9cir-efmm.json?taxpayer_number=32097447885",
+        "url": "https://data.texas.gov/resource/9cir-efmm.json?taxpayer_name=SUPABASE%2C%20INC.",
         "status": "a foreign corporation at 3500 S Dupont Hwy, Dover, DE, the registered address the vendor's terms give for Supabase, Inc.",
         "checked_at": "2026-12-06"
       }
@@ -3534,7 +3534,7 @@
       "operator": {
         "name": "PROFITSOLV PURCHASER, INC",
         "register": "the Texas Comptroller franchise tax records (data.texas.gov)",
-        "url": "https://data.texas.gov/resource/9cir-efmm.json?taxpayer_number=32079932854",
+        "url": "https://data.texas.gov/resource/9cir-efmm.json?taxpayer_name=PROFITSOLV%20PURCHASER%2C%20INC",
         "status": "a foreign corporation at 1555 Palm Beach Lakes Blvd, Ste 220, West Palm Beach, FL, the address in the footer of timesolv.com, which names ProfitSolv Purchaser, Inc.",
         "checked_at": "2026-12-06"
       }

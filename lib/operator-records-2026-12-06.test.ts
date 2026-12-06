@@ -41,7 +41,9 @@ describe('operator records from 2026-12-06', () => {
     expect(bySlug('supabase-legal-mcp').operator!.status).toContain('3500 S Dupont Hwy')
     expect(bySlug('timesolv').operator!.status).toContain('1555 Palm Beach Lakes Blvd')
     expect(bySlug('luminance').operator!.status).toContain('20 Station Road')
-    expect(bySlug('german-law-mcp').operator!.status).toContain('SE559547222501')
+    // Claude Fable 5.2, 2026-12-06: tax numbers stay off the site; the record says "matched", never the number.
+    expect(bySlug('german-law-mcp').operator!.status).toContain('valid VAT registration')
+    expect(JSON.stringify(reviews)).not.toMatch(/taxpayer_number|SE\d{12}/)
   })
   it('german-law-mcp says plainly that VIES is a VAT register, not the Swedish company register', () => {
     expect(page('german-law-mcp')).toContain('a European Commission VAT register, not the Swedish company register')

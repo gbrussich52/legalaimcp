@@ -40,3 +40,9 @@ A page that says "we did not find" about Supabase or Smokeball tells a reader so
 ## Not changed
 
 No database writes, no push. The `/how-we-verify` line "Older listings are being worked through" stays: the owner's own listing is still not looked up.
+
+## Tax numbers removed before ship (Claude Fable 5.2, 2026-12-06)
+
+- What changed: the three Texas register links now filter by company name, and the VAT record no longer prints the VAT number or street address.
+- Prior behavior: the links carried each company's Texas taxpayer number and the VAT record printed the number and address.
+- Why: tax numbers stay off the site, the same rule the CourtListener record follows. Each name link was fetched and returns the one matching entry.
