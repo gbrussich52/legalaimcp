@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import { fitTitle, fitDescription, FILLER, withSocial } from '@/lib/seo-meta'
 import type { Metadata } from 'next'
 import { serverPageTitle } from '@/lib/server-title'
@@ -50,22 +51,26 @@ const SETUP_GUIDES: Record<string, { path: string; label: string }> = {
   },
 }
 
+export const revalidate = 300
+
+const getPublishedListing = cache(async (slug: string): Promise<ListingDetailData | null> => {
+  if (isCatalogQuarantined({ slug }) || !supabase) return null
+  const { data } = await supabase
+    .from('listings')
+    .select(LISTING_DETAIL_COLUMNS)
+    .eq('slug', slug)
+    .eq('status', 'published')
+    .single<ListingDetailData>()
+  return data ?? null
+})
+
 async function buildMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  if (isCatalogQuarantined({ slug })) return { title: 'Tool Not Found' }
-  if (!supabase) return { title: 'Tool Not Found' }
-
-  // Q3: metadata only needs name/tagline/slug — skip the 2000-char description.
-  const { data: listing } = await supabase
-    .from('listings')
-    .select('name, tagline, slug')
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .single()
+  const listing = await getPublishedListing(slug)
 
   if (!listing) return { title: 'Tool Not Found' }
 
@@ -98,18 +103,8 @@ export default async function ListingDetailPage({
 }) {
   const { slug } = await params
 
-  if (isCatalogQuarantined({ slug })) notFound()
-
-  if (!supabase) notFound()
-
-  const { data: listing } = await supabase
-    .from('listings')
-    .select(LISTING_DETAIL_COLUMNS)
-    .eq('slug', slug)
-    .eq('status', 'published')
-    .single<ListingDetailData>()
-
-  if (!listing) notFound()
+  const listing = await getPublishedListing(slug)
+  if (!listing || !supabase) notFound()
 
   // Fetch up to 3 related listings in the same category, excluding the current
   // one. Q3: card columns only — the related grid never shows description.

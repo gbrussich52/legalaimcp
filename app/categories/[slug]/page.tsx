@@ -1,3 +1,4 @@
+import { cache } from 'react'
 import { fitTitle, fitDescription, FILLER, withSocial } from '@/lib/seo-meta'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -34,19 +35,25 @@ import {
  * lib/category-content.ts before editing copy.
  */
 
+export const revalidate = 300
+
+const getCategory = cache(async (slug: string): Promise<Category | null> => {
+  if (!supabase) return null
+  const { data } = await supabase
+    .from('categories')
+    .select(CATEGORY_COLUMNS)
+    .eq('slug', slug)
+    .single<Category>()
+  return data ?? null
+})
+
 async function buildMetadata({
   params,
 }: {
   params: Promise<{ slug: string }>
 }): Promise<Metadata> {
   const { slug } = await params
-  if (!supabase) return { title: 'Category Not Found' }
-
-  const { data: category } = await supabase
-    .from('categories')
-    .select('name, description')
-    .eq('slug', slug)
-    .single()
+  const category = await getCategory(slug)
 
   if (!category) return { title: 'Category Not Found' }
 
@@ -78,12 +85,12 @@ export default async function CategoryPage({
 
   if (!supabase) notFound()
 
-  // One round-trip for everything: this category, its listings, and the
-  // sibling list for cross-links. Category slugs use hyphens
-  // ('document-processing'); the listings enum uses underscores.
+  // One round-trip for everything: this category (deduplicated with buildMetadata via
+  // React.cache), its listings, and the sibling list for cross-links. Category slugs use
+  // hyphens ('document-processing'); the listings enum uses underscores.
   const categoryEnum = slug.replace(/-/g, '_')
-  const [categoryRes, listingsRes, siblingsRes] = await Promise.all([
-    supabase.from('categories').select(CATEGORY_COLUMNS).eq('slug', slug).single<Category>(),
+  const [category, listingsRes, siblingsRes] = await Promise.all([
+    getCategory(slug),
     // Claude Sonnet 5.5, 2026-11-23: paid term first (non-null end date), then verified, then featured, then name.
     // The pricing page promises a sort boost here; with verified first, a new paid listing (unverified) ranked below
     // every verified plain one. Order spec and tests live in lib/featured-order.ts.
@@ -97,7 +104,6 @@ export default async function CategoryPage({
     supabase.from('categories').select('slug, name').neq('slug', slug).order('name'),
   ])
 
-  const category = categoryRes.data
   if (!category) notFound()
 
   const safeListings: ListingCardData[] = listingsRes.data || []
