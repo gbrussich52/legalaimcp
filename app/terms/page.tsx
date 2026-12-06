@@ -15,7 +15,8 @@ export default function TermsPage() {
     <main className="bg-warm-white">
       <section className="max-w-3xl mx-auto px-6 py-20">
         <p className="font-sans text-xs font-bold text-gold-text mb-3">
-          Effective September 19, 2026
+          {/* Claude Sonnet 5.5, 2026-12-05: was September 19. Content last changed in 3c8df1a, committed 2026-11-23 (Featured is editorial, Sponsored is paid). */}
+          Effective November 23, 2026
         </p>
         <h1 className="font-display text-4xl sm:text-5xl font-bold text-navy mb-6">Terms of Use</h1>
         <p className="text-lg text-charcoal/75 leading-relaxed mb-14">

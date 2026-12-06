@@ -22,8 +22,9 @@ import { CATEGORY_CONTENT } from '@/lib/category-content'
 // gap-query pass (home FAQ, /servers, flagship roundup, /best template, category template, Clio guide).
 const MODIFIED = {
   home: '2026-11-12',
-  privacy: '2026-09-19',
-  terms: '2026-09-19',
+  // Claude Sonnet 5.5, 2026-12-05: privacy now names the checklist form; terms date matches its last content change (2026-11-23).
+  privacy: '2026-12-05',
+  terms: '2026-11-23',
   servers: '2026-11-12',
   mcp: '2026-10-19',
   submit: '2026-06-10',
@@ -39,6 +40,8 @@ const MODIFIED = {
   howWeVerify: '2026-11-23',
   bestCategoryTemplate: BEST_ROUNDUP_MODIFIED,
   categoryIndex: '2026-11-12',
+  // Claude Sonnet 5.5, 2026-12-05: new /contact page; fixed date, never new Date().
+  contact: '2026-12-05',
 } as const
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -96,6 +99,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: MODIFIED.howWeVerify,
       changeFrequency: 'monthly',
       priority: 0.6,
+    },
+    {
+      url: `${SITE_URL}/contact`,
+      lastModified: MODIFIED.contact,
+      changeFrequency: 'yearly',
+      priority: 0.3,
     },
     {
       url: `${SITE_URL}/blog`,

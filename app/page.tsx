@@ -210,7 +210,8 @@ export default async function HomePage() {
             </div>
           ) : (
             <p className="mt-10 text-charcoal/80 font-body">
-              Coming soon — we&apos;re curating the best legal AI tools.
+              {/* Claude Sonnet 5.5, 2026-12-05: was "Coming soon"; the empty list means the catalog did not load, not that tools are on the way. */}
+              The catalog could not be loaded just now. Please try again in a minute.
             </p>
           )}
 
@@ -244,7 +245,8 @@ export default async function HomePage() {
             </div>
           ) : (
             <p className="mt-10 text-charcoal/80 font-body text-center">
-              Categories coming soon.
+              {/* Claude Sonnet 5.5, 2026-12-05: same fix as the tools fallback above. */}
+              The catalog could not be loaded just now. Please try again in a minute.
             </p>
           )}
         </div>

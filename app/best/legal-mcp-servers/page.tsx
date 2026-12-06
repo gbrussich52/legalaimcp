@@ -8,6 +8,7 @@ import { LISTING_CARD_COLUMNS, type ListingCardData } from '@/lib/types'
 import { fitTitle, withSocial } from '@/lib/seo-meta'
 import { SITE_URL } from '@/lib/constants'
 import { CATEGORY_CONTENT } from '@/lib/category-content'
+import { newestCheckDate } from '@/lib/newest-check-date'
 
 const PAGE_TITLE = 'Legal MCP Servers & AI Tools: Compare Before Setup'
 const PAGE_DESCRIPTION =
@@ -48,6 +49,8 @@ export default async function BestLegalMcpServersPage() {
   }
 
   const categoryLinks = Object.entries(CATEGORY_CONTENT)
+  // Claude Sonnet 5.5, 2026-12-05: was a typed-in review date that never moved. Now the newest link-check date among the listings shown.
+  const checkedOn = newestCheckDate(listings)
 
   return (
     <>
@@ -80,9 +83,11 @@ export default async function BestLegalMcpServersPage() {
 
         {/* Header */}
         <div className="mb-10 max-w-3xl">
-          <p className="font-sans text-xs font-bold text-gold-text mb-3">
-            Reviewed October 17, 2026
-          </p>
+          {checkedOn && (
+            <p className="font-sans text-xs font-bold text-gold-text mb-3">
+              Links last checked {checkedOn}
+            </p>
+          )}
           <h1 className="font-display text-4xl md:text-5xl font-bold text-navy leading-tight">
             Compare legal MCP servers and AI tools
           </h1>

@@ -21,6 +21,8 @@ const RESOURCES = [
   // Claude Sonnet 5.5, 2026-11-23: the method page behind the Check this yourself block.
   { href: '/how-we-verify', label: 'How we check listings' },
   { href: '/about', label: 'About' },
+  // Claude Sonnet 5.5, 2026-12-05: /contact page added (it was a 404).
+  { href: '/contact', label: 'Contact' },
 ]
 
 export function Footer() {

@@ -58,6 +58,10 @@ export const OPERATOR_METHOD = {
   howToRepeat: 'Search the register named on the listing for the operator’s name.',
 }
 
+// Claude Sonnet 5.5, 2026-12-05: the date the company-register lookup became part of the review. The first operator
+// records in lib/catalog-reviews.json are dated 2026-11-23 and the field shipped 2026-11-26 (docs/changes/2026-11-24-followup.md).
+export const REGISTER_LOOKUP_SINCE = 'November 23, 2026'
+
 export const PAID_SENTENCE = 'A paid placement changes where a listing appears, not what we check. Paid listings are marked Sponsored.'
 
 export const FAQS: { q: string; a: string }[] = [
