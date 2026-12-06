@@ -65,3 +65,13 @@ Source: the 46 research leads in the 2026-12-05 lookup file, treated as leads. E
 - Left out: `nyclaw-custom-development` (owner has not chosen the entity name); `cerebra-legal-server` and `kira-systems` (vendor pages blocked us, so no entity name and no search was run); `german-law-mcp` (the vendor names a Swedish AB with a number, but the Swedish registers blocked us). The shape cannot say "we could not read the register", and "We did not find" would mislead there.
 - Before: 46 of 70 reviewed listings printed "We have not yet looked this operator up in a company register." Now 4 of 70 do.
 - Weak spot: the fixed words on a `not_found` record read "We did not find the operator in a public company register." For a real company whose register has no open search (for example Supabase, Inc.) the note explains the limit. If that reads too harsh, the fix is a new shape field, which the admission gate and page schema would need first.
+
+## Held back: 11 "nothing found" operator records (Claude Fable 5.2, 2026-12-05)
+
+**What changed:** the operator records for billing-ai-checkbox, composio-legal-toolkit, diligent-compliance, gavel,
+invoice-my-clients-mcp, lawdroid, luminance, smith-ai, smokeball, supabase-legal-mcp and timesolv were removed again before ship.
+**Prior behavior (in the commit before this one):** each page would have said "We did not find the operator in a public company register."
+**Why:** each vendor names a real company, and the lookups failed because the registers we could reach have no open search
+(Delaware) or needed a sign-in, or because nothing on the vendor's page tied a same-name entry to the vendor. Saying "did not find"
+on that basis would mislead a reader about a real company. These pages keep "not yet looked" until a lookup settles it either way.
+The 14 projects that name no company keep their record, since that statement is exact.

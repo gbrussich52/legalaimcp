@@ -16,7 +16,9 @@ const page = (s: string) => {
   return h.replace(/<\/(p|li|h\d|div|code|section)>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'").replace(/&amp;/g, '&').replace(/\s+/g, ' ')
 }
 const FOUND = ['aws-document-loader-mcp', 'claude-legal', 'clio', 'cocounsel', 'concord-contract-intelligence', 'courtlistener-mcp', 'firecrawl-gov-index', 'harvey-ai', 'harvey-mcp', 'imanage-work', 'ironclad', 'lex-machina', 'pdf-reader-mcp', 'relativity', 'scoro-practice-analytics', 'vlex-vincent']
-const NOT_FOUND = ['billing-ai-checkbox', 'composio-legal-toolkit', 'diligent-compliance', 'gavel', 'invoice-my-clients-mcp', 'lawdroid', 'luminance', 'smith-ai', 'smokeball', 'supabase-legal-mcp', 'timesolv']
+// Claude Fable 5.2, 2026-12-05: these named companies were searched but the registers we could reach (no open Delaware search) did not settle it.
+// Printing "We did not find" about a real company on that basis would mislead, so their records are held back and the pages keep saying "not yet looked".
+const HELD_BACK = ['billing-ai-checkbox', 'composio-legal-toolkit', 'diligent-compliance', 'gavel', 'invoice-my-clients-mcp', 'lawdroid', 'luminance', 'smith-ai', 'smokeball', 'supabase-legal-mcp', 'timesolv']
 const NO_COMPANY = ['clio-matter-manager', 'courtlistener-citations-checker', 'courtlistener-mcp-self-hosted', 'freshbooks-legal-billing', 'legal-mcp-agentic', 'legalmcp', 'open-legal-compliance-mcp', 'paymo-time-tracker-mcp', 'pii-blackout', 'regulationsgov-mcp', 'uk-case-law-mcp-server', 'uk-legal-skills', 'us-legal-mcp', 'pageguard-privacy-compliance']
 
 describe('operator records from 2026-12-05', () => {
@@ -41,11 +43,9 @@ describe('operator records from 2026-12-05', () => {
     expect(JSON.stringify(o)).not.toMatch(/\d{2}-?\d{7}\b/)
   })
   it('nothing found: the fixed words, then a note that names the registers tried and the date', () => {
-    for (const s of NOT_FOUND) {
-      const o = bySlug(s).operator!
-      expect(o.status, s).toBe('not_found')
-      expect(o.note, s).toContain('2026-12-05')
-      expect(page(s), s).toContain(`We did not find the operator in a public company register. ${o.note}`)
+    for (const s of HELD_BACK) {
+      expect(bySlug(s).operator, s).toBeUndefined()
+      expect(page(s), s).toContain('We have not yet looked')
     }
   })
   it('no company stated: same shape, says there was nothing to look up, and records no individual name', () => {
@@ -67,7 +67,7 @@ describe('operator records from 2026-12-05', () => {
     expect(bySlug('canlii-legal-research').operator).toEqual(bySlug('vaquill-ai').operator)
   })
   it('uses plain words and no em dash', () => {
-    for (const s of [...FOUND, ...NOT_FOUND, ...NO_COMPANY, 'canlii-legal-research']) {
+    for (const s of [...FOUND, ...NO_COMPANY, 'canlii-legal-research']) {
       expect(JSON.stringify(bySlug(s).operator), s).not.toMatch(/—|\s--\s|delve|leverage|seamless|robust|unlock|elevate|streamline|moreover|furthermore/i)
     }
   })

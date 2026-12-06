@@ -160,10 +160,6 @@
         "creator_url": "https://www.checkbox.ai",
         "logo_url": null,
         "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's footer names Checkbox Software, Inc. On 2026-12-05 we searched GLEIF and the New York and Colorado open company data. New York and Colorado list a company named Checkbox Software Inc, but the vendor's site gives no state, address or number, so nothing ties that entry to the vendor. We do not record it as the operator."
       }
     },
     {
@@ -640,10 +636,6 @@
         "creator_url": "https://composio.dev",
         "logo_url": null,
         "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's terms name Sampark Inc, doing business as Composio. On 2026-12-05 we searched GLEIF and the New York and Colorado open company data and found no entry under that name. Delaware and other registers have no open search, so we could not check them. This does not show that the company does not exist."
       }
     },
     {
@@ -911,10 +903,6 @@
         "creator_url": "https://www.diligent.com/",
         "logo_url": null,
         "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's terms name Diligent Corporation at a New York address. On 2026-12-05 GLEIF showed a Diligent Corporation in Delaware, and the New York and Colorado open data showed none. The vendor's pages give a New York address and do not say Delaware, so we do not record that entry as the operator."
       }
     },
     {
@@ -1282,10 +1270,6 @@
         "creator_url": "https://www.gavel.io/",
         "logo_url": null,
         "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's terms say the platform is operated by Documate, Inc., doing business as Gavel. On 2026-12-05 we searched GLEIF and the New York and Colorado open company data and found no entry under that name. Delaware and other registers have no open search, so we could not check them. This does not show that the company does not exist."
       }
     },
     {
@@ -1582,10 +1566,6 @@
         "creator_url": "https://www.invoicemyclients.com",
         "logo_url": null,
         "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's terms say Invoice My Clients LLC is registered as an LLC in Delaware. On 2026-12-05 we searched GLEIF and the New York and Colorado open company data and found no entry under that name. Delaware has no open search, so we could not check it there. This does not show that the company does not exist."
       }
     },
     {
@@ -1718,10 +1698,6 @@
         "creator_url": "https://lawdroid.com",
         "logo_url": null,
         "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's terms name LawDroid Ltd., North Vancouver, BC. On 2026-12-05 we searched GLEIF and found no entry under that name. The British Columbia registry needs a sign-in, so we could not check it. This does not show that the company does not exist."
       }
     },
     {
@@ -2068,10 +2044,6 @@
         "creator_url": "https://www.luminance.com/",
         "logo_url": null,
         "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's privacy policy names Luminance Technologies Ltd, Luminance, Inc and Luminance Technologies Australia Pty Limited. On 2026-12-05 UK Companies House listed an active company named LUMINANCE TECHNOLOGIES LTD (09857705). The vendor's pages give no company number or address, so we do not record it as the operator. We did not search for the other two."
       }
     },
     {
@@ -3082,10 +3054,6 @@
         "creator_url": "https://smith.ai/",
         "logo_url": null,
         "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's site names Smith.ai, Inc. On 2026-12-05 GLEIF and the New York open data showed no entry. Colorado open data lists a Smith.ai, Inc. as a foreign corporation with status Delinquent, a lapse in that state's filing. The vendor gives no state or number, so we do not record that entry as the operator."
       }
     },
     {
@@ -3126,10 +3094,6 @@
         "creator_url": "https://www.smokeball.com/",
         "logo_url": null,
         "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's terms name Smokeball Incorporated, Chicago. On 2026-12-05 we searched GLEIF and the New York and Colorado open company data and found no entry under that name. The vendor's privacy page says Smokeball Inc., a small difference in the name. We could not check other registers."
       }
     },
     {
@@ -3251,10 +3215,6 @@
         "creator_url": "https://supabase.com",
         "logo_url": null,
         "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's terms name Supabase, Inc., with a registered address in Dover, Delaware. On 2026-12-05 we searched GLEIF and the New York and Colorado open company data and found no entry under that name. Delaware has no open search, so we could not check it there. This does not show that the company does not exist."
       }
     },
     {
@@ -3502,10 +3462,6 @@
         "creator_url": "https://www.timesolv.com/",
         "logo_url": null,
         "firm_size_fit": []
-      },
-      "operator": {
-        "status": "not_found",
-        "note": "The vendor's footer names ProfitSolv Purchaser, Inc. On 2026-12-05 we searched GLEIF and the New York open company data and found no entry under that name. Delaware and other registers have no open search, so we could not check them. This does not show that the company does not exist."
       }
     },
     {
