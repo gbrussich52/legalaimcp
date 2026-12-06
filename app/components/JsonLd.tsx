@@ -166,7 +166,23 @@ export function BreadcrumbJsonLd({
  * added image and Organization author to satisfy Google Article rich-result checks without inventing a personal author).
  * No rating or review is added.
  */
-export function RoundupArticleJsonLd({ headline, description, path }: { headline: string; description: string; path: string }) {
+// Claude Sonnet 5.5, 2026-12-03: one Article helper for every article-shaped page kind (roundups, setup guides, blog
+// posts). Ahrefs 12/03 flagged 9 guide and blog pages for missing Article schema. Dates are always passed in from the
+// page's own data (blog date/updatedDate, the guide's reviewed date, the roundup constants), never new Date() at
+// render time. Author and publisher are the site's Organization: no personal author or rating is invented.
+export function ArticleJsonLd({
+  headline,
+  description,
+  path,
+  datePublished,
+  dateModified,
+}: {
+  headline: string
+  description: string
+  path: string
+  datePublished: string
+  dateModified: string
+}) {
   const organization = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: SITE_NAME, url: SITE_URL }
   const schema = {
     '@context': 'https://schema.org',
@@ -175,8 +191,8 @@ export function RoundupArticleJsonLd({ headline, description, path }: { headline
     description,
     image: `${SITE_URL}/opengraph-image`,
     mainEntityOfPage: `${SITE_URL}${path}`,
-    datePublished: BEST_ROUNDUP_PUBLISHED,
-    dateModified: BEST_ROUNDUP_MODIFIED,
+    datePublished,
+    dateModified,
     author: organization,
     publisher: organization,
   }
@@ -187,4 +203,9 @@ export function RoundupArticleJsonLd({ headline, description, path }: { headline
       dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }}
     />
   )
+}
+
+export function RoundupArticleJsonLd({ headline, description, path }: { headline: string; description: string; path: string }) {
+  // Claude Sonnet 5.5, 2026-12-03: now delegates to ArticleJsonLd (same output as before) so there is one Article builder.
+  return <ArticleJsonLd headline={headline} description={description} path={path} datePublished={BEST_ROUNDUP_PUBLISHED} dateModified={BEST_ROUNDUP_MODIFIED} />
 }
