@@ -46,7 +46,7 @@ export default function HowWeVerifyPage() {
               <li>We read the vendor&apos;s own pages and keep short quotes from them. The quotes show what the vendor claims. They do not show that the claims are true.</li>
               <li>We run the checks in the table below and record what we saw, with the date.</li>
               {/* Claude Sonnet 5.5, 2026-12-05: was stated for every listing, but 46 of 70 reviewed listings carry no register lookup. The first lookups are dated 2026-11-23 (docs/changes/2026-11-24-followup.md). */}
-              <li>For listings added since {REGISTER_LOOKUP_SINCE}, we look for the operator in a public company register. We record what we found, or that we found nothing. Older listings are being worked through. Each listing page says whether the lookup has been done.</li>
+              <li>For listings added since {REGISTER_LOOKUP_SINCE}, we look for the operator in a public company register. We record what we found, that we found nothing, or that we could not check. Older listings are being worked through. Each listing page says whether the lookup has been done.</li>
               <li>A person reads the result and says yes before the listing goes up.</li>
             </ol>
           </section>

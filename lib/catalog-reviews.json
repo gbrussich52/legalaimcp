@@ -160,6 +160,13 @@
         "creator_url": "https://www.checkbox.ai",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "CHECKBOX SOFTWARE INC",
+        "register": "the New York Department of State corporation records",
+        "url": "https://data.ny.gov/resource/n9v6-gdp6.json?dos_id=7234014",
+        "status": "a Delaware corporation registered in New York since 2024-01-19, DOS ID 7234014; the vendor's master services agreement names Checkbox Software, Inc., a Delaware corporation",
+        "checked_at": "2026-12-06"
       }
     },
     {
@@ -385,6 +392,10 @@
         "creator_url": "https://github.com/yoda-digital",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The project sits under the GitHub organization yoda-digital (Moldova), and its page names no company. The vendor's website, yoda.digital, refused our automated requests on 2026-12-06, so we have no company name to look up. We did not work around the block."
       }
     },
     {
@@ -636,6 +647,10 @@
         "creator_url": "https://composio.dev",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's terms name Sampark Inc, doing business as Composio, and give no place of incorporation. On 2026-12-05 and 2026-12-06 we searched GLEIF and the New York, Colorado, Oregon and Texas open company data for Sampark and found no entry. Delaware and California have no open search, and SEC EDGAR refused automated requests, so this does not show the company is missing."
       }
     },
     {
@@ -903,6 +918,10 @@
         "creator_url": "https://www.diligent.com/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's terms name Diligent Corporation, 61 W 23rd Street, New York, and state no place of incorporation or number. Public data lists entries named Diligent Corporation (a Delaware company with a registered-agent address in GLEIF, and a Washington, DC address in Colorado, Oregon and Texas records), but nothing on the vendor's pages ties them to it, so we did not record them. Delaware has no open search. Checked 2026-12-06."
       }
     },
     {
@@ -1270,6 +1289,10 @@
         "creator_url": "https://www.gavel.io/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's terms and privacy policy name Documate, Inc. d/b/a Gavel, 231 South LaSalle Street, Chicago, and give no place of incorporation. On 2026-12-05 and 2026-12-06 we searched GLEIF and the New York, Colorado, Oregon and Texas open company data and found no entry. Delaware and Illinois have no open search we could use, so this does not show the company is missing."
       }
     },
     {
@@ -1311,6 +1334,13 @@
         "creator_url": "https://ansvar.eu",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "Ansvar Systems AB",
+        "register": "the EU VIES VAT number check (a European Commission VAT register, not the Swedish company register)",
+        "url": "https://ec.europa.eu/taxation_customs/vies/rest-api/ms/SE/vat/559547222501",
+        "status": "a valid VAT registration, SE559547222501, at Ingemarsboda 565, 841 74 Fränsta; the number and address match the vendor's privacy notice",
+        "checked_at": "2026-12-06"
       }
     },
     {
@@ -1566,6 +1596,10 @@
         "creator_url": "https://www.invoicemyclients.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's terms say Invoice My Clients LLC is a Delaware LLC. On 2026-12-05 and 2026-12-06 we searched GLEIF and the New York, Colorado, Oregon and Texas open company data and found no entry. Delaware has no open search, and SEC EDGAR refused automated requests, so this does not show the company is missing."
       }
     },
     {
@@ -1658,6 +1692,10 @@
         "creator_url": "https://www.litera.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's pages on litera.com refused our automated requests on 2026-12-06, so we have no company name to look up. We did not work around the block."
       }
     },
     {
@@ -1698,6 +1736,10 @@
         "creator_url": "https://lawdroid.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The vendor's terms name LawDroid Ltd., 145 Chadwick Court, North Vancouver, BC, and give no place of incorporation. On 2026-12-06 we searched BC Registries through OrgBook, the BC government's open API, for \"lawdroid\" and \"law droid\" and found no match. We did not search the federal register, which has no open search we could use, so the company may be registered there or elsewhere."
       }
     },
     {
@@ -2044,6 +2086,14 @@
         "creator_url": "https://www.luminance.com/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "LUMINANCE TECHNOLOGIES LTD",
+        "register": "Companies House, the UK company register",
+        "url": "https://find-and-update.company-information.service.gov.uk/company/09857705",
+        "status": "an active private limited company, number 09857705; its registered office, 5th Floor, 20 Station Road, Cambridge CB1 2JD, is the address the vendor's master agreement gives for Luminance Technologies Ltd",
+        "formed": "2015-11-05",
+        "checked_at": "2026-12-06"
       }
     },
     {
@@ -3054,6 +3104,10 @@
         "creator_url": "https://smith.ai/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's privacy policy names Smith.ai, Inc. and gives no place of incorporation, address or number. Public data lists entries with that name, but nothing on the vendor's pages ties them to it, so we did not record them. We searched GLEIF and the New York, Colorado, Oregon and Texas open company data on 2026-12-05 and 2026-12-06. Delaware has no open search."
       }
     },
     {
@@ -3094,6 +3148,13 @@
         "creator_url": "https://www.smokeball.com/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "SMOKEBALL INC",
+        "register": "the Texas Comptroller franchise tax records (data.texas.gov)",
+        "url": "https://data.texas.gov/resource/9cir-efmm.json?taxpayer_number=32070052363",
+        "status": "a foreign corporation at 200 W Adams St, Ste 1450, Chicago, the address the vendor's terms give for Smokeball Incorporated",
+        "checked_at": "2026-12-06"
       }
     },
     {
@@ -3215,6 +3276,13 @@
         "creator_url": "https://supabase.com",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "SUPABASE, INC.",
+        "register": "the Texas Comptroller franchise tax records (data.texas.gov)",
+        "url": "https://data.texas.gov/resource/9cir-efmm.json?taxpayer_number=32097447885",
+        "status": "a foreign corporation at 3500 S Dupont Hwy, Dover, DE, the registered address the vendor's terms give for Supabase, Inc.",
+        "checked_at": "2026-12-06"
       }
     },
     {
@@ -3462,6 +3530,13 @@
         "creator_url": "https://www.timesolv.com/",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "PROFITSOLV PURCHASER, INC",
+        "register": "the Texas Comptroller franchise tax records (data.texas.gov)",
+        "url": "https://data.texas.gov/resource/9cir-efmm.json?taxpayer_number=32079932854",
+        "status": "a foreign corporation at 1555 Palm Beach Lakes Blvd, Ste 220, West Palm Beach, FL, the address in the footer of timesolv.com, which names ProfitSolv Purchaser, Inc.",
+        "checked_at": "2026-12-06"
       }
     },
     {

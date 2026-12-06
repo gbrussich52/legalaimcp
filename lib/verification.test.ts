@@ -110,6 +110,9 @@ describe('buildVerification (get_legal_ai_tool)', () => {
     expect(getVerificationSource({ ...row, name: 'Changed' }, { reviews: [{ ...review, operator: op } as never] }).operator).toBeNull()
     expect(getVerificationSource(row, { reviews: [{ ...review, operator: { ...op, url: 'javascript:alert(1)' } } as never] }).operator).toBeNull()
     expect(getVerificationSource(row, { reviews: [{ ...review, operator: { status: 'not_found', note: 'Nothing under that name.' } } as never] }).operator).toEqual({ status: 'not_found', note: 'Nothing under that name.' })
+    // Claude Sonnet 5.5, 2026-12-06: third state parses, and a stray field is refused like the other note shape.
+    expect(getVerificationSource(row, { reviews: [{ ...review, operator: { status: 'could_not_check', note: 'No open search.' } } as never] }).operator).toEqual({ status: 'could_not_check', note: 'No open search.' })
+    expect(getVerificationSource(row, { reviews: [{ ...review, operator: { status: 'could_not_check', note: 'x', name: 'Acme' } } as never] }).operator).toBeNull()
   })
   // Claude Fable 5.2, 2026-11-23: every operator record on file must pass the page's own schema. A record the schema
   // drops would print "We have not yet looked this operator up" on a listing we did look up, with no error.

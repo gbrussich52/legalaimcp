@@ -69,6 +69,10 @@ describe('Check this yourself block', () => {
     const missing = text(html('Captain.Legal', getVerificationSource(row, { reviews: [{ ...review, operator: { status: 'not_found', note: 'Nothing under that name.' } } as never] })))
     expect(missing).toContain('We did not find the operator in a public company register. Nothing under that name.')
     expect(missing).not.toContain('We looked for the operator')
+    // Claude Sonnet 5.5, 2026-12-06: the third state. A register that could not answer must not read as "we did not find".
+    const unchecked = text(html('Captain.Legal', getVerificationSource(row, { reviews: [{ ...review, operator: { status: 'could_not_check', note: 'Delaware has no open search.' } } as never] })))
+    expect(unchecked).toContain('We could not check a company register for this operator. Delaware has no open search.')
+    expect(unchecked).not.toContain('We did not find the operator')
     expect(t).toContain('Who is behind it')
     // Claude Fable 5.2, 2026-11-23: the review on file now carries an operator, so the "not yet looked" case is built
     // here instead of read from live data. Before, this line passed only because no record had an operator.
