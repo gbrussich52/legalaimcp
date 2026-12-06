@@ -1,5 +1,12 @@
+import { createHash, timingSafeEqual } from 'node:crypto'
 import { NextResponse } from 'next/server'
 import { getAdminClient } from '@/lib/supabase-admin'
+
+function secretsMatch(candidate: string, expected: string): boolean {
+  const a = createHash('sha256').update(candidate).digest()
+  const b = createHash('sha256').update(expected).digest()
+  return timingSafeEqual(a, b)
+}
 
 export const runtime = 'nodejs'
 export const dynamic = 'force-dynamic'
@@ -17,7 +24,7 @@ export async function GET(req: Request) {
 
   const auth = req.headers.get('authorization') || ''
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : ''
-  if (token !== secret) {
+  if (!secretsMatch(token, secret)) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   }
 

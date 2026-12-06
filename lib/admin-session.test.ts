@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { createSessionToken, verifySessionToken, SESSION_TTL_SECONDS } from './admin-session'
+import { createSessionToken, createSessionTokenV2, verifySessionToken, SESSION_TTL_SECONDS } from './admin-session'
 
 const PW = 'correct-horse-battery'
 
@@ -51,5 +51,18 @@ describe('admin session tokens', () => {
     expect(verifySessionToken(token, undefined)).toBe(false)
     expect(verifySessionToken(token, '')).toBe(false)
     expect(verifySessionToken(undefined, PW)).toBe(false)
+  })
+
+  it('mints and verifies versioned v2 tokens with kid and supports zero-downtime key rotation', () => {
+    const oldSecret = 'session-secret-old-rotation-key'
+    const newSecret = 'session-secret-new-rotation-key'
+    const v2 = createSessionTokenV2(oldSecret)
+    expect(v2).toMatch(/^v2\.[0-9a-f]{8}\.\d+\.[0-9a-f]{32}\.[0-9a-f]{64}$/)
+    expect(verifySessionToken(v2, oldSecret)).toBe(true)
+    expect(verifySessionToken(v2, newSecret)).toBe(false)
+    expect(verifySessionToken(v2, newSecret, Date.now(), [oldSecret])).toBe(true)
+    // Legacy v1 tokens also verify against previousSecrets during migration
+    const v1 = createSessionToken(oldSecret)
+    expect(verifySessionToken(v1, newSecret, Date.now(), [oldSecret])).toBe(true)
   })
 })
