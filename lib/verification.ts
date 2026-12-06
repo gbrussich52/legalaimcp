@@ -99,6 +99,8 @@ export function publicChecks(record: RealnessRecord | null | undefined): PublicC
 const Operator = z.union([
   z.object({ name: z.string().min(1), register: z.string().min(1), url: z.string().refine((u) => httpsHref(u) !== null), status: z.string().min(1), checked_at: z.string().min(1), formed: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional() }).strict(),
   z.object({ status: z.literal('not_found'), note: z.string().min(1) }).strict(),
+  // Claude Sonnet 5.5, 2026-12-06: third state. A real company whose register has no open search (Delaware) or blocked us is not "not found".
+  z.object({ status: z.literal('could_not_check'), note: z.string().min(1) }).strict(),
 ])
 export type Operator = z.infer<typeof Operator>
 
@@ -154,7 +156,7 @@ export const VerificationSchema = z.object({
   statement: z.string(),
   checked_at: z.string().nullable().describe('Date the checks were run; null when this listing has not been checked yet.'),
   checks: z.array(CheckOut).describe('What we observed, each with a command you can run to see it too. unknown means the check could not be run, not that it failed.'),
-  operator: Operator.nullable().describe('The operator as found in a public company register, or a not_found note. Null means no register lookup is on record.'),
+  operator: Operator.nullable().describe('The operator as found in a public company register, a not_found note, or a could_not_check note. Null means no register lookup is on record.'),
   not_checked: z.array(z.string()).describe('What we did not do. A passing check is not a recommendation.'),
   method_url: z.string(),
   listing_url: z.string(),

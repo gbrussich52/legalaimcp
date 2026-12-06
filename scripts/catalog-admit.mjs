@@ -122,12 +122,13 @@ function staticSources(raw, gate) {
 // answered on every admission, even when the answer is "not found". Two shapes, nothing in between.
 // The register entry itself is a reviewer's finding; this only checks it is complete and well formed.
 function validateOperator(raw) {
-  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) refuse('operator: required, an object with the register finding or { status: "not_found", note }')
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) refuse('operator: required, an object with the register finding or { status: "not_found" | "could_not_check", note }')
   const real = (d) => /^\d{4}-\d{2}-\d{2}$/.test(d) && new Date(`${d}T00:00:00Z`).toISOString().slice(0, 10) === d
   try {
-    if (raw.status === 'not_found') {
-      if (Object.keys(raw).some((k) => !['status', 'note'].includes(k))) refuse('only status and note are allowed with not_found')
-      return { status: 'not_found', note: boundedText(typeof raw.note === 'string' ? raw.note.trim() : raw.note, 'note', 10, 500) }
+    // Claude Sonnet 5.5, 2026-12-06: could_not_check is the third answer: a register exists but gave no answer (no open search, bot wall, sign-in). Same shape as not_found.
+    if (raw.status === 'not_found' || raw.status === 'could_not_check') {
+      if (Object.keys(raw).some((k) => !['status', 'note'].includes(k))) refuse(`only status and note are allowed with ${raw.status}`)
+      return { status: raw.status, note: boundedText(typeof raw.note === 'string' ? raw.note.trim() : raw.note, 'note', 10, 500) }
     }
     if (Object.keys(raw).some((k) => !['name', 'register', 'url', 'status', 'checked_at', 'formed'].includes(k))) refuse('only name, register, url, status, checked_at and formed are allowed')
     const out = {

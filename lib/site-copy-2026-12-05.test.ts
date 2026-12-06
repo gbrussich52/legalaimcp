@@ -42,6 +42,8 @@ describe('/how-we-verify register lookup', () => {
     const text = flat(renderToStaticMarkup(createElement(Page)))
     expect(text).toContain('For listings added since November 23, 2026, we look for the operator in a public company register.')
     expect(text).toContain('Older listings are being worked through.')
+    // Claude Sonnet 5.5, 2026-12-06: the three outcomes are named.
+    expect(text).toContain('We record what we found, that we found nothing, or that we could not check.')
     expect(text).toContain('Each listing page says whether the lookup has been done.')
     expect(text).not.toMatch(BANNED)
   })

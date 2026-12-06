@@ -78,6 +78,8 @@ export function CheckThisYourself({ name, source }: { name: string; source: Veri
             <p className="text-charcoal/80 mt-1 break-words">
               {operator.name}, listed in {operatorHref ? <a href={operatorHref} target="_blank" rel="noopener noreferrer" className={link}>{operator.register}</a> : operator.register} as {operator.status}{operator.formed ? `, formed ${operator.formed}` : ''}. Checked <time dateTime={operator.checked_at}>{operator.checked_at}</time>.
             </p>
+          ) : operator && operator.status === 'could_not_check' ? (
+            <p className="text-charcoal/80 mt-1 break-words">{/* Claude Sonnet 5.5, 2026-12-06: third state. For a real company whose register has no open search, "did not find" would mislead; this says only that we could not look. */}We could not check a company register for this operator. {operator.note}</p>
           ) : operator ? (
             <p className="text-charcoal/80 mt-1 break-words">{/* Claude Fable 5.2, 2026-11-23: was "We looked for the operator in a public company register and did not find one." That is false when the vendor names no company and there was nothing to search, so the fixed words claim only the outcome and the note says what was done. */}We did not find the operator in a public company register. {operator.note}</p>
           ) : (

@@ -367,6 +367,12 @@ describe('realness gate and operator', () => {
     const nf = await gated(withOp({ operator: none }))
     expect(nf.ok).toBe(true)
     expect(nf.admits[0].record.operator).toEqual(none)
+    // Claude Sonnet 5.5, 2026-12-06: could_not_check is accepted with the same note shape, and refuses extra keys.
+    const unchecked = { status: 'could_not_check', note: 'Delaware has no open search; the vendor names Acme Inc.' }
+    const cc = await gated(withOp({ operator: unchecked }))
+    expect(cc.ok).toBe(true)
+    expect(cc.admits[0].record.operator).toEqual(unchecked)
+    expect((await gated(withOp({ operator: { ...unchecked, name: 'Acme' } }))).ok).toBe(false)
   })
   // Claude Sonnet 5.5, 2026-11-23: optional `formed` (ISO date the entity was formed, from the register entry).
   it('accepts an optional formed date, stores it, and refuses a bad one', async () => {
