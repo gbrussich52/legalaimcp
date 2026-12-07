@@ -3,6 +3,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { withSocial } from '@/lib/seo-meta'
+import { SITE_OPERATOR_SENTENCE } from '@/lib/operator-listings'
 
 const baseMetadata: Metadata = {
   title: 'Contact LegalAIMCP',
@@ -40,6 +41,8 @@ export default function ContactPage() {
           </section>
 
           <p>To suggest a new tool, use <Link href="/submit" className={link}>the submit form</Link>.</p>
+          {/* Claude Fable 5.2, 2026-12-06: name the legal company that runs the site. */}
+          <p>{SITE_OPERATOR_SENTENCE}</p>
         </div>
       </div>
     </main>

@@ -2281,6 +2281,13 @@
         "creator_url": "https://nyclaw.io",
         "logo_url": null,
         "firm_size_fit": []
+      },
+      "operator": {
+        "name": "GIANI VENTURES LLC",
+        "register": "the New York Department of State corporation records",
+        "url": "https://data.ny.gov/resource/n9v6-gdp6.json?dos_id=6581440",
+        "status": "a New York limited liability company in Westchester County, on the register since 2022-09-05, DOS ID 6581440; this is the company that runs this site, so we state it ourselves and the register confirms the company exists",
+        "checked_at": "2026-12-06"
       }
     },
     {

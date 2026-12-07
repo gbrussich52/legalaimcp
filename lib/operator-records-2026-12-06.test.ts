@@ -80,9 +80,9 @@ describe('operator records from 2026-12-06', () => {
       expect(JSON.stringify(bySlug(s).operator), s).not.toMatch(/—|\s--\s|delve|leverage|seamless|robust|unlock|elevate|streamline|moreover|furthermore/i)
     }
   })
-  it('only the owner listing still says "not yet looked"', () => {
+  // Claude Fable 5.2, 2026-12-06: the owner listing has a record now, so no listing says "not yet looked".
+  it('no listing still says "not yet looked"', () => {
     for (const r of all) {
-      if (r.slug === 'nyclaw-custom-development') continue
       expect(r.operator, r.slug).toBeDefined()
       expect(page(r.slug), r.slug).not.toContain('We have not yet looked')
     }

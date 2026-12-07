@@ -8,6 +8,11 @@ export const OWN_OPERATOR_SLUGS: readonly string[] = ['nyclaw-custom-development
 export const OWN_OPERATOR_LABEL = "Operator's own service"
 export const OWN_OPERATOR_SENTENCE = 'LegalAIMCP is built and maintained by NYClaw.io, and NYClaw.io runs this service.'
 
+// Claude Fable 5.2, 2026-12-06: the site never named the legal company behind it. The owner confirmed it in chat on 2026-12-06.
+// New York Department of State record: GIANI VENTURES LLC, DOS ID 6581440.
+export const SITE_OPERATOR_COMPANY = 'Giani Ventures LLC'
+export const SITE_OPERATOR_SENTENCE = 'LegalAIMCP and NYClaw.io are operated by Giani Ventures LLC, a New York limited liability company.'
+
 export function isOwnOperatorListing(slug: string): boolean {
   return OWN_OPERATOR_SLUGS.includes(slug)
 }
