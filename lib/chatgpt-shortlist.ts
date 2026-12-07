@@ -24,6 +24,8 @@ export type ShortlistRequest = z.infer<typeof ShortlistInput>
 const ResultItem = z.strictObject({
   slug: z.string().max(100), name: z.string().max(160), summary: z.string().max(400),
   pricing: z.enum(['free', 'freemium', 'paid', 'contact']), pricing_note: z.string().max(500),
+  // Claude Sonnet 5.5, 2026-12-07: own-listing label (null for every other listing).
+  operator_relationship: z.string().max(300).nullable(),
   listing_url: z.string().url(), source_url: z.string().url().nullable(),
   source_reviewed_at: z.string().nullable(), links_checked_at: z.string().nullable(),
   compatibility: z.literal('Not tested with a customer account or ChatGPT'),
@@ -67,6 +69,7 @@ export function buildShortlist(rows: ToolRow[], input: ShortlistRequest, now = n
       slug: item.slug, name: text(item.name,160), summary: text(item.tagline,400),
       pricing: item.pricing_model as 'free'|'freemium'|'paid'|'contact',
       pricing_note: text(item.pricing_details,500) || 'Confirm current vendor pricing and plan requirements at the source.',
+      operator_relationship: item.operator_relationship,
       listing_url: item.listing_url,
       source_url: publicHttps(item.connection?.source_url) ?? publicHttps(item.source_review?.source_urls[0]) ?? publicHttps(item.website) ?? publicHttps(item.repo),
       source_reviewed_at: item.source_review?.reviewed_at ?? item.connection?.documentation_reviewed_at ?? null,
