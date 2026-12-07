@@ -76,7 +76,7 @@
     {
       "slug": "aws-document-loader-mcp",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -126,7 +126,7 @@
     {
       "slug": "billing-ai-checkbox",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -172,7 +172,7 @@
     {
       "slug": "canlii-legal-research",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -357,7 +357,7 @@
     {
       "slug": "cerebra-legal-server",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -519,7 +519,7 @@
     {
       "slug": "clio-matter-manager",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -727,7 +727,7 @@
     {
       "slug": "courtlistener-citations-checker",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -838,7 +838,7 @@
     {
       "slug": "courtlistener-mcp-self-hosted",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -882,7 +882,7 @@
     {
       "slug": "diligent-compliance",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -1202,7 +1202,7 @@
     {
       "slug": "freshbooks-legal-billing",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -1298,7 +1298,7 @@
     {
       "slug": "german-law-mcp",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -1701,7 +1701,7 @@
     {
       "slug": "lawdroid",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -1819,7 +1819,7 @@
     {
       "slug": "legal-mcp-agentic",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -2246,7 +2246,7 @@
     {
       "slug": "nyclaw-custom-development",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -2255,7 +2255,7 @@
         {
           "url": "https://nyclaw.io/law-firm-workflows",
           "kind": "vendor",
-          "sha256": "5a32a65eda9883a77bf955b13a885076bebba05bc67d45f441af24b3e09fe331",
+          "sha256": "4ad5b4acc69ac9a858f38f82a6c7efa0dd6d73390a4587a03bc6944c406e926c",
           "quote": "One administrative workflow. Agreed scope and fee only after the free fit call."
         }
       ],
@@ -2337,7 +2337,7 @@
     {
       "slug": "pageguard-privacy-compliance",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -3502,7 +3502,7 @@
     {
       "slug": "timesolv",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -3756,7 +3756,7 @@
     {
       "slug": "us-legal-mcp",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
