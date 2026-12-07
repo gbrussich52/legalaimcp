@@ -725,6 +725,75 @@
       }
     },
     {
+      "slug": "cortex-ius",
+      "decision": "approved",
+      "reviewed_at": "2026-12-07",
+      "reviewer": "Claude Sonnet 5.5 source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://skynetlab-cortex.com/cortex-ius",
+          "kind": "vendor",
+          "sha256": "549169bbf87f8cec7a1a3109639bd0609f57a4cc8852cc9ad34217e1c7d1af2f",
+          "quote": "Cortex-IUS connects to AI assistants that support the MCP standard, as Cortex and Cortex-Med already do. Lawyers and accountants keep using the assistant they know"
+        },
+        {
+          "url": "https://skynetlab-cortex.com/cortex-ius",
+          "kind": "vendor",
+          "sha256": "549169bbf87f8cec7a1a3109639bd0609f57a4cc8852cc9ad34217e1c7d1af2f",
+          "quote": "Constitution, codes and sector statutes from the text in force on Normattiva (EUR-Lex for EU regulations), one article per entry, linked to the original."
+        },
+        {
+          "url": "https://skynetlab-cortex.com/cortex-ius",
+          "kind": "vendor",
+          "sha256": "549169bbf87f8cec7a1a3109639bd0609f57a4cc8852cc9ad34217e1c7d1af2f",
+          "quote": "Case law from the Court of Cassation and the lower courts will come into the Cortex-IUS database once licensing agreements are in place."
+        },
+        {
+          "url": "https://skynetlab-cortex.com/cortex-ius",
+          "kind": "vendor",
+          "sha256": "549169bbf87f8cec7a1a3109639bd0609f57a4cc8852cc9ad34217e1c7d1af2f",
+          "quote": "https://skynetlab-cortex-ius-mcp.cortex-320.workers.dev/mcp"
+        },
+        {
+          "url": "https://skynetlab-cortex.com/note-legali",
+          "kind": "vendor",
+          "sha256": "9e598fd38df972f2c21c61395a81f8a74ba4ef06b4af30436685588178971f75",
+          "quote": "SKYNETLAB è un brand di ricerca indipendente riconducibile al titolare. Non costituisce, alla data della presente, un'entità giuridica autonoma."
+        }
+      ],
+      "listing_sha256": "1c098c451736e3803438f5b2e9fa0497cb64447849e00c6146ffd3970e82be16",
+      "claims": {
+        "slug": "cortex-ius",
+        "name": "Cortex-IUS",
+        "tagline": "Source-linked Italian law and tax research for your AI assistant, over MCP.",
+        "description": "Cortex-IUS is a legal and tax research connector from the SKYNETLAB project. The vendor says it connects to AI assistants that support MCP, and that lawyers and accountants keep using the assistant they know. Its pages say the law base holds the Constitution, codes and sector statutes in force from Normattiva, with EU regulations from EUR-Lex, one article per entry and a link to the original, plus Constitutional Court decisions. The vendor says Court of Cassation and lower court case law is not yet included and will come once licensing agreements are in place. The connector address is https://skynetlab-cortex-ius-mcp.cortex-320.workers.dev/mcp. The vendor lists a subscription of 14.99 euro a month plus VAT. The site is in Italian and English. The vendor's legal notice says SKYNETLAB is a research brand of an individual and not a separate legal entity. We did not test the connector, and we did not check any answer for accuracy.",
+        "category": "legal_research",
+        "external_url": "https://skynetlab-cortex.com/cortex-ius",
+        "mcp_repo_url": "https://skynetlab-cortex-ius-mcp.cortex-320.workers.dev/mcp",
+        "mcp_install_command": null,
+        "pricing_model": "paid",
+        "pricing_details": "The vendor lists 14.99 euro a month plus VAT, with an optional personal document space at 19.99 euro a month plus VAT.",
+        "tags": [
+          "italy",
+          "italian law",
+          "tax",
+          "legislation",
+          "mcp"
+        ],
+        "creator_name": "SKYNETLAB",
+        "creator_url": "https://skynetlab.net/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The vendor's legal notice names an individual sole trader in Italy as the operator, and says SKYNETLAB is a brand, not a separate legal entity. We do not record an individual's name or tax number. On 2026-12-07 we found no company to look up in a register."
+      }
+    },
+    {
       "slug": "courtlistener-citations-checker",
       "decision": "approved",
       "reviewed_at": "2026-10-27",
@@ -1139,6 +1208,80 @@
       }
     },
     {
+      "slug": "eternal-pro",
+      "decision": "approved",
+      "reviewed_at": "2026-12-07",
+      "reviewer": "Claude Sonnet 5.5 source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://eternal.me/llms.txt",
+          "kind": "vendor",
+          "sha256": "ac560ef64e703135e963427f8f3d25e878bc4329cef77b8b3d3eb24c70aca1db",
+          "quote": "Eternal Pro is estate planning intake software for estate planning attorneys, lawyers and law firms."
+        },
+        {
+          "url": "https://eternal.me/index.php?rp=/knowledgebase/83/connecting-claude-to-eternal-pro-with-the-mcp-connector-2-of-3.html",
+          "kind": "vendor",
+          "sha256": "20ecc9e13fb231769fc47e0d99ba73d834f1dfb85338b4b295d7a1a74dc2f807",
+          "quote": "The MCP Connector lets you configure Eternal Pro by asking."
+        },
+        {
+          "url": "https://eternal.me/index.php?rp=/knowledgebase/83/connecting-claude-to-eternal-pro-with-the-mcp-connector-2-of-3.html",
+          "kind": "vendor",
+          "sha256": "20ecc9e13fb231769fc47e0d99ba73d834f1dfb85338b4b295d7a1a74dc2f807",
+          "quote": "The connector is a configuration surface, not a data surface"
+        },
+        {
+          "url": "https://eternal.me/",
+          "kind": "vendor",
+          "sha256": "e070cb3fd3b8eeb375e866032dc75a0720ee0c36296079061582bc393e1f9651",
+          "quote": "14-Day Free Trial Plans from $165/mo"
+        },
+        {
+          "url": "https://eternal.me/terms/universal",
+          "kind": "vendor",
+          "sha256": "a84a0afa212e8f406d5a9f52ee2c908d01339436284047fdf2da48c8ddfa8413",
+          "quote": "Eternal Pro™ and Eternalize™ are trademarks of Eternal Me Corporation."
+        }
+      ],
+      "listing_sha256": "4adcd89ec330176de8f39db72fba7111aeca5f21277b71b48c034280fa0a053e",
+      "claims": {
+        "slug": "eternal-pro",
+        "name": "Eternal Pro",
+        "tagline": "Estate planning intake software for attorneys, with an MCP connector for Claude.",
+        "description": "Eternal Me Corporation publishes Eternal Pro, estate planning intake software for estate planning attorneys and law firms. Clients fill in a guided questionnaire, and the firm gets structured answers. The vendor documents an MCP connector for Claude that lets a firm administrator configure Eternal Pro by asking: edit intake questions, questionnaires, email templates and firm settings. The vendor says the connector cannot read any client's answers, contacts, assets or documents. The connector address is shown to firm administrators inside the product, so it is not listed here; the link goes to the vendor's setup guide. The vendor lists plans from $165 per month and a 14-day free trial. We did not test the connector, and we did not check the vendor's security or compliance statements.",
+        "category": "document_processing",
+        "external_url": "https://eternal.me/",
+        "mcp_repo_url": "https://eternal.me/index.php?rp=/knowledgebase/83/connecting-claude-to-eternal-pro-with-the-mcp-connector-2-of-3.html",
+        "mcp_install_command": null,
+        "pricing_model": "paid",
+        "pricing_details": "Plans from $165 per month, with a 14-day free trial, per the vendor's home page.",
+        "tags": [
+          "estate planning",
+          "client intake",
+          "mcp",
+          "claude",
+          "law firm"
+        ],
+        "creator_name": "Eternal Me Corporation",
+        "creator_url": "https://eternal.me/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "name": "ETERNAL ME CORPORATION",
+        "register": "the New York Department of State corporation records",
+        "url": "https://data.ny.gov/resource/n9v6-gdp6.json?dos_id=7154900",
+        "status": "Active; NY business corporation on the register since 2023-10-10",
+        "checked_at": "2026-12-07",
+        "formed": "2023-10-10"
+      },
+      "realness_ack": "Watch: .me registry gives no domain date and the vendor documents the connector address only inside the product. Corporation found in the NY register since 2023-10-10 and the vendor pages are live. Proposed by Claude Sonnet 5.5 on 2026-12-07; the owner confirms by merging."
+    },
+    {
       "slug": "firecrawl-gov-index",
       "decision": "approved",
       "reviewed_at": "2026-11-21",
@@ -1197,6 +1340,69 @@
         "url": "https://data.oregon.gov/resource/tckn-sxa6.json?registry_number=265506395",
         "status": "a Delaware corporation registered in Oregon since 2026-11-19, number 265506395",
         "checked_at": "2026-12-05"
+      }
+    },
+    {
+      "slug": "formable",
+      "decision": "approved",
+      "reviewed_at": "2026-12-07",
+      "reviewer": "Claude Sonnet 5.5 source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": false,
+      "sources": [
+        {
+          "url": "https://www.formabledocs.com/llms.txt",
+          "kind": "vendor",
+          "sha256": "8e74b94cde1a0916f3c4775b0976f00682beae507de8a2bde0f0a440e6747a33",
+          "quote": "Formable is an AI-native contract workspace for legal and business teams. Review contracts with AI, negotiate in a browser-native redlining editor, collect e-signatures, and embed signing and redlining into your own product via REST API."
+        },
+        {
+          "url": "https://www.formabledocs.com/llms.txt",
+          "kind": "vendor",
+          "sha256": "8e74b94cde1a0916f3c4775b0976f00682beae507de8a2bde0f0a440e6747a33",
+          "quote": "Basic (free), Pro ($14.99/seat/month billed annually), and Enterprise plans."
+        },
+        {
+          "url": "https://www.formabledocs.com/llms.txt",
+          "kind": "vendor",
+          "sha256": "8e74b94cde1a0916f3c4775b0976f00682beae507de8a2bde0f0a440e6747a33",
+          "quote": "Send templates for signature, collect responses per recipient, tamper-evident audit trail"
+        },
+        {
+          "url": "https://www.formabledocs.com/terms",
+          "kind": "vendor",
+          "sha256": "129f9e15556e205c2fbcfa3cd54e2e13bd4927b89f64dbca227ef8c7c956180d",
+          "quote": "provided by Formable Inc."
+        }
+      ],
+      "listing_sha256": "a7c0b6f63f1e6d48dcf0fd8c2770db6a61d9f65812f7b52519f5e3c6fde7585f",
+      "claims": {
+        "slug": "formable",
+        "name": "Formable",
+        "tagline": "AI contract review, browser redlining and e-signature in one workspace.",
+        "description": "Formable Inc. publishes Formable, a contract workspace that its own pages describe as built for legal and business teams. The vendor says it reviews contracts with AI against your playbook, supports negotiation in a browser redlining editor, collects e-signatures with a tamper-evident audit trail, and offers a REST API to embed signing and redlining in other products. The vendor's pages document no MCP server, so this is listed as a tool, not an MCP connector. We did not test the AI review, the redlining editor or the signing flow, and we did not check any output for legal accuracy.",
+        "category": "document_processing",
+        "external_url": "https://www.formabledocs.com/",
+        "mcp_repo_url": null,
+        "mcp_install_command": null,
+        "pricing_model": "freemium",
+        "pricing_details": "The vendor lists a free Basic plan, a Pro plan at $14.99 per seat per month billed annually, and an Enterprise plan.",
+        "tags": [
+          "contracts",
+          "contract review",
+          "redlining",
+          "e-signature",
+          "api"
+        ],
+        "creator_name": "Formable Inc.",
+        "creator_url": "https://www.formabledocs.com/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's terms name Formable Inc. and give no place of incorporation or address. On 2026-12-07 we searched GLEIF and the New York, Texas, Oregon and Colorado open company data for Formable and found no entry. Delaware has no open search, so this does not show the company is absent."
       }
     },
     {
@@ -2242,6 +2448,142 @@
         "status": "registered since 2026-10-30, activity code 63.11 (matched by name and street; one mirror)",
         "checked_at": "2026-11-23"
       }
+    },
+    {
+      "slug": "mitralex",
+      "decision": "approved",
+      "reviewed_at": "2026-12-07",
+      "reviewer": "Claude Sonnet 5.5 source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://www.mitralex.com/en/mcp/",
+          "kind": "vendor",
+          "sha256": "427c7090126b1f238a47d6cc2c7d920f1ccc76a211ee011de96504db977755ab",
+          "quote": "Connect Mitralex to Claude or ChatGPT to find current legal provisions, court decisions, Supreme Court legal positions and tax consultations"
+        },
+        {
+          "url": "https://www.mitralex.com/en/mcp/",
+          "kind": "vendor",
+          "sha256": "427c7090126b1f238a47d6cc2c7d920f1ccc76a211ee011de96504db977755ab",
+          "quote": "paste the server address below and click Add . https://mcp.mitralex.com/mcp"
+        },
+        {
+          "url": "https://www.mitralex.com/en/mcp/",
+          "kind": "vendor",
+          "sha256": "427c7090126b1f238a47d6cc2c7d920f1ccc76a211ee011de96504db977755ab",
+          "quote": "Basic costs ₴1,000 for 30 days, and Full costs ₴2,000 for 30 days. Try Mitralex for 7 days for ₴1"
+        },
+        {
+          "url": "https://www.mitralex.com/en/",
+          "kind": "vendor",
+          "sha256": "db2aad20537832c8eb706a2d4c63d145468bf4ef469ee173500b1a0176af214f",
+          "quote": "AI for Ukrainian law Find legislation, case law and tax consultations."
+        }
+      ],
+      "listing_sha256": "fcdc5baac80cd3ca6ce9b7c22e7760f1afbd538920c6ded0a3526c06bc06cfa3",
+      "claims": {
+        "slug": "mitralex",
+        "name": "Mitralex",
+        "tagline": "Ukrainian law platform with a remote MCP connector for Claude and ChatGPT.",
+        "description": "Mitralex is a Ukrainian legal platform that its own site calls an AI platform for lawyers. The vendor says its database covers Ukrainian legislation, including historical versions, court decisions, Supreme Court legal positions and tax consultations, and that an MCP connector lets Claude or ChatGPT search it and link to primary sources. The remote server address is https://mcp.mitralex.com/mcp, with sign-in on the Mitralex site. The vendor says the connector is included in every plan. It lists Basic at 1,000 hryvnia for 30 days, Full at 2,000 hryvnia for 30 days, and a 7-day trial for 1 hryvnia. The site is available in English and Ukrainian. We did not test the connector, and we did not check any answer for accuracy.",
+        "category": "legal_research",
+        "external_url": "https://www.mitralex.com/en/mcp/",
+        "mcp_repo_url": "https://mcp.mitralex.com/mcp",
+        "mcp_install_command": null,
+        "pricing_model": "paid",
+        "pricing_details": "Basic costs 1,000 UAH for 30 days and Full costs 2,000 UAH for 30 days, with a 7-day trial for 1 UAH, per the vendor.",
+        "tags": [
+          "ukraine",
+          "ukrainian law",
+          "case law",
+          "tax",
+          "mcp",
+          "claude",
+          "chatgpt"
+        ],
+        "creator_name": "Mitralex",
+        "creator_url": "https://www.mitralex.com/en/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The vendor's terms name a sole proprietor registered in Ukraine as the operator, an individual and not a company. We do not record an individual's name or tax number. On 2026-12-07 we found no company to look up in a register."
+      }
+    },
+    {
+      "slug": "motyv",
+      "decision": "approved",
+      "reviewed_at": "2026-12-07",
+      "reviewer": "Claude Sonnet 5.5 source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://motyv.ai/mcp-dlya-yurystiv/",
+          "kind": "vendor",
+          "sha256": "de201f7baf8eee2dc243791793a10990cdb0812bc602165c19ece9a1da500e9d",
+          "quote": "Якщо ви вже працюєте з Claude, ChatGPT, Codex чи Cursor, підключіть до нього базу Motyv."
+        },
+        {
+          "url": "https://motyv.ai/mcp-dlya-yurystiv/",
+          "kind": "vendor",
+          "sha256": "de201f7baf8eee2dc243791793a10990cdb0812bc602165c19ece9a1da500e9d",
+          "quote": "14 днів безкоштовно · без картки · підключення за 3 хвилини"
+        },
+        {
+          "url": "https://mcp.motyv.ai/install.md",
+          "kind": "vendor",
+          "sha256": "ae52c0dfbbb84a7f66a58ed065b145c7b1b1a07266f0224659b1e43547e2b78c",
+          "quote": "адреса: https://mcp.motyv.ai/mcp"
+        },
+        {
+          "url": "https://mcp.motyv.ai/install.md",
+          "kind": "vendor",
+          "sha256": "ae52c0dfbbb84a7f66a58ed065b145c7b1b1a07266f0224659b1e43547e2b78c",
+          "quote": "вхід: OAuth — клієнт сам відкриє браузер, людина входить у Motyv і натискає «Дозволити»."
+        },
+        {
+          "url": "https://motyv.ai/oferta/",
+          "kind": "vendor",
+          "sha256": "6e672a8a2292a2da98d3ffccab51871cd0d4db76e88cc10ec8a1eb328efbf101",
+          "quote": "Новий Користувач отримує безкоштовний доступ на 14 днів без введення даних картки"
+        }
+      ],
+      "listing_sha256": "4a03832958ca2c929c017fbdea5257f2dbc096b5a95ade200529ff96bb2142ec",
+      "claims": {
+        "slug": "motyv",
+        "name": "Motyv",
+        "tagline": "MCP server for Ukrainian Supreme Court practice, court decisions and laws.",
+        "description": "Motyv is a Ukrainian court-practice research service. The vendor says its MCP server gives AI agents such as Claude, ChatGPT, Codex and Cursor access to Supreme Court and appeal court legal positions, full court decision texts, laws of Ukraine with their editions and registers, with case numbers and verbatim quotes in the answers. The remote server address is https://mcp.motyv.ai/mcp, with sign-in through the vendor's OAuth page and no API key. The vendor says new users get a 14-day free trial without a card, and the paid plans are on its price page. The pages are in Ukrainian. We did not test the server, and we did not check any answer for accuracy.",
+        "category": "legal_research",
+        "external_url": "https://motyv.ai/mcp-dlya-yurystiv/",
+        "mcp_repo_url": "https://mcp.motyv.ai/mcp",
+        "mcp_install_command": null,
+        "pricing_model": "paid",
+        "pricing_details": "The vendor offers a 14-day free trial without a card, then paid plans listed on its price page.",
+        "tags": [
+          "ukraine",
+          "ukrainian law",
+          "case law",
+          "supreme court",
+          "mcp",
+          "claude"
+        ],
+        "creator_name": "Motyv",
+        "creator_url": "https://motyv.ai/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The vendor's public offer names a sole proprietor registered in Ukraine as the operator, an individual and not a company. We do not record an individual's name or tax number. On 2026-12-07 we found no company to look up in a register."
+      },
+      "realness_ack": "Watch: domain is 155 days old. The MCP server answers and the vendor pages document it. Proposed by Claude Sonnet 5.5 on 2026-12-07; the owner confirms by merging."
     },
     {
       "slug": "nyclaw-custom-development",
