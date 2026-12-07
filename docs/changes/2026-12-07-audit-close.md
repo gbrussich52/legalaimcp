@@ -77,3 +77,22 @@ Options, with the cost to a real buyer (a vendor who wants to be featured):
 3. Proof on the vendor site. The buyer puts a short code in a meta tag or a file on the vendor domain (or sends one mail from that domain to hello@legalaimcp.com). Cost to the buyer: needs site or DNS access, usually a developer; open-source repos can use a line in the README. Strongest proof, most friction.
 
 Item 2's alert (`PAID_NO_PLACEMENT`) does not replace any of these. It tells the owner after the fact; it does not stop a wrong payment. Suggested order if the owner wants a fix: option 2 (no new service, small change, the owner already sees every paid placement), then option 1.
+
+## 7. Single-source listings (29)
+
+Result: 21 of 29 gained a second source. 8 did not.
+
+Method: for each listing, a second page on the same vendor site or in the same repository was fetched with curl, and one exact quote that backs a claim the listing already makes was picked. Each quote was then re-read through the gate's own `readPrimarySource` and `normalize`, and the gate's `sourceFingerprint` was stored as the hash. `reviewed_at` was not touched: adding a source is not a re-read of the listing. No listing text changed, so `listing_sha256` is unchanged. The ledger copy of the evidence picks up the new sources the next time the import path stages these listings (no SQL written, none needed for the live page). Test: `lib/second-sources-2026-12-07.test.ts`.
+
+Gained a second source (21): aws-document-loader-mcp (pyproject, Apache-2.0), canlii-legal-research (LICENSE), composio-legal-toolkit (auth doc), diligent-compliance (Policy Manager page), german-law-mcp (ansvar.eu pricing), harvey-ai (Vault page), harvey-mcp (developers.harvey.ai llms.txt), invoice-my-clients-mcp (API features page), lawdroid (Copilot page), legal-mcp-agentic (LICENSE), lex-machina (vendor blog), nyclaw-custom-development (nyclaw.io/services), open-legal-compliance-mcp (LICENSE), pageguard-privacy-compliance (package.json), paymo-time-tracker-mcp (pyproject), regulationsgov-mcp (1102tools.com), relativity, smith-ai (pricing), smokeball (features), timesolv (features), us-legal-mcp (LICENSE).
+
+Weak spots the owner may want to read: aws and paymo quotes are config lines, not prose. paymo has no LICENSE file at the repo root, so its MIT claim has no second source (the quote backs only "MCP server for Paymo time tracking"). The legal-mcp-agentic, open-legal-compliance-mcp and us-legal-mcp quotes are license-file headers and back the license only. The lawdroid quote is the Builder blurb repeated on the Copilot page (lawdroid.ai is JS-only). The harvey-mcp quote is one index line of the vendor's llms.txt.
+
+Could not gain one (8):
+- billing-ai-checkbox: checkbox.ai pages have no invoice-review or pricing content; the pricing page is 404.
+- cerebra-legal-server: no LICENSE file. Its `package.json` says "ISC" while the listing says MIT (from the README). Possible listing error, left for the owner.
+- clio-matter-manager: the repo holds only a README, package.json and source; nothing that backs a listed claim.
+- cocounsel: the best candidate duplicated the existing quote; no second page found that adds one.
+- courtlistener-citations-checker, courtlistener-mcp-self-hosted: LICENSE text found, but the quote does not name MIT, so it was judged too weak. Not added.
+- freshbooks-legal-billing: only a planning doc in the repo (and no LICENSE). Judged too weak.
+- kira-systems: litera.com answers 403 (bot wall) to curl on every path. Not worked around.
