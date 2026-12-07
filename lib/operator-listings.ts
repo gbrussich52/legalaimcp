@@ -16,3 +16,9 @@ export const SITE_OPERATOR_SENTENCE = 'LegalAIMCP and NYClaw.io are operated by 
 export function isOwnOperatorListing(slug: string): boolean {
   return OWN_OPERATOR_SLUGS.includes(slug)
 }
+
+// Claude Sonnet 5.5, 2026-12-07: one plain line for output that has no React page (MCP server, ChatGPT app). Null for every
+// other listing. Same label and sentence as the site, so the two cannot drift.
+export function ownOperatorLine(slug: string): string | null {
+  return isOwnOperatorListing(slug) ? `${OWN_OPERATOR_LABEL}. ${OWN_OPERATOR_SENTENCE}` : null
+}

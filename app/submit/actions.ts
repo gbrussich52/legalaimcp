@@ -3,7 +3,8 @@
 import { headers } from 'next/headers'
 import { supabase } from '@/lib/supabase'
 import { pilotSourceKey } from '@/lib/pilot-store'
-import { allowSubmission } from '@/lib/submit-rate-limit'
+// Claude Sonnet 5.5, 2026-12-07: shared limit behind a flag (off by default); falls back to the memory limit.
+import { checkSubmissionRate } from '@/lib/submit-rate-limit-shared'
 // Claude Sonnet 5.5, 2026-12-05: hidden trap field. People never see it, so only a bot fills it.
 import { HONEYPOT_FIELD } from '@/lib/submit-honeypot'
 import { z } from 'zod'
@@ -92,7 +93,7 @@ export async function submitListing(
   } catch {
     sourceKey = null
   }
-  if (sourceKey && !allowSubmission(sourceKey)) {
+  if (sourceKey && !(await checkSubmissionRate(sourceKey))) {
     return { success: false, error: 'Too many submissions from your connection. Please try again in an hour.' }
   }
 

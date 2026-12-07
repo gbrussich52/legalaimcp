@@ -3,6 +3,7 @@ import { z } from 'zod'
 import { CATEGORY_LABELS, PRICING_LABELS, SITE_URL } from './constants'
 import { getSoftwareConnection } from './connections'
 import { getCatalogEvidence } from './catalog-evidence'
+import { ownOperatorLine } from './operator-listings'
 import { buildVerification, buildVerificationSummary, VerificationSchema, VerificationSummarySchema, CHECK_LABELS } from './verification'
 
 const TOOL_SHAPE = {
@@ -33,6 +34,8 @@ const TOOL_SHAPE = {
     scope: z.literal('public_documentation'),
     customer_account_tested: z.literal(false),
   }).nullable().describe('Dated primary-source review for the matching published claims. This is not a runtime, security or legal-output test.'),
+  // Claude Sonnet 5.5, 2026-12-07: the site's own listing says who runs it here too, as it does on the web page.
+  operator_relationship: z.string().nullable().describe("Set when the operator of LegalAIMCP also runs this listed service (\"Operator's own service\"). Null for every other listing."),
   connection: z.object({
     type: z.enum(['official', 'community']),
     source_url: z.string().url(),
@@ -66,6 +69,7 @@ export function toStructured(t: ToolRow): z.infer<typeof ToolItem> {
       setup: connection.setup,
       customer_account_tested: false,
     } : null,
+    operator_relationship: ownOperatorLine(String(t.slug)),
     slug: String(t.slug),
     name: String(t.name),
     tagline: (t.tagline as string) ?? null,
@@ -103,6 +107,8 @@ export function formatTool(t: ToolRow, verbose = false): string {
       t.pricing_details ? ` — ${t.pricing_details}` : ''
     }`,
     t.creator_name ? `- Maker: ${t.creator_name}` : '',
+    // Claude Sonnet 5.5, 2026-12-07: own-listing label, same wording as the site.
+    ownOperatorLine(String(t.slug)) ? `- ${ownOperatorLine(String(t.slug))}` : '',
     // Link resolution is a dated claim, separate from reviewed setup evidence.
     t.verified && t.verified_at
       ? `- Links verified: ${String(t.verified_at).slice(0, 10)} (automated link check only — not an endorsement, security audit, or legal review)`
