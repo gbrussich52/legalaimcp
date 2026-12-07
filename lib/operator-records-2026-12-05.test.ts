@@ -56,10 +56,12 @@ describe('operator records from 2026-12-05', () => {
       expect(page(s), s).toContain('We did not find the operator in a public company register.')
     }
   })
-  it('leaves out only the owner listing, which still says "not yet looked"', () => {
+  // Claude Fable 5.2, 2026-12-06: the owner named the company on 2026-12-06, so the own listing now has a record too.
+  it('the owner listing names the company that runs this site', () => {
     const r = all.find((x) => x.slug === 'nyclaw-custom-development')
-    expect(r?.operator).toBeUndefined()
-    if (r) expect(page('nyclaw-custom-development')).toContain('We have not yet looked this operator up in a company register.')
+    expect((r?.operator as { name?: string }).name).toBe('GIANI VENTURES LLC')
+    expect(page('nyclaw-custom-development')).not.toContain('We have not yet looked')
+    expect(page('nyclaw-custom-development')).toContain('GIANI VENTURES LLC')
   })
   it('canlii-legal-research reuses the Aralsura Solutions LLP record already on file for vaquill-ai', () => {
     expect(bySlug('canlii-legal-research').operator).toEqual(bySlug('vaquill-ai').operator)

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { SITE_OPERATOR_SENTENCE } from '@/lib/operator-listings'
 import Link from 'next/link'
 import { OrganizationJsonLd } from '../components/JsonLd'
 import { NYCLAW_URL, NYCLAW_CALENDLY } from '@/lib/constants'
@@ -99,6 +100,8 @@ export default function AboutPage() {
             — an AI implementation agency specializing in automation for law
             firms and small businesses in Westchester County, NY and NYC.
           </p>
+          {/* Claude Fable 5.2, 2026-12-06: name the legal company that runs the site. */}
+          <p>{SITE_OPERATOR_SENTENCE}</p>
         </div>
 
         {/* CTA */}
