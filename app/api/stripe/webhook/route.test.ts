@@ -71,7 +71,7 @@ beforeEach(()=>{
   vi.stubEnv('STRIPE_WEBHOOK_SECRET','synthetic-webhook-secret')
   vi.spyOn(console,'info').mockImplementation(()=>{});vi.spyOn(console,'error').mockImplementation(()=>{});vi.spyOn(console,'warn').mockImplementation(()=>{})
   orCalls.length=0;payments.clear();listing={featured:false,featured_purchased_at:null};failUpdate=false;failLookup=false;raceInsert=false;updateCount=0;nextCreatedAt=null;onListingUpdate=null
-  session={id:'cs_original',payment_status:'paid',metadata:{listing_id:'listing-one'},amount_total:6900,currency:'usd',payment_intent:'pi_fixture'}
+  session={id:'cs_original',payment_status:'paid',metadata:{listing_id:'listing-one',slug:'listing-slug'},amount_total:6900,currency:'usd',payment_intent:'pi_fixture'}
   eventType='checkout.session.completed'
   vi.mocked(getAdminClient).mockReturnValue({from:dbFrom} as unknown as ReturnType<typeof getAdminClient>)
   vi.mocked(getStripe).mockReturnValue({webhooks:{constructEvent:()=>({type:eventType,data:{object:session}})}} as unknown as ReturnType<typeof getStripe>)
@@ -144,7 +144,7 @@ it('order A then B: a second payment inside an active term leaves the row alone 
   vi.setSystemTime(new Date('2026-09-16T12:00:00Z'));session.id='cs_B'
   expect((await POST(request())).status).toBe(200)
   expect(listing).toEqual(afterA);expect(payments.size).toBe(2)
-  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_B listing=listing-one reason=active_term'])
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_B listing=listing-one reason=active_term slug=listing-slug'])
 })
 it('order B then A (B ledger is older, A is applied first): the older payment is logged, row unchanged',async()=>{
   payments.set('cs_B',{listing_id:'listing-one',status:'completed',created_at:'2026-09-15T12:00:00.000Z'})
@@ -152,7 +152,7 @@ it('order B then A (B ledger is older, A is applied first): the older payment is
   session.id='cs_B'
   expect((await POST(request())).status).toBe(200)
   expect(listing).toEqual(afterA)
-  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_B listing=listing-one reason=active_term'])
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_B listing=listing-one reason=active_term slug=listing-slug'])
 })
 it('redelivery of the payment that holds the term is idempotent and silent',async()=>{
   session.id='cs_A';await POST(request());const afterA={...listing}
@@ -177,7 +177,7 @@ it('A: a different session whose ledger time rounds to the same millisecond is s
   session.id='cs_B'
   expect((await POST(request())).status).toBe(200)
   expect(listing).toEqual(before)
-  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_B listing=listing-one reason=active_term'])
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_B listing=listing-one reason=active_term slug=listing-slug'])
 })
 it('A: two sessions with identical ledger times are not the same payment; the second never overwrites the first',async()=>{
   const t='2026-11-23T12:00:00.000Z'
@@ -187,7 +187,7 @@ it('A: two sessions with identical ledger times are not the same payment; the se
   session.id='cs_A';await POST(request());const afterA={...listing}
   session.id='cs_B';expect((await POST(request())).status).toBe(200)
   expect(listing).toEqual(afterA);expect(listing.stripe_checkout_session_id).toBe('cs_A')
-  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_B listing=listing-one reason=active_term'])
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_B listing=listing-one reason=active_term slug=listing-slug'])
 })
 it('A: a session id that would break the filter string is refused before any write',async()=>{
   session.id='cs_x),featured.eq.true';expect((await POST(request())).status).toBe(500)
@@ -204,7 +204,7 @@ it('B: a term that ends between the update and the readback is still reported as
   session.id='cs_B'
   expect((await POST(request())).status).toBe(200)
   expect(listing).toEqual(before)
-  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_B listing=listing-one reason=active_term'])
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_B listing=listing-one reason=active_term slug=listing-slug'])
 })
 
 // Claude Sonnet 5.5, 2026-11-23: follow-up C. A "no placement" decision stays decided when Stripe resends the event later.
@@ -241,4 +241,48 @@ it('sends the listing update with exactly one or() holding the twelve and() term
   const want=a.flatMap(x=>b.flatMap(y=>c.map(z=>`and(${x},${y},${z})`)))
   expect(want).toHaveLength(12)
   expect(orCalls[0].split(/,(?=and\()/).sort()).toEqual(want.sort())
+})
+
+// Claude Sonnet 5.5, 2026-12-07: audit item 2. The PAID_NO_PLACEMENT line is the record the hourly intake loop and the log
+// drain read. It must name the session and the listing slug and never carry the buyer's email.
+it('the paid-no-placement alert line carries session id and listing slug, and no customer email',async()=>{
+  session.customer_details={email:'buyer@example.com',name:'Pat Buyer'};session.customer_email='buyer@example.com'
+  listing={featured:true,featured_until:null,featured_purchased_at:null}
+  await POST(request())
+  const all=vi.mocked(console.error).mock.calls.map(c=>c.map(String).join(' ')).concat(vi.mocked(console.warn).mock.calls.map(c=>c.map(String).join(' ')))
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_original listing=listing-one reason=editorial_pick slug=listing-slug'])
+  expect(all.join('\n')).not.toMatch(/buyer@example\.com|Pat Buyer/)
+})
+it('a slug that is not plain letters, digits and hyphens is not printed',async()=>{
+  session.metadata={listing_id:'listing-one',slug:'x reason=forged\nPAID_NO_PLACEMENT'}
+  listing={featured:true,featured_until:null,featured_purchased_at:null}
+  await POST(request())
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_original listing=listing-one reason=editorial_pick slug=unknown'])
+})
+it('a paid session with no listing id raises the alert too (no ledger row can exist for it) and answers 200',async()=>{
+  session.metadata={slug:'listing-slug'}
+  expect((await POST(request())).status).toBe(200)
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_original listing=none reason=missing_listing_id slug=listing-slug'])
+  expect(payments.size).toBe(0);expect(updateCount).toBe(0)
+})
+it('a failed status write is tried once more before the log says it was not saved',async()=>{
+  listing={featured:true,featured_until:null,featured_purchased_at:null}
+  const real=dbFrom;let writes=0
+  vi.mocked(getAdminClient).mockReturnValue({from:(t:string)=>{const b=real(t) as Record<string,unknown>;if(t!=='listing_payments')return b
+    const upd=b.update as (d:Record<string,unknown>)=>unknown
+    b.update=(d:Record<string,unknown>)=>{if(d.status==='no_placement'){writes++;return {eq:()=>Promise.resolve({error:writes===1?{message:'blip'}:null})}};return upd(d)}
+    return b}} as unknown as ReturnType<typeof getAdminClient>)
+  expect((await POST(request())).status).toBe(200)
+  expect(writes).toBe(2)
+  expect(vi.mocked(console.error).mock.calls.map(c=>String(c[0])).some(m=>m.startsWith('NO_PLACEMENT_STATUS_NOT_SAVED'))).toBe(false)
+})
+it('a status write that fails twice logs the slug so the alert can still be matched',async()=>{
+  listing={featured:true,featured_until:null,featured_purchased_at:null}
+  const real=dbFrom
+  vi.mocked(getAdminClient).mockReturnValue({from:(t:string)=>{const b=real(t) as Record<string,unknown>;if(t!=='listing_payments')return b
+    const upd=b.update as (d:Record<string,unknown>)=>unknown
+    b.update=(d:Record<string,unknown>)=>d.status==='no_placement'?{eq:()=>Promise.resolve({error:{message:'down'}})}:upd(d)
+    return b}} as unknown as ReturnType<typeof getAdminClient>)
+  expect((await POST(request())).status).toBe(200)
+  expect(vi.mocked(console.error).mock.calls.map(c=>String(c[0]))).toContain('NO_PLACEMENT_STATUS_NOT_SAVED session=cs_original slug=listing-slug')
 })
