@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02",
+  "generated_at": "2026-12-07",
   "records": {
     "ailex-v2": {
       "slug": "ailex-v2",
@@ -756,6 +756,64 @@
         }
       ]
     },
+    "cortex-ius": {
+      "slug": "cortex-ius",
+      "checked_at": "2026-12-07",
+      "level": "pass",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at skynetlab-cortex.com.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://skynetlab-cortex.com/cortex-ius",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "pass",
+          "observed": "The registry (RDAP) shows skynetlab-cortex.com registered on 2026-05-27.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/skynetlab-cortex.com",
+          "public": true,
+          "value": "2026-05-27"
+        },
+        {
+          "id": "mail",
+          "result": "pass",
+          "observed": "skynetlab-cortex.com has 3 mail (MX) records.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=skynetlab-cortex.com&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "skynetlab-cortex.com resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=skynetlab-cortex.com&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=skynetlab-cortex.com&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "pass",
+          "observed": "https://skynetlab-cortex-ius-mcp.cortex-320.workers.dev/mcp is reachable and sign-in is required.",
+          "how_to_repeat": "curl -s -X POST 'https://skynetlab-cortex-ius-mcp.cortex-320.workers.dev/mcp' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"listing-review\",\"version\":\"1.0\"}}}'",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "not_applicable",
+          "observed": "The listing names no GitHub repository.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "unknown",
+          "observed": "No entry in the official MCP registry matched this listing. Absence proves nothing either way.",
+          "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=skynetlab-cortex'",
+          "public": true
+        }
+      ]
+    },
     "courtlistener-citations-checker": {
       "slug": "courtlistener-citations-checker",
       "checked_at": "2026-11-23",
@@ -1160,6 +1218,66 @@
         }
       ]
     },
+    "eternal-pro": {
+      "slug": "eternal-pro",
+      "checked_at": "2026-12-07",
+      "level": "watch",
+      "reasons": [
+        "the domain registration date is unknown",
+        "the MCP handshake could not be checked"
+      ],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at eternal.me.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://eternal.me/",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "unknown",
+          "observed": "No public registry (RDAP) service is listed for .me, so the registration date is unknown.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/eternal.me",
+          "public": true
+        },
+        {
+          "id": "mail",
+          "result": "pass",
+          "observed": "eternal.me has 5 mail (MX) records.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=eternal.me&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "eternal.me resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=eternal.me&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=eternal.me&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "unknown",
+          "observed": "https://eternal.me/index.php?rp=/knowledgebase/83/connecting-claude-to-eternal-pro-with-the-mcp-connector-2-of-3.html answered HTTP 200 to the handshake, which this check cannot read as an MCP answer.",
+          "how_to_repeat": "curl -s -X POST 'https://eternal.me/index.php?rp=/knowledgebase/83/connecting-claude-to-eternal-pro-with-the-mcp-connector-2-of-3.html' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"listing-review\",\"version\":\"1.0\"}}}'",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "not_applicable",
+          "observed": "The listing names no GitHub repository.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "unknown",
+          "observed": "No entry in the official MCP registry matched this listing. Absence proves nothing either way.",
+          "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=eternal'",
+          "public": true
+        }
+      ]
+    },
     "firecrawl-gov-index": {
       "slug": "firecrawl-gov-index",
       "checked_at": "2026-11-23",
@@ -1193,6 +1311,64 @@
           "result": "pass",
           "observed": "alexandria.firecrawl.dev resolves on both the plain and the security resolver.",
           "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=alexandria.firecrawl.dev&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=alexandria.firecrawl.dev&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "not_applicable",
+          "observed": "The listing names no remote MCP address.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "not_applicable",
+          "observed": "The listing names no GitHub repository.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "not_applicable",
+          "observed": "The listing names no MCP server or code repository, so the official MCP registry does not apply.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        }
+      ]
+    },
+    "formable": {
+      "slug": "formable",
+      "checked_at": "2026-12-07",
+      "level": "pass",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at www.formabledocs.com.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://www.formabledocs.com/",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "pass",
+          "observed": "The registry (RDAP) shows formabledocs.com registered on 2024-03-17.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/formabledocs.com",
+          "public": true,
+          "value": "2024-03-17"
+        },
+        {
+          "id": "mail",
+          "result": "pass",
+          "observed": "formabledocs.com has 1 mail (MX) record.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=formabledocs.com&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "www.formabledocs.com resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=www.formabledocs.com&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=www.formabledocs.com&type=A'",
           "public": false
         },
         {
@@ -2316,6 +2492,124 @@
           "result": "unknown",
           "observed": "No entry in the official MCP registry matched this listing. Absence proves nothing either way.",
           "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=merit'",
+          "public": true
+        }
+      ]
+    },
+    "mitralex": {
+      "slug": "mitralex",
+      "checked_at": "2026-12-07",
+      "level": "pass",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at www.mitralex.com.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://www.mitralex.com/en/mcp/",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "pass",
+          "observed": "The registry (RDAP) shows mitralex.com registered on 2025-01-17.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/mitralex.com",
+          "public": true,
+          "value": "2025-01-17"
+        },
+        {
+          "id": "mail",
+          "result": "pass",
+          "observed": "mitralex.com has 5 mail (MX) records.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=mitralex.com&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "www.mitralex.com resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=www.mitralex.com&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=www.mitralex.com&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "pass",
+          "observed": "https://mcp.mitralex.com/mcp is reachable and sign-in is required.",
+          "how_to_repeat": "curl -s -X POST 'https://mcp.mitralex.com/mcp' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"listing-review\",\"version\":\"1.0\"}}}'",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "not_applicable",
+          "observed": "The listing names no GitHub repository.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "pass",
+          "observed": "Listed as io.github.MitralexUA/mitralex since 2026-11-30; the registry confirms control of that namespace, not quality.",
+          "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=mitralex'",
+          "public": true
+        }
+      ]
+    },
+    "motyv": {
+      "slug": "motyv",
+      "checked_at": "2026-12-07",
+      "level": "watch",
+      "reasons": [
+        "the domain is under 180 days old (155 days)"
+      ],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at motyv.ai.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://motyv.ai/mcp-dlya-yurystiv/",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "warn",
+          "observed": "The registry (RDAP) shows motyv.ai registered on 2026-07-05. That is under 180 days ago.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/motyv.ai",
+          "public": true,
+          "value": "2026-07-05"
+        },
+        {
+          "id": "mail",
+          "result": "pass",
+          "observed": "motyv.ai has 3 mail (MX) records.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=motyv.ai&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "motyv.ai resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=motyv.ai&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=motyv.ai&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "pass",
+          "observed": "https://mcp.motyv.ai/mcp is reachable and sign-in is required.",
+          "how_to_repeat": "curl -s -X POST 'https://mcp.motyv.ai/mcp' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"listing-review\",\"version\":\"1.0\"}}}'",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "not_applicable",
+          "observed": "The listing names no GitHub repository.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "unknown",
+          "observed": "No entry in the official MCP registry matched this listing. Absence proves nothing either way.",
+          "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=motyv'",
           "public": true
         }
       ]
