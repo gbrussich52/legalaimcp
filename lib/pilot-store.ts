@@ -6,9 +6,11 @@ import { PILOT_CONSENT_VERSION, type PilotInput } from '@/lib/pilot-intake'
 
 export type PilotSaveResult = { status: 'saved'; id: string } | { status: 'rate_limited' | 'conflict' | 'unavailable' }
 
-/** A rotating keyed identifier; raw addresses never enter persistence or logs. */
+/** A rotating keyed identifier; raw addresses never enter persistence or logs.
+ * Prefers dedicated PILOT_IP_HMAC_SECRET over SUPABASE_SERVICE_ROLE_KEY so DB admin
+ * credentials are decoupled from rate-limit HMAC hashing. */
 export function pilotSourceKey(headers: Pick<Headers, 'get'>): string | null {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY
+  const key = process.env.PILOT_IP_HMAC_SECRET?.trim() || process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!key || key === 'undefined') return null
   let source = 'local-development'
   if (process.env.NODE_ENV === 'production') {

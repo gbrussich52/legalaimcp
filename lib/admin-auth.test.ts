@@ -48,7 +48,7 @@ describe('adminLogin', () => {
     const { name, value, options } = jar.setCalls[0]
     expect(name).toBe('legalaimcp-admin')
     expect(value).not.toBe('authenticated')
-    expect(value).toMatch(/^\d+\.[0-9a-f]{32}\.[0-9a-f]{64}$/)
+    expect(value).toMatch(/^v2\.[0-9a-f]{8}\.\d+\.[0-9a-f]{32}\.[0-9a-f]{64}$/)
     expect(options).toMatchObject({ httpOnly: true, sameSite: 'lax', path: '/admin' })
   })
 
