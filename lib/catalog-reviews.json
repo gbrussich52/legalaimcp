@@ -76,7 +76,7 @@
     {
       "slug": "aws-document-loader-mcp",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -87,6 +87,12 @@
           "kind": "maintainer",
           "sha256": "322a88c9a2676d6b46e079106c3bc787249b95fe99200d5122e01b1731514519",
           "quote": "This MCP server provides tools to parse and extract content from various document formats"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/awslabs/mcp/main/src/document-loader-mcp-server/pyproject.toml",
+          "kind": "maintainer",
+          "sha256": "8945b5d4e3c078ec9d42f0a55e33bd58cf9ab3992237d1af6c18f34b3de3b356",
+          "quote": "license = {text = \"Apache-2.0\"}"
         }
       ],
       "listing_sha256": "df2bbdf4af9cb20f0a35291f7c9113d29ebbbc4bcd76672a7940babf9744e6de",
@@ -126,7 +132,7 @@
     {
       "slug": "billing-ai-checkbox",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -172,7 +178,7 @@
     {
       "slug": "canlii-legal-research",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -183,6 +189,12 @@
           "kind": "maintainer",
           "sha256": "74accdf5f38730e12637988a7469118d4ef19be2aa6a47143d70ca2ca5335101",
           "quote": "Full document text is not available through the API."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/Vaquill-AI/canlii-mcp/main/LICENSE",
+          "kind": "maintainer",
+          "sha256": "d6ec68f4072d5761323a5cdf13d7f61866fa62e0da533a7cd1f46cc88ee3faf5",
+          "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the \"Software\"), to deal in the Software without restriction"
         }
       ],
       "listing_sha256": "130bf9038000421ff4e72c515a4924d6ab04cf138d012488b6d61002f2b33fc2",
@@ -230,8 +242,8 @@
         {
           "url": "https://www.captain.legal/us/terms.html",
           "kind": "vendor",
-          "sha256": "a4782d2e6f518427ae0602fa59ce4ec7fc525114a7023a89711b6a1aff6a1940",
-          "quote": "without restriction or reservation, the entire contractual relationship between Camines LLC"
+          "sha256": "aed122a8bbab81c3b18cf3386855307cd7fb3e8b6c6ab9ee95c46d5823892819",
+          "quote": "These Terms of Service (the \"Terms\") govern, without restriction or reservation, the entire contractual relationship between Camines LLC (\"Captain.Legal\") and any user, whether consumer or professional (the \"User\"), placing an order on www.captain.legal."
         },
         {
           "url": "https://mcp.captain.legal/docs/en/",
@@ -357,7 +369,7 @@
     {
       "slug": "cerebra-legal-server",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -519,7 +531,7 @@
     {
       "slug": "clio-matter-manager",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -622,6 +634,12 @@
           "kind": "vendor",
           "sha256": "3f838026b59a90a1d877311f25e3945d0c0006db964697bb73e998d5198628de",
           "quote": "Users must authenticate with the toolkits configured in your MCP server first."
+        },
+        {
+          "url": "https://docs.composio.dev/docs/authentication.md",
+          "kind": "vendor",
+          "sha256": "cbfe9f821464a4d6e81370834686e8278bd92b4327de7425047e7242918cae7f",
+          "quote": "Authentication is always per user."
         }
       ],
       "listing_sha256": "93c3c32d25bdd8833876aafa528829acd953f9c9a00f6f8b861ccc9aa8299df7",
@@ -796,7 +814,7 @@
     {
       "slug": "courtlistener-citations-checker",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -907,7 +925,7 @@
     {
       "slug": "courtlistener-mcp-self-hosted",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -951,7 +969,7 @@
     {
       "slug": "diligent-compliance",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -962,6 +980,12 @@
           "kind": "vendor",
           "sha256": "e3832557cb349d6824f1747e7ddf5f86aaeebaaf1d2ab3eb2f0cfd37d033eebf",
           "quote": "Agents work across governance, risk and compliance."
+        },
+        {
+          "url": "https://www.diligent.com/products/policy-manager",
+          "kind": "vendor",
+          "sha256": "48514f3dca51bd29d09a6bbf2838057e93399e91f8d19c302c0bb3b70177417d",
+          "quote": "Every policy stays reviewed, approved, and version-controlled."
         }
       ],
       "listing_sha256": "17774e190198a1c6114423b50ad3d1f8b33c63c1889bfebfa9d07bfe28f935a2",
@@ -1408,7 +1432,7 @@
     {
       "slug": "freshbooks-legal-billing",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -1504,7 +1528,7 @@
     {
       "slug": "german-law-mcp",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -1515,6 +1539,12 @@
           "kind": "maintainer",
           "sha256": "3d13e312457e4898da91dd3ac1eda37a180aad32bbb4092326083710abf59307",
           "quote": "The German law corpus is now served through the Ansvar Gateway."
+        },
+        {
+          "url": "https://ansvar.eu/pricing",
+          "kind": "vendor",
+          "sha256": "560159b9cc3aaa13433fbb3099d8427b70ccfe93ea2689fdb22533b1596b9c42",
+          "quote": "Law and vulnerability lookups come with every plan, Free included."
         }
       ],
       "listing_sha256": "09a1445c6854a94dc4ace7dce90c3da8975c2d80bb27a7c74173c660af18a9d0",
@@ -1629,6 +1659,12 @@
           "kind": "vendor",
           "sha256": "cfb66194a32eba3d3c213751aed9e100484614ca920e6c124dc5c61243a6faae",
           "quote": "Organize thousands of documents in one secure place, then extract the insights that matter with a single query."
+        },
+        {
+          "url": "https://www.harvey.ai/platform/vault",
+          "kind": "vendor",
+          "sha256": "60a89b90f6ac28293cee0df569c9df7e09738da8f9075360da242bd0da0faa41",
+          "quote": "Streamline large-scale document organization, review, and analysis with Vault."
         }
       ],
       "listing_sha256": "1ca3d291f847ba66803615d3cc791e98be6aefe55ba268d266f72472d21100c5",
@@ -1676,6 +1712,12 @@
           "kind": "vendor",
           "sha256": "3cbe33b44c2cc9fd9a7bfd0706e0b5d1391eaedf79fc979aef83ded04642567e",
           "quote": "Your client must support remote MCP servers over Streamable HTTP transport with OAuth authentication."
+        },
+        {
+          "url": "https://developers.harvey.ai/llms.txt",
+          "kind": "vendor",
+          "sha256": "3f4bf08d08f056c0f8726692877e9eb067dca41f8a82df725d96880249c3d3a7",
+          "quote": "Connect AI assistants to Harvey's legal AI capabilities through MCP."
         }
       ],
       "listing_sha256": "9c62149a3ea6e66173a3ba2e21679baa66dd3cf5053dbeb5e7b7a8d9ce62ad79",
@@ -1778,6 +1820,12 @@
           "kind": "vendor",
           "sha256": "ce1257299ab2800370050c9999c9a0a927a219dc4b79c33a5d1443e45538c39e",
           "quote": "Create draft invoices, add line items, and change tax, discounts, and shipping by asking your assistant in plain language."
+        },
+        {
+          "url": "https://www.invoicemyclients.com/features/api",
+          "kind": "vendor",
+          "sha256": "43283c717c937eef5a3c8c039c6e94470d59e682d6da34d1f7bd43e450f5dcff",
+          "quote": "Professional plan and above: API keys, the REST API, and MCP by API key. Signing in to the MCP server works on every plan."
         }
       ],
       "listing_sha256": "608f540fb206c0a8215dca2cbd2849074c095e4862f031479024a724048c4865",
@@ -1907,7 +1955,7 @@
     {
       "slug": "lawdroid",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -1918,6 +1966,12 @@
           "kind": "vendor",
           "sha256": "82b09bbe63ffa95bd9b95e438eb69b676141ce2c2f7ca8636974214cd1cb27fc",
           "quote": "LawDroid empowers you to jump in and takeover automated conversations with human agent takeover."
+        },
+        {
+          "url": "https://lawdroid.com/copilot/",
+          "kind": "vendor",
+          "sha256": "22544ed25ba7ce29697af499d59d26bfae0f2810dcd62bbea4662ba851082409",
+          "quote": "Convert your Word documents into dynamic templates that use conditional logic to intelligently create robust documents using information gathered from your clients."
         }
       ],
       "listing_sha256": "662cf5360ad155400b7ff1e6afb3aa7014b96b5ca335b2c79f02a4c8479c9eee",
@@ -2025,7 +2079,7 @@
     {
       "slug": "legal-mcp-agentic",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -2036,6 +2090,12 @@
           "kind": "maintainer",
           "sha256": "f6fefd0f2f48978af1617ed5264b3250d09cf8ee608a4c6e6dcf9a525a7c9162",
           "quote": "Production mode is the default: bundled sample legal content is disabled, while real-document tools and optional opt-in live legal databases remain available."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/agentic-ops/legal-mcp/HEAD/LICENSE",
+          "kind": "maintainer",
+          "sha256": "0bf6f10873405c7bbe0636c58726bb9e5e2930f0b228c674286479d7f380eeac",
+          "quote": "GNU AFFERO GENERAL PUBLIC LICENSE Version 3, 19 November 2007"
         }
       ],
       "listing_sha256": "673e50273e3c2f9f82162d5e4bfd0aa34a050326c68cbe20f40ee60c09e63764",
@@ -2144,6 +2204,12 @@
           "kind": "vendor",
           "sha256": "ced5f0e4c810124acacb72cbef71afa13f264a659794ed48404fa1410f144e1f",
           "quote": "Gain insights into the past behavior of parties, counsel, experts, judges, and courts to improve litigation and business outcomes."
+        },
+        {
+          "url": "https://www.lexisnexis.com/blog/en-us/lex-machina/litigation-analytics-law-firm-business-development",
+          "kind": "vendor",
+          "sha256": "7bd8f720c03b3e17e2c0a93f4905480d189b0db460bf28ae1cd70804dee92bd1",
+          "quote": "Lex Machina compiles, cleans, and enhances litigation data by combining machine learning with in-house legal expertise."
         }
       ],
       "listing_sha256": "fc77220a960242a2cd12e1e460e7e2cd4ca11171775a513f303ba956edc34b4f",
@@ -2588,7 +2654,7 @@
     {
       "slug": "nyclaw-custom-development",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -2597,8 +2663,14 @@
         {
           "url": "https://nyclaw.io/law-firm-workflows",
           "kind": "vendor",
-          "sha256": "5a32a65eda9883a77bf955b13a885076bebba05bc67d45f441af24b3e09fe331",
+          "sha256": "4ad5b4acc69ac9a858f38f82a6c7efa0dd6d73390a4587a03bc6944c406e926c",
           "quote": "One administrative workflow. Agreed scope and fee only after the free fit call."
+        },
+        {
+          "url": "https://nyclaw.io/services",
+          "kind": "vendor",
+          "sha256": "1e248b87ef918135e639f8c2a10efe9f12173188c711d20d059ee4305c6c824b",
+          "quote": "A written recommendation on what to configure, build or keep manual. Scope and fee are agreed after a free fit call; the example on the page is fictional."
         }
       ],
       "listing_sha256": "e3f3f1b9f36b43a2800590ca2c2833d0219e86981f72835ae3db518061e2a6a1",
@@ -2646,6 +2718,12 @@
           "kind": "maintainer",
           "sha256": "7fa4610188f548dd60937de9dc8807282487adec6f642a1ecdcb8099c319ff37",
           "quote": "The server will not start without this key."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/TCoder920/open-legal-compliance-mcp/HEAD/LICENSE",
+          "kind": "maintainer",
+          "sha256": "2b36e03deaa77e9440e1142934bb73d62e795237a94d6ad7873f7432fd35a6ff",
+          "quote": "MIT License Copyright (c) 2025 TCoder920 Permission is hereby granted, free of charge"
         }
       ],
       "listing_sha256": "ae9a3915aea89234a4d0c2ddc43dd437e336cd16ffe462d8aa348a232364825a",
@@ -2679,7 +2757,7 @@
     {
       "slug": "pageguard-privacy-compliance",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -2690,6 +2768,12 @@
           "kind": "maintainer",
           "sha256": "69f06753b0155c8659cf403e52853c1b478ec60157f08da7819238962da3ed4d",
           "quote": "MCP (Model Context Protocol) server that exposes PageGuard privacy compliance scanning as tools for AI coding assistants."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/pageguard/pageguard-mcp/HEAD/package.json",
+          "kind": "maintainer",
+          "sha256": "412572ca05dc20874b762b6b252e593df697632d5690bcea9d1de62a7f48908b",
+          "quote": "PageGuard MCP server — privacy compliance scanning for AI coding tools"
         }
       ],
       "listing_sha256": "ca90fb3a033fec5116e8156a5e0db37f0b60f98b0f84e9944258720a6b99da53",
@@ -2734,6 +2818,12 @@
           "kind": "maintainer",
           "sha256": "676e67225bf0d8fb472cfe7b427e1566bce5073084c89bb3b759c76efaa84d71",
           "quote": "A Model Context Protocol (MCP) server for [Paymo](https://www.paymoapp.com/) time tracking and invoicing."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/feamster/paymo-mcp/HEAD/pyproject.toml",
+          "kind": "maintainer",
+          "sha256": "86053c2e5ce73334d91af967c3b9d5d37777721b08a65c9c1366af9436884a17",
+          "quote": "MCP server for Paymo time tracking and invoice management"
         }
       ],
       "listing_sha256": "a4c331de4c45678b35003b6ec0605e286050984c46dc223240266c2af99cb43a",
@@ -3190,6 +3280,12 @@
           "kind": "vendor",
           "sha256": "bf9b7532ef3d067d89757cbfa212610ced5dd798c82f0c565c1a5ff864ce1a87",
           "quote": "Rulemaking dockets, documents, and public comments."
+        },
+        {
+          "url": "https://1102tools.com/",
+          "kind": "vendor",
+          "sha256": "bf39f6333b8ee41bad8772d9450987b9da0873116936dddeda886c468724062b",
+          "quote": "No subscription, no credits, no 1102tools sign-up. MIT-licensed code you can read, run, and fork."
         }
       ],
       "listing_sha256": "2875d077d3decd0dbdcfd18f1622d16efbaac55309a2f606c470eb7a2b580376",
@@ -3235,6 +3331,12 @@
           "kind": "vendor",
           "sha256": "5da63456d79bebd273fcdff15f7fcffdeff965d483c14204b590c1607622c6f0",
           "quote": "e-Discovery Manage end-to-end litigation &ndash; collect, process, review, and produce in one place."
+        },
+        {
+          "url": "https://www.relativity.com/data-solutions/ediscovery/",
+          "kind": "vendor",
+          "sha256": "290b26c624e5039039576489dcbbbe493ccce2dcb6f150bad1d2fbaf6d1ec792",
+          "quote": "Relativity aiR connects every stage of e-discovery in one AI platform – so legal teams can surface the evidence, stand behind every answer, and move through each phase with ease."
         }
       ],
       "listing_sha256": "0dde6e3d3ce6a7126a69028915acaebfbcc13c0fdf24be7c29b56ffec909fb74",
@@ -3429,6 +3531,12 @@
           "kind": "vendor",
           "sha256": "1e972e43dd958c93991b79acfc0411b9e7d7b977060aedfb2f80480211217682",
           "quote": "Our unique hybrid solution gives you the best of both worlds."
+        },
+        {
+          "url": "https://smith.ai/pricing",
+          "kind": "vendor",
+          "sha256": "63356aee4a9f32c540050bff2591b9a88acf946141341e418dd54f587d55c9d8",
+          "quote": "We’ll ask business-specific intake questions to your qualified leads."
         }
       ],
       "listing_sha256": "1211120a74a3dbfcb0c1284004d242dceea0d02ee8d3b5a6610317d878b6cca1",
@@ -3473,6 +3581,12 @@
           "kind": "vendor",
           "sha256": "009adf34e41ac5c275dcf42359741fe066fd7b2a5b1e44dc47ba81dfabbf92d7",
           "quote": "Archie works inside your matter to draft, review, and answer questions, so you deliver your best work, faster."
+        },
+        {
+          "url": "https://www.smokeball.com/features",
+          "kind": "vendor",
+          "sha256": "e8796c8c448b0a30d558a525e84f48e245f85d410b027e373282faa600c6f5be",
+          "quote": "Smokeball keeps your trust accounting current as you work, so you can stay compliant, and show the records that back it up."
         }
       ],
       "listing_sha256": "7539ffe7026d9b8a49371c0e2f63c3a109bd4336c1ab3ce3a64687f10cabd27f",
@@ -3844,7 +3958,7 @@
     {
       "slug": "timesolv",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -3855,6 +3969,12 @@
           "kind": "vendor",
           "sha256": "fa2f1ae1381f736e4c60e5d79533837b08efde7ffe2f1a331b27365c03309581",
           "quote": "TimeSolv integrates with QuickBooks, Xero, NetDocuments, Dropbox and LawPay and AI time tracking tools like PointOne."
+        },
+        {
+          "url": "https://www.timesolv.com/features/",
+          "kind": "vendor",
+          "sha256": "ec80bb42e28f0a5621c3909ebe2013afd91916b3529bf913af870b5835a9c50d",
+          "quote": "TimeSolv monitors firm performance with detailed revenue, expense, and trust accounting reports you can run in seconds."
         }
       ],
       "listing_sha256": "4907d06d09cdcbfe26b410d35222c3ca8c8ce265d0dad698de4ca1b9b74996d8",
@@ -4098,7 +4218,7 @@
     {
       "slug": "us-legal-mcp",
       "decision": "approved",
-      "reviewed_at": "2026-10-27",
+      "reviewed_at": "2026-12-07",
       "reviewer": "Codex primary-source catalog audit, independently integrated",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -4109,6 +4229,12 @@
           "kind": "maintainer",
           "sha256": "e135dd170e879464fbeb1cabda46b64b5c30df1e4e1f4d7729f586ab92d126d6",
           "quote": "Search Congress bills, Federal Register documents, court opinions, and committees."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/JamesANZ/us-legal-mcp/HEAD/LICENSE.md",
+          "kind": "maintainer",
+          "sha256": "14fe9184081bbc120a30f27d49d7767da98a9bafe45afb52f80ef680c0b3a09c",
+          "quote": "MIT License Copyright (c) 2025 James Sangalli Permission is hereby granted, free of charge"
         }
       ],
       "listing_sha256": "618432b45599eee665abf5a2ec1f5d2075ae9e92bad4a06b1765bc161d422fcd",

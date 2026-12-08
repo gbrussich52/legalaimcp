@@ -79,11 +79,31 @@ function placementFilter(purchasedAt: string, sessionId: string, now: Date): str
 // value needs no migration. 'no_placement' = paid, deliberately not placed (editorial pick or an active term).
 const NO_PLACEMENT = 'no_placement'
 
-async function markNoPlacement(db: ReturnType<typeof getAdminClient>, sessionId: string) {
-  const { error } = await db.from('listing_payments').update({ status: NO_PLACEMENT }).eq('stripe_session_id', sessionId)
+// Claude Sonnet 5.5, 2026-12-07 (audit item 2): the alert record for "paid, not placed". This app has no outbound alert
+// channel and no new one is added. The estate's hourly legalaimcp-intake loop already reads listing_payments (status
+// no_placement, or completed with a listing that does not carry the session) and posts to Discord; this line is the second
+// signal for the log drain. It names the Stripe session id and the listing slug. Never the buyer: no email, no name.
+// The slug is checked against a plain pattern first, because it comes from session metadata and a forged value must not
+// be able to start a second log line or add fields.
+function plainSlug(value: unknown): string {
+  return typeof value === 'string' && /^[a-z0-9-]{1,200}$/.test(value) ? value : 'unknown'
+}
+function alertPaidNoPlacement(sessionId: string, listingId: string, slug: unknown, reason: string) {
+  const id = (v: string) => v.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200)
+  console.error(`PAID_NO_PLACEMENT session=${id(sessionId)} listing=${id(listingId)} reason=${reason} slug=${plainSlug(slug)}`)
+}
+
+async function markNoPlacement(db: ReturnType<typeof getAdminClient>, sessionId: string, slug: unknown) {
+  // Claude Sonnet 5.5, 2026-12-07: one more try. The status is what the intake loop reads; a single network blip would
+  // otherwise leave the row 'completed' and the loop's wording would be weaker (it would still alert, after 10 minutes).
+  let error: unknown = null
+  for (let attempt = 0; attempt < 2; attempt++) {
+    ;({ error } = await db.from('listing_payments').update({ status: NO_PLACEMENT }).eq('stripe_session_id', sessionId))
+    if (!error) return
+  }
   // Do not throw: a retry would log PAID_NO_PLACEMENT a second time. The cost of a failed write is that a later
   // resend may place the listing, so say so in the log.
-  if (error) console.error(`NO_PLACEMENT_STATUS_NOT_SAVED session=${sessionId}`)
+  console.error(`NO_PLACEMENT_STATUS_NOT_SAVED session=${sessionId} slug=${plainSlug(slug)}`)
 }
 
 async function applyFeaturedPurchase(session: Stripe.Checkout.Session) {
@@ -96,6 +116,9 @@ async function applyFeaturedPurchase(session: Stripe.Checkout.Session) {
   const slug = session.metadata?.slug
   if (!listingId) {
     console.warn('[stripe/webhook] checkout.session.completed missing listing_id metadata', session.id)
+    // Claude Sonnet 5.5, 2026-12-07: paid, and no listing to place. listing_payments.listing_id is NOT NULL, so no
+    // ledger row can record it; this line is the only trace. Same answer as before (200, nothing written).
+    alertPaidNoPlacement(session.id, 'none', slug, 'missing_listing_id')
     return
   }
 
@@ -192,8 +215,8 @@ async function applyFeaturedPurchase(session: Stripe.Checkout.Session) {
     // Claude Sonnet 5.5, 2026-11-23: editorial row at payment time. Do not throw (Stripe would retry forever) and do
     // not touch the listing or listing_payments.status. The stable code is for a future alert; no email or name.
     if (!currentError && current && current.featured === true && current.featured_until == null) {
-      console.error(`PAID_NO_PLACEMENT session=${session.id} listing=${listingId} reason=editorial_pick`)
-      await markNoPlacement(db, session.id)
+      alertPaidNoPlacement(session.id, listingId, slug, 'editorial_pick')
+      await markNoPlacement(db, session.id, slug)
       return
     }
     // Claude Sonnet 5.5, 2026-11-23: a different payment holds an active paid term (two tabs, both paid). Before, the
@@ -203,8 +226,8 @@ async function applyFeaturedPurchase(session: Stripe.Checkout.Session) {
     if (!currentError && current && current.featured_until != null &&
       Date.parse(current.featured_until) > nowMs &&
       current.stripe_checkout_session_id !== session.id) {
-      console.error(`PAID_NO_PLACEMENT session=${session.id} listing=${listingId} reason=active_term`)
-      await markNoPlacement(db, session.id)
+      alertPaidNoPlacement(session.id, listingId, slug, 'active_term')
+      await markNoPlacement(db, session.id, slug)
       return
     }
     if (currentError || !current || Date.parse(current.featured_purchased_at) < Date.parse(purchasedAt) ||

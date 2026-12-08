@@ -24,6 +24,8 @@ function render(data:ShortlistResult){
   const cards=el('div',undefined,'cards')
   data.tools.slice(0,5).forEach((tool,index)=>{
     const card=el('article',undefined,'card');card.append(el('div',String(index+1).padStart(2,'0'),'index'),el('h3',tool.name),el('span',tool.pricing,'pricing'),el('p',tool.summary),el('p',tool.pricing_note))
+    // Claude Sonnet 5.5, 2026-12-07: say when the site's operator runs the listed service.
+    if(tool.operator_relationship) card.append(el('p',tool.operator_relationship,'operator-note'))
     const why=el('ul');tool.reasons.forEach(reason=>why.append(el('li',reason)));card.append(why)
     const evidence=el('div',undefined,'evidence');evidence.append(el('div',tool.connection_type ? `${tool.connection_type==='official'?'Publisher-documented':'Community'} connection` : 'No reviewed connection guide'),el('div',`Docs reviewed: ${tool.source_reviewed_at ?? 'not recorded'}`),el('div',`Links checked: ${tool.links_checked_at ?? 'not confirmed'}`),el('div',tool.compatibility));card.append(evidence)
     const details=el('details');details.append(el('summary','Requirements & permissions'),el('p',tool.requirements),el('p',tool.permissions));card.append(details)
