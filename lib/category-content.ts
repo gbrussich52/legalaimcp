@@ -63,6 +63,8 @@ export interface CategoryContent {
   searchHeadline?: string
   /** Claude Sonnet 5.5, 2026-11-12: 110-160 char meta description for the category page. */
   metaDescription?: string
+  /** Optional 110-155 char meta description for /best/[slug]-mcp-servers to keep MCP server intent distinct from /categories/[slug]. */
+  bestMetaDescription?: string
   /**
    * Claude Sonnet 5.5, 2026-11-12: answer-first lead shown under the H1 in place of the bare
    * database sentence. Plain claims about the category only; no tool-specific facts.
@@ -124,13 +126,11 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   'case-management': {
     headline: 'AI Case & Matter Management Tools for Law Firms',
-    mcpRoundupTitle: 'Best Case Management MCP Servers',
+    mcpRoundupTitle: 'Best Case Management MCP Servers: Claude & AI',
     // Claude Sonnet 5.5, 2026-11-12: search-gap fields for this category (Search Console 2026-10-16 to 2026-11-13).
-    searchHeadline: 'AI Case & Matter Management for Lawyers',
-    // Claude Sonnet 5.5, 2026-11-16: three descriptions (case-management, legal-research, compliance) were 158-159 characters;
-    // cut a few words each so all sit at 155 or fewer (Ahrefs / director limit). Case management keeps "which listings document"
-    // and instead uses "&" and the plural "assistant connectors" (154).
-    metaDescription: 'AI case & matter management tools for lawyers. Compare practice-management software with AI features and see which listings document assistant connectors.',
+    searchHeadline: 'AI-Powered Legal Matter & Case Management',
+    metaDescription: 'Directory of AI-powered legal matter and case management tools. Compare practice management software, docketing, deadlines, pricing, and source links.',
+    bestMetaDescription: 'Compare Case Management MCP Servers for Claude and AI clients in directory order. Check documented MCP setup, Clio connector notes, pricing, and sources.',
     answer: 'AI case management tools help a law firm track matters, deadlines and documents, with AI features such as summaries, drafting and suggested time entries. Start from your sharpest pain point, and check that a tool connects to the practice-management system you already use.',
     bestLead: 'Legal practice management software tracks matters, contacts, deadlines, time and billing. This list shows tools in that group in directory order. Some listings document a connector for an AI assistant, and each listing says what is documented and links the source. Clio documents a Claude connector for its separate Clio Work product; see the Clio listing.',
     links: [
@@ -227,8 +227,8 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
     mcpRoundupTitle: 'Best Legal Research MCP Servers',
     // Claude Sonnet 5.5, 2026-11-12: search-gap fields for this category (Search Console 2026-10-16 to 2026-11-13).
     // 2026-11-29: updated metaDescription, focus section and FAQ to address "casetext search" directly and factually.
-    searchHeadline: 'AI Case Law Research & Legal Citation Tools',
-    metaDescription: 'Compare AI case law research, citation tools and Casetext alternatives, from free CourtListener search to CoCounsel and Vincent, with MCP details.',
+    searchHeadline: 'AI Legal Research, Case Law & Citation Tools',
+    metaDescription: 'Looking for Casetext Search? Casetext moved to CoCounsel. Compare CoCounsel, free CourtListener case law, and AI legal citation tools with MCP details.',
     answer: 'AI case law research tools search court opinions for you. The better ones link each answer to its source, so you can read the opinion before you cite it. The tools below run from free CourtListener access to commercial legal AI, and each listing shows its MCP details where the directory has them.',
     bestLead: 'These are the AI legal research tools in our directory, from free CourtListener access to commercial platforms. A listing with an MCP server or a documented connector can work with your AI assistant, and each listing says what is documented.',
     focus: [
@@ -324,9 +324,11 @@ export const CATEGORY_CONTENT: Record<string, CategoryContent> = {
 
   compliance: {
     headline: 'AI Compliance & Regulatory Monitoring Tools',
-    mcpRoundupTitle: 'Best Legal Compliance MCP Servers',
+    mcpRoundupTitle: 'Best Compliance MCP Servers for Claude & AI',
     // Claude Sonnet 5.5, 2026-11-12: search-gap fields for this category (Search Console 2026-10-16 to 2026-11-13).
-    metaDescription: 'AI compliance and regulatory monitoring tools for legal teams. See what each tool covers, from governance and policy to privacy scans, and if it has MCP.',
+    searchHeadline: 'AI Compliance Tools & Services Directory',
+    metaDescription: 'Browse the directory of AI compliance tools and regulatory services for legal teams. Compare governance, privacy scans, policy coverage, and pricing.',
+    bestMetaDescription: 'Compare Legal Compliance MCP Servers for Claude and AI clients in directory order. Check documented MCP setup, repositories, pricing, and source links.',
     answer: 'These AI tools support compliance work in legal settings. They do different jobs, from governance, risk and policy programs to privacy scans and legal-data review, and not every tool here monitors regulations. Read each description before you buy, and ask for the list of sources a tool watches.',
     bestLead: 'These are the compliance tools in our directory, in directory order. Only a listing that shows an MCP repository or install details has a documented MCP server, so open each one to check what it covers.',
     focus: [

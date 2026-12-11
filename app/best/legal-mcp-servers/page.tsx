@@ -10,9 +10,9 @@ import { SITE_URL } from '@/lib/constants'
 import { CATEGORY_CONTENT } from '@/lib/category-content'
 import { newestCheckDate } from '@/lib/newest-check-date'
 
-const PAGE_TITLE = 'Legal MCP Servers & AI Tools: Compare Before Setup'
+const PAGE_TITLE = 'MCP Servers for Legal: Compare Claude & AI Connectors'
 const PAGE_DESCRIPTION =
-  'Compare legal MCP servers and AI tools by workflow, pricing, and connection requirements. Understand listing order and link checks before choosing.'
+  'Compare MCP servers for legal work by practice area, pricing, and client setup. Check documented Claude connectors, repositories, and link-check dates.'
 
 const baseMetadata: Metadata = {
   // Claude Sonnet 5.5, 2026-11-12: fit title <= 60 (was 63 with brand)

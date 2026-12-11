@@ -6,6 +6,8 @@
 export interface BlogPost {
   slug: string
   title: string
+  /** Optional SERP <title> override when search intent benefits from sharper framing than the article H1. */
+  seoTitle?: string
   description: string
   date: string
   updatedDate?: string
@@ -71,7 +73,8 @@ const posts: BlogPost[] = [
     // firms?" (9.8). Every feature in the table is the wording already in this post's October 27 bullets, with
     // the same vendor links. The page makes no preference, usage or ranking claim, and says so in a heading.
     "title": "Compare AI Contract Review Tools: Luminance, Ironclad, Kira",
-    "description": "Compare how Luminance, Ironclad and Kira describe their AI contract review features, and how to test all three on the same sample.",
+    "seoTitle": "AI Contract Review Tools: Ironclad Alternatives Compared",
+    "description": "Compare Ironclad alternatives and AI contract review tools (Luminance, Ironclad, Kira): vendor features, MCP workflows, and how to test one sample.",
     "date": "2026-04-08",
     "category": "Comparison",
     "content": "<p>Luminance, Ironclad and Kira describe overlapping AI contract review features: negotiation, lifecycle management and provision extraction. We reviewed their public documentation; we have not run a comparative customer-account benchmark. There is no source-backed price comparison in this article. Obtain current quotes and confirm the features and deployment included.</p><h2>AI contract review features each vendor describes</h2><table><thead><tr><th>Platform</th><th>What the vendor describes</th></tr></thead><tbody><tr><td><a href=\"https://www.luminance.com/\">Luminance</a></td><td>Negotiation using playbooks and precedent, portfolio questions and connected contract workflows.</td></tr><tr><td><a href=\"https://ironcladapp.com/\">Ironclad</a></td><td>Contract lifecycle management and connected workflows. Its documented MCP search and obligation tools have distinct access requirements.</td></tr><tr><td><a href=\"https://www.litera.com/capabilities/review\">Kira by Litera</a></td><td>Extracting contract provisions, pre-built or custom fields and collaborative review.</td></tr></tbody></table><h2>Which contract review tools do firms and legal departments prefer?</h2><p>We have no usage, market-share or preference data, so this article does not rank these platforms or say which ones firms choose. The table shows what each vendor says it does. Choose by testing.</p><h2>Run a fair evaluation</h2><p>Use the same permitted sample documents and check extraction accuracy, traceability to source text, review controls, collaboration, integrations and exports. Record missing information and corrections, not only successful demonstrations. Confirm account permissions, data handling and commercial terms before choosing. A vendor description does not establish how a product performs on your documents.</p><p>Directory profiles: <a href=\"/servers/luminance\">Luminance</a>, <a href=\"/servers/ironclad\">Ironclad</a> and <a href=\"/servers/kira-systems\">Kira</a>. <a href=\"/categories/document-processing\">See the directory’s document-processing tools and source references</a>, or the <a href=\"/best/document-processing-mcp-servers\">document-processing list in directory order</a>.</p>",

@@ -20,13 +20,14 @@ import { withSocial } from '@/lib/seo-meta'
 import { sortHomeFeatured } from '@/lib/featured-order'
 
 const baseMetadata: Metadata = {
-  title: { absolute: 'Legal MCP Servers & AI Tools for Law Firms | LegalAIMCP' },
+  title: { absolute: 'LegalAIMCP: Legal AI Tools & MCP Directory for Law Firms' },
   description:
-    'Compare legal MCP servers and AI tools for law firms by practice area and pricing. Connect our free read-only directory server or plan one workflow.',
+    'Curated directory of AI tools and MCP integrations for law firms. Browse 7 practice areas, check source-backed profiles, or build a free workflow plan.',
   alternates: { canonical: 'https://legalaimcp.com' },
   openGraph: {
-    title: 'Legal MCP Servers & AI Tools for Law Firms',
-    description: 'Compare legal AI listings by practice area and pricing, or connect the free read-only directory MCP server.',
+    title: 'LegalAIMCP: Legal AI Tools & MCP Directory for Law Firms',
+    description:
+      'Curated directory of AI tools and MCP integrations for law firms. Browse 7 practice areas, check source-backed profiles, or build a free workflow plan.',
     url: 'https://legalaimcp.com',
   },
 }

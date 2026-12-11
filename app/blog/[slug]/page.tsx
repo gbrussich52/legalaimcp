@@ -16,13 +16,14 @@ async function buildMetadata({
   const post = getPostBySlug(slug)
   if (!post) return { title: 'Post Not Found' }
 
+  const metaTitle = post.seoTitle ?? post.title
   return {
     // Claude Sonnet 5.5, 2026-11-12: fit title <= 60 and description >= 110 chars (Ahrefs 11/12)
-    title: fitTitle(post.title),
+    title: fitTitle(metaTitle),
     description: fitDescription(post.description, FILLER.post),
     alternates: { canonical: `${SITE_URL}/blog/${post.slug}` },
     openGraph: {
-      title: post.title,
+      title: metaTitle,
       description: post.description,
       type: 'article',
       publishedTime: post.date,
