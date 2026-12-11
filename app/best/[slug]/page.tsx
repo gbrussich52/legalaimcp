@@ -58,7 +58,7 @@ async function buildMetadata({
   const content = CATEGORY_CONTENT[categorySlug]
   // 2026-11-29: own MCP server roundup intent cleanly so /best/[slug]-mcp-servers does not duplicate /categories/[slug].
   const title = content.mcpRoundupTitle
-  const description = roundupDescription(title)
+  const description = content.bestMetaDescription ?? roundupDescription(title)
 
   return {
     title: fitTitle(title),
@@ -103,7 +103,7 @@ export default async function BestCategoryPage({
   const listings: ListingCardData[] = data ?? []
 
   const pageTitle = content.mcpRoundupTitle
-  const pageDescription = roundupDescription(pageTitle)
+  const pageDescription = content.bestMetaDescription ?? roundupDescription(pageTitle)
 
   return (
     <>

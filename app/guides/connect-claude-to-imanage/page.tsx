@@ -2,7 +2,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { BreadcrumbJsonLd, FAQJsonLd } from '@/app/components/JsonLd'
-import { withSocial } from '@/lib/seo-meta'
+import { fitTitle, withSocial } from '@/lib/seo-meta'
 import { toJsonLd } from '@/lib/json-ld'
 import { SITE_NAME, SITE_URL } from '@/lib/constants'
 import {
@@ -23,8 +23,8 @@ const PATH = '/guides/connect-claude-to-imanage'
 const H1 = 'Connect Claude to iManage Work: MCP Setup'
 
 const baseMetadata: Metadata = {
-  title: 'Connect Claude to iManage Work: MCP Setup',
-  description: 'How to connect Claude to iManage Work: the Control Center setup, the connector steps, the iManage MCP URLs, and which tools Claude gets.',
+  title: fitTitle('Connect Claude to iManage via MCP: Step-by-Step Guide'),
+  description: 'Yes, you can connect Claude to iManage Work via MCP. Step-by-step Control Center setup, Claude connector URLs, read-only defaults, and tool list.',
   alternates: { canonical: `${SITE_URL}${PATH}` },
 }
 

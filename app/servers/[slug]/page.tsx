@@ -1,7 +1,7 @@
 import { cache } from 'react'
-import { fitTitle, fitDescription, FILLER, withSocial } from '@/lib/seo-meta'
+import { fitTitle, withSocial } from '@/lib/seo-meta'
 import type { Metadata } from 'next'
-import { serverPageTitle } from '@/lib/server-title'
+import { serverListingDescription, serverListingTitle } from '@/lib/server-title'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ExternalLink } from 'lucide-react'
@@ -75,14 +75,16 @@ async function buildMetadata({
 
   if (!listing) return { title: 'Tool Not Found' }
 
+  const metaTitle = serverListingTitle(listing)
+  const metaDescription = serverListingDescription(listing)
   return {
     // Claude Sonnet 5.5, 2026-11-12: fit title <= 60 and description >= 110 chars (Ahrefs 11/12)
-    title: fitTitle(serverPageTitle(listing.name)),
-    description: fitDescription(listing.tagline, FILLER.listing),
+    title: fitTitle(metaTitle),
+    description: metaDescription,
     alternates: { canonical: `${SITE_URL}/servers/${listing.slug}` },
     openGraph: {
-      title: listing.name,
-      description: listing.tagline,
+      title: metaTitle,
+      description: metaDescription,
       type: 'website',
     },
   }
