@@ -18,7 +18,7 @@ const base = (over: Partial<SpamInput> = {}): SpamInput => ({
 
 describe('real legal submissions are never called spam', () => {
   const real: Array<[string, Partial<SpamInput>]> = [
-    ['Italian legal research, no repo', { name: 'Chiostro-like', tagline: 'Legal research on Italian and EU law for Claude.', description: 'A research service for Italian lawyers and in-house counsel. It answers only from official sources and cites them.', category: 'legal_research', external_url: 'https://example.legal/' }],
+    ['Italian legal research, no repo', { name: 'Fonti Legal', tagline: 'Legal research on Italian and EU law for Claude.', description: 'A research service for Italian lawyers and in-house counsel. It answers only from official sources and cites them.', category: 'legal_research', external_url: 'https://example.legal/' }],
     ['German case law, general category', { name: 'Rechtsprechung MCP', tagline: 'MCP Server für deutsche Rechtsprechung', description: 'Durchsuchbare juristische Datenbank mit Claude Desktop Integration und Volltextsuche über Urteile.', category: 'general' }],
     ['Spanish firm tool', { name: 'Despacho AI', tagline: 'Asistente para abogados y despachos', description: 'Herramienta jurídica que redacta escritos y revisa documentos para abogados en España con fuentes oficiales.', category: 'document_processing' }],
     ['redlines', { name: 'Redliner', tagline: 'Word redlines from your agent', description: 'Propose precise .docx tracked changes that a lawyer accepts or rejects, matter by matter, with an audit trail.', category: 'document_processing' }],
