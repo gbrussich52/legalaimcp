@@ -29,7 +29,9 @@ const MODIFIED = {
   mcp: '2026-10-19',
   submit: '2026-06-10',
   about: '2026-11-23', // Claude Sonnet 5.5, 2026-11-23: one paragraph and a link to /how-we-verify added.
-  blogIndex: '2026-04-13',
+  // Grok Bot (Crack Bot), 2026-12-14, why: was '2026-04-13'; the index shows each post's title and description. The contract
+  // review post's title changed 2026-11-12 (d97c132) and its description changed 2026-12-10 (4eca8bd), so the index last changed 2026-12-10.
+  blogIndex: '2026-12-10',
   bestLegal: BEST_ROUNDUP_MODIFIED,
   courtlistenerGuide: '2026-08-07',
   harveyGuide: '2026-10-19',
@@ -43,6 +45,31 @@ const MODIFIED = {
   // Claude Sonnet 5.5, 2026-12-05: new /contact page; fixed date, never new Date().
   contact: '2026-12-05',
 } as const
+
+// Grok Bot (Crack Bot), 2026-12-14, why: true lastmod. listings.updated_at moves on any row update, and the
+// visible page can change without it (the Clio page shows its company check, "Checked 2026-12-05", while updated_at stayed
+// 2026-11-21). LISTING_VISIBLE_CHANGE holds the date each such page's visible text last changed, from git and the page itself.
+// The later of the two dates wins, so a real later row change still shows.
+const LISTING_VISIBLE_CHANGE: Record<string, string> = {
+  clio: '2026-12-05',
+}
+
+export function listingLastModified(slug: string, updatedAt: string): Date {
+  const floor = new Date(updatedAt) > new Date('2026-10-19') ? new Date(updatedAt) : new Date('2026-10-19')
+  const visible = LISTING_VISIBLE_CHANGE[slug]
+  return visible && new Date(visible) > floor ? new Date(visible) : floor
+}
+
+// The contract review comparison got a new visible lead on 2026-12-14 (built from its own table). Its post record
+// lives in lib/blog.ts, which open PR #67 edits, so the date is set here instead.
+const BLOG_VISIBLE_CHANGE: Record<string, string> = {
+  'ai-contract-review-tools-compared': '2026-12-14',
+}
+
+export function blogLastModified(slug: string, date: string): string {
+  const visible = BLOG_VISIBLE_CHANGE[slug]
+  return visible && visible > date ? visible : date
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const listings = supabase
@@ -64,7 +91,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/workflow-plan`, lastModified: '2026-09-08', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/workflow-assessment`, lastModified: '2026-09-08', changeFrequency: 'monthly', priority: 0.7 },
     { url: SITE_URL, lastModified: MODIFIED.home, changeFrequency: 'weekly', priority: 1 },
-    { url: `${SITE_URL}/pricing`, lastModified: '2026-09-20', changeFrequency: 'monthly', priority: 0.6 },
+    // Grok Bot (Crack Bot), 2026-12-14, why: was '2026-09-20'; the refund FAQ was added 2026-12-05 (a32fcc0).
+    { url: `${SITE_URL}/pricing`, lastModified: '2026-12-05', changeFrequency: 'monthly', priority: 0.6 },
     { url: `${SITE_URL}/privacy`, lastModified: MODIFIED.privacy, changeFrequency: 'yearly', priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified: MODIFIED.terms, changeFrequency: 'yearly', priority: 0.3 },
     {
@@ -178,7 +206,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const listingPages: MetadataRoute.Sitemap = (listings || []).map(
     (l: { slug: string; updated_at: string }) => ({
       url: `${SITE_URL}/servers/${l.slug}`,
-      lastModified: new Date(l.updated_at) > new Date('2026-10-19') ? new Date(l.updated_at) : new Date('2026-10-19'),
+      lastModified: listingLastModified(l.slug, l.updated_at),
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     }),
@@ -195,7 +223,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const blogPages: MetadataRoute.Sitemap = getAllPosts().map((post) => ({
     url: `${SITE_URL}/blog/${post.slug}`,
-    lastModified: new Date(post.updatedDate ?? post.date),
+    lastModified: new Date(blogLastModified(post.slug, post.updatedDate ?? post.date)),
     changeFrequency: 'monthly' as const,
     priority: 0.6,
   }))
