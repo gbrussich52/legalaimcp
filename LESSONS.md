@@ -55,3 +55,7 @@ Final artifact checks caught indefinite build-cache reuse of an old catalog comm
 ## 2026-11-26 — A link field can hold something that is not a page
 
 Ahrefs reported six new external 4XX links. All six were listing "MCP Repository" values that are the MCP server endpoint itself (for example `https://api.venley.ai/mcp`), which answers a browser GET with an error. The listing page now prints an endpoint as text to copy and links only real pages (`lib/mcp-endpoint.ts`). Also removed SoftwareApplication JSON-LD from listing pages and /mcp: Google's software-app rich result requires a rating or review, the directory has none and must not invent any, so the markup failed validation on 69 pages. Lesson: structured data that can never validate is worse than none; check a type's required fields against the data you actually hold before emitting it. — Claude
+
+## 2026-12-14 — A pinned review date blocks an honest one
+
+Adding Gavel Exec to the contract review comparison changed the post's sources, but a guard pinned every post's `updatedDate` to 2026-10-27, so the page would have kept claiming its sources were last reviewed in October. The guard now sets that date as a floor. The new comparison test runs its checker against broken copies of the post (dropped profile link, price text, MCP claim, tracking link) so each check is shown to fail on the flaw it names. — Claude
