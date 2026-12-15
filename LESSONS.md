@@ -59,3 +59,7 @@ Ahrefs reported six new external 4XX links. All six were listing "MCP Repository
 ## 2026-12-14 — A pinned review date blocks an honest one
 
 Adding Gavel Exec to the contract review comparison changed the post's sources, but a guard pinned every post's `updatedDate` to 2026-10-27, so the page would have kept claiming its sources were last reviewed in October. The guard now sets that date as a floor. The new comparison test runs its checker against broken copies of the post (dropped profile link, price text, MCP claim, tracking link) so each check is shown to fail on the flaw it names. — Claude
+
+## 2026-12-15 — Verify vendor-sent pages directly and watch for intra-site tension
+
+When Gavel sent six public URLs for Gavel Exec (`/features/playbooks`, `/features/redline`, `/exec`, `/security`, `/exec-pricing`, `/features/contract-review`), reading all six live pages confirmed each feature claim and surfaced a tension between `/security` ("does not store any documents" for AI features) and `/exec` (files attached to a Project remain attached until deleted). Keeping prices out of the no-price-comparison article and limiting the data-handling line to what both pages agree on (no model training; zero-retention agreements with AI providers) avoids overstating retention while citing every public source. — Antigravity
