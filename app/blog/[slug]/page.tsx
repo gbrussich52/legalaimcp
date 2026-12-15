@@ -3,6 +3,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { getPostBySlug, getAllSlugs } from '@/lib/blog'
+import { CONTRACT_REVIEW_SLUG, contractReviewAnswer } from '@/lib/contract-review-answer'
+import { blogLastModified } from '@/app/sitemap'
 import { SITE_URL } from '@/lib/constants'
 import { LeadGenCTA } from '../../components/LeadGenCTA'
 import { ArticleJsonLd, FAQJsonLd } from '../../components/JsonLd'
@@ -52,7 +54,7 @@ export default async function BlogPostPage({
     <main className="section-padding">
       {/* Claude Sonnet 5.5, 2026-12-03: Article schema for every post (Ahrefs 12/03: 6 posts missing it). Dates are the post's own
           date and updatedDate from lib/blog.ts, the same values the page and og tags already show. */}
-      <ArticleJsonLd headline={post.title} description={post.description} path={`/blog/${post.slug}`} datePublished={post.date} dateModified={post.updatedDate ?? post.date} />
+      <ArticleJsonLd headline={post.title} description={post.description} path={`/blog/${post.slug}`} datePublished={post.date} dateModified={blogLastModified(post.slug, post.updatedDate ?? post.date)} />
       <div className="max-w-content mx-auto">
         {/* Breadcrumb */}
         <nav className="text-sm font-body text-charcoal/80 mb-8">
@@ -81,7 +83,8 @@ export default async function BlogPostPage({
           <h1 className="font-display text-4xl font-bold text-navy leading-tight">
             {post.title}
           </h1>
-          <p className="font-body text-lg text-charcoal/75 mt-3">{post.description}</p>
+          {/* Grok Bot (Crack Bot), 2026-12-14, why: the contract review comparison opens with a plain answer built from its own table, not its keyword-style meta description. */}
+          <p className="font-body text-lg text-charcoal/75 mt-3" data-lead>{(post.slug === CONTRACT_REVIEW_SLUG && contractReviewAnswer(post.content)) || post.description}</p>
           <p className="font-body text-sm text-charcoal/75 mt-4">By {post.author}</p>
           {post.updatedDate && <p className="font-body text-sm text-charcoal/75 mt-2">Sources and wording reviewed <time dateTime={post.updatedDate}>{post.updatedDate}</time></p>}
         </div>
