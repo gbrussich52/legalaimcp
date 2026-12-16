@@ -9,7 +9,10 @@ Code: `scripts/intake/`. Runs on Giani's Mac in the hourly intake loop. Nothing 
    - A duplicate of an earlier submission follows the first one's result.
    - A site that does not load is rejected with the reason "site not reachable". No model.
    - Everything else gets a packet: the submitter's fields plus what the vendor's own pages say today (price lines included). Two separate model reviews read the packet. Approve or reject only when both agree. Any split or doubt is a hold for Giani.
-2. **record** marks rejections in the database (only rows still pending) and queues the rejection email. Approvals go through the normal publish gate (`scripts/admit-submissions.mjs`, see `docs/catalog-review.md`).
+2. **record** marks rejections in the database (only rows still pending) and queues the rejection email. Approvals go through the normal publish gate, and `record` prints the exact commands. The listing's vendor section is built from two files in the repo, not the database, so every approval needs both records in a PR:
+   - `node scripts/admit-submissions.mjs PLAN.json --write-records` adds the quotes to `lib/catalog-reviews.json`.
+   - `node scripts/realness.mjs --slug SLUG --write` adds the checks to `lib/catalog-realness.json`.
+   - Open a PR with both files. After it merges, run `--sql` and apply it as `docs/catalog-review.md` says. The approval email waits until the page is live, so it waits for this too.
 3. **mail** sends what is due:
    - Rejections wait 2 hours first, so there is time to stop one.
    - An approval email goes only after the listing page is live and shows the name.

@@ -168,5 +168,31 @@ class Sending(unittest.TestCase):
         self.assertEqual([(d['submission_id'], d['mail']['link']) for d in q], [('2', 'https://legalaimcp.com/servers/abstria')])
 
 
+class Record(unittest.TestCase):
+    """An approval must name both repo records, or its page goes live with an empty vendor section."""
+
+    def test_record_prints_both_record_steps_and_writes_nothing_without_live(self):
+        import contextlib, io, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            run = Path(tmp) / 'runs' / '2026-12-16T000000Z'
+            run.mkdir(parents=True)
+            (run / 'decisions.jsonl').write_text('')
+            (run / 'plan.json').write_text(json.dumps({'admit': [{'submission_ids': ['s1'], 'listing': {'slug': 'acme'}}, {'submission_ids': ['s2'], 'listing': None}], 'reject': []}))
+            old_state, old_argv, old_db = autopilot.STATE, sys.argv, autopilot.db
+            autopilot.STATE, sys.argv = Path(tmp), ['autopilot.py', 'record']
+            autopilot.db = lambda *a, **k: self.fail('record without --live must not touch the database')
+            out = io.StringIO()
+            try:
+                with contextlib.redirect_stdout(out):
+                    autopilot.main()
+            finally:
+                autopilot.STATE, sys.argv, autopilot.db = old_state, old_argv, old_db
+        text = out.getvalue()
+        self.assertIn('--write-records', text)
+        self.assertIn('realness.mjs --slug acme --write', text)
+        self.assertIn('STOP s2: the review gave no slug', text)
+        self.assertIn('catalog-realness.json', text)
+
+
 if __name__ == '__main__':
     unittest.main()

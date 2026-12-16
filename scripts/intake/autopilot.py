@@ -296,7 +296,18 @@ def main():
                 with queue.open('a') as f:
                     f.write(json.dumps({**d, 'queued_at': now().isoformat()}, ensure_ascii=False) + '\n')
             print(('recorded ' if a.live else 'would record ') + f"{d['decision']} {d['submission_id'][:8]}")
-        print('approvals: node scripts/admit-submissions.mjs ' + str(run / 'plan.json') + ' then --write-records and --sql, as docs/catalog-review.md says')
+        # Claude Opus 5.5, 2026-12-16: the listing's vendor section is built from lib/catalog-reviews.json and
+        # lib/catalog-realness.json, not the database, so an approval must land both records in a PR or its page goes
+        # live with that section empty. The approval email waits for the live page, so it waits for that PR too.
+        plan = str(run / 'plan.json')
+        admits = json.loads((run / 'plan.json').read_text())['admit']
+        if admits:
+            print('approvals, in order (docs/ops/intake-autopilot.md):')
+            print(f'  node scripts/admit-submissions.mjs {plan} --write-records')
+            for a in admits:
+                slug = (a.get('listing') or {}).get('slug')
+                print(f'  node scripts/realness.mjs --slug {slug} --write' if slug else f"  STOP {a['submission_ids'][0][:8]}: the review gave no slug; fix plan.json first")
+            print(f'  open a PR with lib/catalog-reviews.json and lib/catalog-realness.json, then node scripts/admit-submissions.mjs {plan} --sql OUT')
     else:
         qp = STATE / 'mail-queue.jsonl'
         queue = [json.loads(x) for x in qp.read_text().splitlines()] if qp.exists() else []
