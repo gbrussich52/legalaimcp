@@ -22,3 +22,5 @@ supabase/.temp/
 
 # Claude Sonnet 5.5, 2026-11-23: realness probe cache (RDAP dates, GitHub answers)
 /.cache/
+
+__pycache__/
