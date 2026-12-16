@@ -1,6 +1,69 @@
 {
   "reviews": [
     {
+      "slug": "abstria",
+      "decision": "approved",
+      "reviewed_at": "2026-12-16",
+      "reviewer": "Claude primary-source review with a second independent read of the vendor home page, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": false,
+      "sources": [
+        {
+          "url": "https://www.abstria.com/pricing",
+          "kind": "vendor",
+          "sha256": "eef2e1351ecd64328409de0987f19844429a1a3b4d0a86e83b42a6015a0a1cec",
+          "quote": "pay $25 for each lease, amendment or acknowledgement letter Abstria abstracts"
+        },
+        {
+          "url": "https://www.abstria.com/pricing",
+          "kind": "vendor",
+          "sha256": "eef2e1351ecd64328409de0987f19844429a1a3b4d0a86e83b42a6015a0a1cec",
+          "quote": "One current answer per field, with a change trail."
+        },
+        {
+          "url": "https://www.abstria.com/integrations",
+          "kind": "vendor",
+          "sha256": "20c051551e7d4fbca221557dff7d8af973902ce0ea0568fed1c154f182e4a7d4",
+          "quote": "There is no public API today, so each integration is scoped with you."
+        },
+        {
+          "url": "https://www.abstria.com/terms-of-service",
+          "kind": "vendor",
+          "sha256": "545c7f4ff09664f34a33350bb780b31711cf05c611c5b6dd8d3f144bebfac3ac",
+          "quote": "CAMARC LLC, an Illinois limited liability company doing business as Abstria"
+        }
+      ],
+      "listing_sha256": "266822e0ede6222a9cfe5baa5c1b0f9564f5196c488141fdc2e52813205319c9",
+      "claims": {
+        "slug": "abstria",
+        "name": "Abstria",
+        "tagline": "AI lease abstraction for commercial real estate, with one current, cited answer per field",
+        "description": "Abstria is AI lease abstraction software for commercial real estate, made by CAMARC LLC, an Illinois company doing business as Abstria. It reads leases, amendments and acknowledgement letters (PDF or Word, scans included), applies amendments in order, and gives one current answer per field, each cited to the lease sections it came from. The vendor lists 100+ standard fields plus custom fields, Word and PDF exports, a portfolio register with Excel import and export, and a portfolio assistant that answers across leases with citations. Pricing is $25 per document from a prepaid balance, with the first 3 documents free and no subscription or per-user fees. It is a hosted product that runs on Microsoft Azure. The vendor states there is no public API today, and we found no MCP documentation or endpoint on its pages. We did not verify extraction accuracy, account behavior, or the vendor's security claims.",
+        "category": "document_processing",
+        "external_url": "https://www.abstria.com/",
+        "mcp_repo_url": null,
+        "mcp_install_command": null,
+        "pricing_model": "freemium",
+        "pricing_details": "$25 per document from a prepaid balance. First 3 documents free, no card. No subscription or per-user fees. Volume pricing on request.",
+        "tags": [
+          "lease abstraction",
+          "commercial real estate",
+          "amendments",
+          "citations",
+          "due diligence"
+        ],
+        "creator_name": "CAMARC LLC (dba Abstria)",
+        "creator_url": "https://www.abstria.com/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's terms of service name CAMARC LLC, an Illinois limited liability company doing business as Abstria. On 2026-12-16 we searched GLEIF and found no record for CAMARC LLC. Illinois has no open company search we could use, so this does not show the company is missing."
+      }
+    },
+    {
       "slug": "ailex-v2",
       "decision": "approved",
       "reviewed_at": "2026-11-22",
