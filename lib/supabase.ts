@@ -31,7 +31,7 @@ export const SUPABASE_SCHEMA = 'legalaimcp'
 // Claude Sonnet 5.5, 2026-12-03: bumped from '2026-12-02-concord-1' for the Concord URL change (docs/changes/2026-12-03-concord-url.md),
 // so cached catalog reads refresh once the row carries https://concord.app/.
 // Claude Sonnet 5.5, 2026-12-07: bump so the 5 new listings from the 2026-12-07 intake are not hidden by a cached catalog read.
-export const CATALOG_CACHE_REVISION = '2026-12-07-intake-1'
+export const CATALOG_CACHE_REVISION = '2026-12-16-intake-1'
 
 export function createSchemaClient(
   url: string,

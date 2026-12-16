@@ -64,6 +64,77 @@
       }
     },
     {
+      "slug": "ai-workdeck",
+      "decision": "approved",
+      "reviewed_at": "2026-12-16",
+      "reviewer": "Grok Bot source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://github.com/AI-WorkDeck/aiworkdeck",
+          "kind": "vendor",
+          "sha256": "67850c94a1292dd26ca0620c58961239f1cfe1918da45df3b766f28393e57500",
+          "quote": "organised by matter, every conclusion sourced, every AI edit delivered as native Word tracked changes, and drivable from Claude Code, Grok Build (formerly Cursor) or Codex over local MCP."
+        },
+        {
+          "url": "https://github.com/AI-WorkDeck/aiworkdeck",
+          "kind": "vendor",
+          "sha256": "67850c94a1292dd26ca0620c58961239f1cfe1918da45df3b766f28393e57500",
+          "quote": "The agent only proposes; the file changes when you click Accept"
+        },
+        {
+          "url": "https://github.com/AI-WorkDeck/aiworkdeck",
+          "kind": "vendor",
+          "sha256": "67850c94a1292dd26ca0620c58961239f1cfe1918da45df3b766f28393e57500",
+          "quote": "Open-source AI workspace for legal & document work: native Word tracked changes, linked sources, Git history, local MCP server & plugin SDK."
+        },
+        {
+          "url": "https://www.aiworkdeck.us/en/pricing",
+          "kind": "vendor",
+          "sha256": "b310281c237f3ad76e3863c0368b1d8aaebce39025e9710f236d33d2f7092c41",
+          "quote": "Community Edition is free. Personal Pro is $1.99 a month."
+        },
+        {
+          "url": "https://www.aiworkdeck.us/en/about",
+          "kind": "vendor",
+          "sha256": "bf150fb52e94356055f65184b3f621d5367b41005ec9e94a9dbf2c8b97e304fb",
+          "quote": "AI WorkDeck is an open-source AI workspace operated by BEIJING GONG FU INFORMATION TECHNOLOGY LIMITED."
+        }
+      ],
+      "listing_sha256": "c6317d70b2d0b923b609b9035629adc76e679e619b0bb0ddfd67e0f6e1f3ecd1",
+      "claims": {
+        "slug": "ai-workdeck",
+        "name": "AI WorkDeck",
+        "tagline": "Open-source desktop workspace for lawyers, with a local MCP server that proposes Word tracked changes.",
+        "description": "AI WorkDeck is an open-source desktop workspace for legal and document work, for Windows and macOS. Its repository says it organizes work by matter, delivers every AI edit as native Word tracked changes, and can be driven from Claude Code, Grok Build or Codex over local MCP. The repository says it runs a loopback-only MCP server at http://127.0.0.1:5269/mcp, and that the agent only proposes while the file changes when the lawyer clicks Accept. The vendor says the Community Edition is free and Personal Pro is $1.99 a month for the first 3 months, then $19.99 a month. The vendor's about page names BEIJING GONG FU INFORMATION TECHNOLOGY LIMITED as the operator. We did not install the app, and we did not check any edit for accuracy.",
+        "category": "document_processing",
+        "external_url": "https://github.com/AI-WorkDeck/aiworkdeck",
+        "mcp_repo_url": "https://github.com/AI-WorkDeck/aiworkdeck",
+        "mcp_install_command": null,
+        "pricing_model": "freemium",
+        "pricing_details": "The vendor says the Community Edition is free. Personal Pro is $1.99 a month for the first 3 months, regularly $19.99 a month.",
+        "tags": [
+          "word",
+          "tracked changes",
+          "redlines",
+          "desktop",
+          "open source",
+          "mcp",
+          "claude"
+        ],
+        "creator_name": "AI WorkDeck",
+        "creator_url": "https://www.aiworkdeck.us/en",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's about page names BEIJING GONG FU INFORMATION TECHNOLOGY LIMITED (Beijing) as the operator. On 2026-12-16 we did not look it up in China's company register, so the operator is not confirmed by a register."
+      }
+    },
+    {
       "slug": "ailex-v2",
       "decision": "approved",
       "reviewed_at": "2026-11-22",
@@ -472,6 +543,78 @@
         "status": "could_not_check",
         "note": "The project sits under the GitHub organization yoda-digital (Moldova), and its page names no company. The vendor's website, yoda.digital, refused our automated requests on 2026-12-06, so we have no company name to look up. We did not work around the block."
       }
+    },
+    {
+      "slug": "chiostro-legal-ai",
+      "decision": "approved",
+      "reviewed_at": "2026-12-16",
+      "reviewer": "Grok Bot source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://chiostro.legal/en",
+          "kind": "vendor",
+          "sha256": "1b59ce882c287091471dc97a728b0da94f93d64520c7532bd2c0e468b9acb470",
+          "quote": "It answers from official sources and tells you which; when it uses third-party sites, it says so."
+        },
+        {
+          "url": "https://chiostro.legal/en",
+          "kind": "vendor",
+          "sha256": "1b59ce882c287091471dc97a728b0da94f93d64520c7532bd2c0e468b9acb470",
+          "quote": "The trial includes 1,000,000 tokens with every feature, no credit card, and lasts at most 3 months"
+        },
+        {
+          "url": "https://chiostro.legal/en/connector",
+          "kind": "vendor",
+          "sha256": "7f737a8904a426e3b25092c77d425bbebddb086253de80bc52a9891d705e63bb",
+          "quote": "Today Chiostro connects to Claude and to ChatGPT."
+        },
+        {
+          "url": "https://chiostro.legal/en/connector",
+          "kind": "vendor",
+          "sha256": "7f737a8904a426e3b25092c77d425bbebddb086253de80bc52a9891d705e63bb",
+          "quote": "Chiostro is in Claude's connector directory."
+        },
+        {
+          "url": "https://chiostro.legal/termini",
+          "kind": "vendor",
+          "sha256": "d20791c238603872a0b505f7b6e85ebabfb91718f5e94b6451f8905d9a8bd7f4",
+          "quote": "fornito da ALGON S.R.L., sede legale in Corso Milano 38, 20900 Monza (MB)"
+        }
+      ],
+      "listing_sha256": "de17a70a1c3a583ac818f201aeb410ecd67e3de8381d88e6e2fa2e0887fd969d",
+      "claims": {
+        "slug": "chiostro-legal-ai",
+        "name": "Chiostro Legal AI",
+        "tagline": "Italian and EU legal research for Claude and ChatGPT, with the official sources named.",
+        "description": "Chiostro is an AI legal research service on official sources. The vendor says it answers legal questions with the official sources and tells you which ones, drawing on Normattiva, the Constitutional Court, EUR-Lex, selected rulings of the Court of Cassation and guidance from the authorities. The vendor says Chiostro connects to Claude and to ChatGPT, and that it is in Claude's connector directory. The connector address is https://chiostro.legal/mcp, and users sign in with their Chiostro account. The vendor says the free trial includes 1,000,000 tokens, needs no credit card and lasts at most 3 months, and lists plans from 19.90 euro a month. The vendor's terms name ALGON S.R.L. of Monza as the provider. We did not test the connector, and we did not check any answer for accuracy.",
+        "category": "legal_research",
+        "external_url": "https://chiostro.legal/en",
+        "mcp_repo_url": "https://chiostro.legal/mcp",
+        "mcp_install_command": null,
+        "pricing_model": "paid",
+        "pricing_details": "The vendor says the free trial includes 1,000,000 tokens, needs no credit card and lasts at most 3 months. Plans start at 19.90 euro a month.",
+        "tags": [
+          "italy",
+          "italian law",
+          "eu law",
+          "legal research",
+          "mcp",
+          "claude",
+          "chatgpt"
+        ],
+        "creator_name": "Chiostro",
+        "creator_url": "https://chiostro.legal/en",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's terms name ALGON S.R.L., Monza, registered with the Milan business register (Registro delle imprese di Milano). On 2026-12-16 we did not look it up in the Italian register, so the operator is not confirmed by a register."
+      },
+      "realness_ack": "Watch: chiostro.legal is 60 days old (registered 2026-10-17). The site, terms naming ALGON S.R.L., and the MCP address are live. Proposed by Grok Bot on 2026-12-16; the owner confirms by merging."
     },
     {
       "slug": "claude-legal",
