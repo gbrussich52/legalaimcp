@@ -1,0 +1,4 @@
+{
+  "_note": "Pricing rechecks written by scripts/pricing-check.mjs --write. Each entry says whether the reviewed price quote was still on the same page. Only result 'same' moves a listing's 'Pricing as of' date forward. See lib/pricing.ts.",
+  "checks": {}
+}
