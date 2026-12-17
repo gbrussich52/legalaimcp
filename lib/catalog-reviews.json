@@ -2868,29 +2868,31 @@
         {
           "url": "https://www.mitralex.com/en/mcp/",
           "kind": "vendor",
-          "sha256": "427c7090126b1f238a47d6cc2c7d920f1ccc76a211ee011de96504db977755ab",
+          "sha256": "65ea7fa310375bbd43d4bb7d34814b5cbaf0a021229744eb9537fbc556893783",
           "quote": "Connect Mitralex to Claude or ChatGPT to find current legal provisions, court decisions, Supreme Court legal positions and tax consultations"
         },
         {
           "url": "https://www.mitralex.com/en/mcp/",
           "kind": "vendor",
-          "sha256": "427c7090126b1f238a47d6cc2c7d920f1ccc76a211ee011de96504db977755ab",
+          "sha256": "65ea7fa310375bbd43d4bb7d34814b5cbaf0a021229744eb9537fbc556893783",
           "quote": "paste the server address below and click Add . https://mcp.mitralex.com/mcp"
         },
         {
           "url": "https://www.mitralex.com/en/mcp/",
           "kind": "vendor",
-          "sha256": "427c7090126b1f238a47d6cc2c7d920f1ccc76a211ee011de96504db977755ab",
+          "sha256": "65ea7fa310375bbd43d4bb7d34814b5cbaf0a021229744eb9537fbc556893783",
           "quote": "Basic costs ₴1,000 for 30 days, and Full costs ₴2,000 for 30 days. Try Mitralex for 7 days for ₴1"
         },
         {
           "url": "https://raw.githubusercontent.com/MitralexUA/mitralex-mcp/main/docs/tools.md",
           "kind": "vendor",
+          "sha256": "3d5c75d9247f527125084e020a1480e6937645209f415d32c685ee6ad3a57ec0",
           "quote": "Finds Ukrainian building codes and standards: ДБН, ДСТУ, ДСТУ-Н and СНиП."
         },
         {
           "url": "https://raw.githubusercontent.com/MitralexUA/mitralex-mcp/main/docs/tools.md",
           "kind": "vendor",
+          "sha256": "3d5c75d9247f527125084e020a1480e6937645209f415d32c685ee6ad3a57ec0",
           "quote": "Search the Unified State Register (ЄДР) for a company, a sole proprietor (FOP) or a person."
         }
       ],
