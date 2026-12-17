@@ -1732,6 +1732,70 @@
       }
     },
     {
+      "slug": "gdpr-shift-left-mcp",
+      "decision": "approved",
+      "reviewed_at": "2026-12-17",
+      "reviewer": "Grok Bot source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/KevinRabun/GDPRShiftLeftMCP/HEAD/README.md",
+          "kind": "maintainer",
+          "sha256": "f65172b5051a8f50df3e7e7d44ff05f62e7515f51ffed8256ac857d9ad54b574",
+          "quote": "enabling developers and compliance teams to \"shift left\""
+        },
+        {
+          "url": "https://raw.githubusercontent.com/KevinRabun/GDPRShiftLeftMCP/HEAD/README.md",
+          "kind": "maintainer",
+          "sha256": "f65172b5051a8f50df3e7e7d44ff05f62e7515f51ffed8256ac857d9ad54b574",
+          "quote": "Retrieve any GDPR article by number, search across all 99 articles and 173 recitals"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/KevinRabun/GDPRShiftLeftMCP/HEAD/README.md",
+          "kind": "maintainer",
+          "sha256": "f65172b5051a8f50df3e7e7d44ff05f62e7515f51ffed8256ac857d9ad54b574",
+          "quote": "uvx gdpr-shift-left-mcp"
+        },
+        {
+          "url": "https://github.com/KevinRabun/GDPRShiftLeftMCP",
+          "kind": "maintainer",
+          "sha256": "44354d42a78c102640769bed96b3b59b3f41048b0b4b8aeab4f7c0d5e9b332a0",
+          "quote": "GDPR Shift-Left Compliance MCP Server"
+        }
+      ],
+      "listing_sha256": "76bd93a368bada00aaf61c8b73b455fc21db29f93a56cb964d3aed2356578647",
+      "claims": {
+        "slug": "gdpr-shift-left-mcp",
+        "name": "GDPR Shift-Left MCP",
+        "tagline": "Open-source MCP server that brings GDPR compliance knowledge into the IDE for developers and compliance teams.",
+        "description": "GDPR Shift-Left MCP is an open-source MCP server built for developers and compliance teams. Its repository says it brings GDPR compliance knowledge directly into the IDE, and lists tools for article lookup across all 99 articles and 173 recitals, DPIA assessment, records of processing activities, and code analysis for personal data risks. It installs with uvx gdpr-shift-left-mcp or from the MCP Registry. The license is MIT. The repository says the tool gives informational guidance only and is not legal advice. We did not install it, and we did not check its output for accuracy.",
+        "category": "compliance",
+        "external_url": "https://github.com/KevinRabun/GDPRShiftLeftMCP",
+        "mcp_repo_url": "https://github.com/KevinRabun/GDPRShiftLeftMCP",
+        "mcp_install_command": null,
+        "pricing_model": "free",
+        "pricing_details": "Open source under the MIT license.",
+        "tags": [
+          "gdpr",
+          "privacy",
+          "compliance",
+          "data protection",
+          "mcp",
+          "open source"
+        ],
+        "creator_name": "KevinRabun",
+        "creator_url": "https://github.com/KevinRabun",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The project is kept under a personal GitHub account, and its README names no company. On 2026-12-17 we read it for a company name and found none, so there was no company to look up in a register."
+      }
+    },
+    {
       "slug": "german-law-mcp",
       "decision": "approved",
       "reviewed_at": "2026-12-07",
@@ -2113,6 +2177,77 @@
         "url": "https://search.gleif.org/#/record/2549007VKNL4NPLHLI33",
         "status": "an active LEI record, Delaware file 5592154",
         "checked_at": "2026-12-05"
+      }
+    },
+    {
+      "slug": "jurisprudnciasai",
+      "decision": "approved",
+      "reviewed_at": "2026-12-17",
+      "reviewer": "Grok Bot source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://jurisprudencias.ai/",
+          "kind": "vendor",
+          "sha256": "2b4ccca1734d39d23f329bc205face4f0d82967bdc0041932543e7b122ee27c4",
+          "quote": "Envie uma peça e receba mais de 150 decisões relevantes em segundos, com links diretos às fontes oficiais."
+        },
+        {
+          "url": "https://jurisprudencias.ai/",
+          "kind": "vendor",
+          "sha256": "2b4ccca1734d39d23f329bc205face4f0d82967bdc0041932543e7b122ee27c4",
+          "quote": "3 buscas por dia."
+        },
+        {
+          "url": "https://jurisprudencias.ai/",
+          "kind": "vendor",
+          "sha256": "2b4ccca1734d39d23f329bc205face4f0d82967bdc0041932543e7b122ee27c4",
+          "quote": "Economize R$ 30 por mês antes do reajuste."
+        },
+        {
+          "url": "https://jurisprudencias.ai/agents",
+          "kind": "vendor",
+          "sha256": "ed4cb3665aaaa632cd9c9b2897c153c14dec8407e32e961f57177872a30bcb98",
+          "quote": "Conecte sua conta pelo diretório de conectores do Claude para pesquisar decisões durante a conversa."
+        },
+        {
+          "url": "https://jurisprudencias.ai/",
+          "kind": "vendor",
+          "sha256": "2b4ccca1734d39d23f329bc205face4f0d82967bdc0041932543e7b122ee27c4",
+          "quote": "Economize R$ 300 no ano."
+        }
+      ],
+      "listing_sha256": "b1a99741b009c2e8d99fb22a3a2971d29ce39c107aac5932ebe4725d3043725e",
+      "claims": {
+        "slug": "jurisprudnciasai",
+        "name": "Jurisprudências.ai",
+        "tagline": "Brazilian case law search for lawyers, with each decision linked to its official court source.",
+        "description": "Jurisprudências.ai is a Brazilian case law search for lawyers. The vendor says you can upload a brief or describe the legal issue in plain language, and that each result links to the official source of the court. It covers courts and bodies such as STF, STJ, TST, the labor and federal regional courts, state courts and CARF. The vendor says it connects to Claude through the Claude connector directory, offers a ChatGPT plugin, and runs a remote MCP server at https://jurisprudencias.ai/mcp. The home page lists a free plan with 3 searches a day, a monthly plan at R$ 59,90 and a yearly plan at R$ 599,00. The site is in Portuguese. The vendor's pages name no company. We did not test the search, and we did not check any result for accuracy.",
+        "category": "legal_research",
+        "external_url": "https://jurisprudencias.ai",
+        "mcp_repo_url": "https://jurisprudencias.ai/mcp",
+        "mcp_install_command": null,
+        "pricing_model": "freemium",
+        "pricing_details": "Free plan: R$ 0, 3 buscas por dia. Monthly plan: R$ 59,90 a month. Yearly plan: R$ 599,00 a year. Prices as shown on the home page.",
+        "tags": [
+          "brazil",
+          "brazilian law",
+          "case law",
+          "legal research",
+          "mcp",
+          "claude",
+          "chatgpt"
+        ],
+        "creator_name": "Jurisprudências.ai",
+        "creator_url": "https://jurisprudencias.ai",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The vendor's about, terms and privacy pages name no legal entity, only the brand Jurisprudências.ai. On 2026-12-17 we read them for a company name and found none, so there was no company to look up in a register."
       }
     },
     {
@@ -2724,8 +2859,8 @@
     {
       "slug": "mitralex",
       "decision": "approved",
-      "reviewed_at": "2026-12-07",
-      "reviewer": "Claude Sonnet 5.5 source review, for Giani Brussich",
+      "reviewed_at": "2026-12-17",
+      "reviewer": "Grok Bot source review of the vendor correction request, for Giani Brussich",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
       "mcp_confirmed": true,
@@ -2749,18 +2884,22 @@
           "quote": "Basic costs ₴1,000 for 30 days, and Full costs ₴2,000 for 30 days. Try Mitralex for 7 days for ₴1"
         },
         {
-          "url": "https://www.mitralex.com/en/",
+          "url": "https://raw.githubusercontent.com/MitralexUA/mitralex-mcp/main/docs/tools.md",
           "kind": "vendor",
-          "sha256": "db2aad20537832c8eb706a2d4c63d145468bf4ef469ee173500b1a0176af214f",
-          "quote": "AI for Ukrainian law Find legislation, case law and tax consultations."
+          "quote": "Finds Ukrainian building codes and standards: ДБН, ДСТУ, ДСТУ-Н and СНиП."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/MitralexUA/mitralex-mcp/main/docs/tools.md",
+          "kind": "vendor",
+          "quote": "Search the Unified State Register (ЄДР) for a company, a sole proprietor (FOP) or a person."
         }
       ],
-      "listing_sha256": "fcdc5baac80cd3ca6ce9b7c22e7760f1afbd538920c6ded0a3526c06bc06cfa3",
+      "listing_sha256": "2666b203be3ac203cebf3efd0b035009ef6fce783d8803e67ad2ce3c3e5fb2e9",
       "claims": {
         "slug": "mitralex",
         "name": "Mitralex",
         "tagline": "Ukrainian law platform with a remote MCP connector for Claude and ChatGPT.",
-        "description": "Mitralex is a Ukrainian legal platform that its own site calls an AI platform for lawyers. The vendor says its database covers Ukrainian legislation, including historical versions, court decisions, Supreme Court legal positions and tax consultations, and that an MCP connector lets Claude or ChatGPT search it and link to primary sources. The remote server address is https://mcp.mitralex.com/mcp, with sign-in on the Mitralex site. The vendor says the connector is included in every plan. It lists Basic at 1,000 hryvnia for 30 days, Full at 2,000 hryvnia for 30 days, and a 7-day trial for 1 hryvnia. The site is available in English and Ukrainian. We did not test the connector, and we did not check any answer for accuracy.",
+        "description": "Mitralex is a Ukrainian legal platform that its own site calls an AI platform for lawyers. The vendor says its database covers Ukrainian legislation, including historical versions, court decisions, Supreme Court legal positions, tax consultations, building codes and standards, and companies and sole proprietors in the EDR, the state register, and that an MCP connector lets Claude or ChatGPT search it and link to primary sources. The remote server address is https://mcp.mitralex.com/mcp, with sign-in on the Mitralex site. The vendor says the connector is included in every plan. It lists Basic at 1,000 hryvnia for 30 days, Full at 2,000 hryvnia for 30 days, and a 7-day trial for 1 hryvnia. The site is available in English and Ukrainian. We did not test the connector, and we did not check any answer for accuracy.",
         "category": "legal_research",
         "external_url": "https://www.mitralex.com/en/mcp/",
         "mcp_repo_url": "https://mcp.mitralex.com/mcp",
@@ -3824,6 +3963,70 @@
         "url": "https://data.texas.gov/resource/9cir-efmm.json?taxpayer_name=SMOKEBALL%20INC",
         "status": "a foreign corporation at 200 W Adams St, Ste 1450, Chicago, the address the vendor's terms give for Smokeball Incorporated",
         "checked_at": "2026-12-06"
+      }
+    },
+    {
+      "slug": "spain-legal-mcp-legal-fournier",
+      "decision": "approved",
+      "reviewed_at": "2026-12-17",
+      "reviewer": "Grok Bot source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://legalfournier.com/en/mcp/spain-legal/",
+          "kind": "vendor",
+          "sha256": "b2fb22e58887136d00ada373c9f03af36a075dcc61b02a6ae2276a0c92da680b",
+          "quote": "A Spain legal MCP server that lets agents screen immigration, tax, property, business, wealth, and administrative matters"
+        },
+        {
+          "url": "https://github.com/heyalerio/legalfournier-spain-legal-mcp",
+          "kind": "maintainer",
+          "sha256": "a51785bb0fdfe16c60dc32c55ac3ac8ccd9ad7b7c2ac71a68e6f87d5f73f5ce8",
+          "quote": "Public MCP and REST screening service for Spanish immigration, residence,"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/heyalerio/legalfournier-spain-legal-mcp/HEAD/README.md",
+          "kind": "maintainer",
+          "sha256": "0b509b7afc98891f2a3dc9998d0cf159e206489618375983148c189e548bd082",
+          "quote": "MCP: https://legalfournier.com/mcp/spain-legal"
+        },
+        {
+          "url": "https://legalfournier.com/en/about/",
+          "kind": "vendor",
+          "sha256": "595f77301f253651c45728f5df1311436c75f5ab36a9e1a0cf36a7ee1067b796",
+          "quote": "Legal Fournier is a coordinated law firm for residency, tax, property and business matters in Spain"
+        }
+      ],
+      "listing_sha256": "f23892cfeb0f26bbd91af686845254b6f3437e68c0cc9be47344c9f7ccd4ddda",
+      "claims": {
+        "slug": "spain-legal-mcp-legal-fournier",
+        "name": "Spain Legal MCP (Legal Fournier)",
+        "tagline": "Public MCP server from a Barcelona law firm for screening Spanish immigration, tax, property and business questions.",
+        "description": "Spain Legal MCP is a public MCP server run by Legal Fournier, an immigration and tax law firm in Barcelona. Its repository describes it as a public MCP and REST screening service for Spanish immigration, residence, nationality, tax, property and business questions, and says screening is preliminary. The remote endpoint is https://legalfournier.com/mcp/spain-legal. The firm's legal notice names lawyer Francisco Ordeig Fournier. The vendor's pages show no price for the MCP server. We did not call the tools, and we did not check any screening result for accuracy.",
+        "category": "compliance",
+        "external_url": "https://legalfournier.com/en/mcp/spain-legal/",
+        "mcp_repo_url": "https://github.com/heyalerio/legalfournier-spain-legal-mcp",
+        "mcp_install_command": null,
+        "pricing_model": "contact",
+        "pricing_details": null,
+        "tags": [
+          "spain",
+          "spanish law",
+          "immigration",
+          "tax",
+          "mcp",
+          "legal screening"
+        ],
+        "creator_name": "Legal Fournier",
+        "creator_url": "https://legalfournier.com/en/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "not_found",
+        "note": "The vendor's legal notice names Legal Fournier and lawyer Francisco Ordeig Fournier, bar registration number 2330, and names no company. On 2026-12-17 we found no company name to look up in a register."
       }
     },
     {
