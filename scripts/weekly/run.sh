@@ -13,10 +13,11 @@
 #   2. sources  — recheck every reviewed price quote and every listing's public
 #                 checks (scripts/weekly/sources.mjs). Moves "Pricing as of"
 #                 dates only where the quote is still there, and writes a report
-#                 of only what changed or broke. If lib/ changed, the data goes
-#                 to a draft PR (SOURCES_PUBLISH=pr, the default) so the new
-#                 dates reach the site after a merge. SOURCES_PUBLISH=off keeps
-#                 it local. Added 2026-12-17 (Claude Opus 5.5).
+#                 of only what changed or broke. It works on a worktree of
+#                 origin/main; if the data changed it goes to a draft PR
+#                 (SOURCES_PUBLISH=pr, the default) so the new dates reach the
+#                 site after a merge. SOURCES_PUBLISH=off updates this checkout
+#                 and publishes nothing. Added 2026-12-17 (Claude Opus 5.5).
 #   3. discover — sweep GitHub for new legal MCP servers into the /admin review
 #                 queue. Coverage second, and only ever as a proposal.
 #
@@ -58,39 +59,50 @@ fi
 
 echo "--- sources ---"
 sources_status=0
-node scripts/weekly/sources.mjs --report "$LOG_DIR/sources-report.md" || sources_status=$?
+REPORT="$LOG_DIR/sources-report.md"
+# Last week's report must never stand in for this week's.
+rm -f "$REPORT" "${REPORT%.md}.json"
+# The week's data is built in a separate worktree of origin/main, so your
+# checked-out branch and any unsaved edits are never read or touched.
+# SOURCES_PUBLISH=off runs it against this checkout and publishes nothing.
+DATA="$ROOT"; WT=""
+if [ "${SOURCES_PUBLISH:-pr}" = "pr" ] && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  BR="weekly/sources-$(date '+%Y-%m-%d')"
+  WT="$(mktemp -d)/sources"
+  if git fetch -q origin main && git worktree add -q -B "$BR" "$WT" origin/main; then DATA="$WT"; else echo "WARN: could not build a worktree of main; checking without publishing"; WT=""; SOURCES_PUBLISH=off; fi
+fi
+if [ "$DATA" = "$ROOT" ] && [ "${SOURCES_PUBLISH:-pr}" = "off" ]; then DRY=""; elif [ "$DATA" = "$ROOT" ]; then DRY="--dry-run"; else DRY=""; fi
+node scripts/weekly/sources.mjs --report "$REPORT" --data "$DATA" $DRY || sources_status=$?
+# Exit 1 also means "node could not start", so 1 counts as a report only when this run wrote one.
+if [ "$sources_status" -eq 1 ] && [ ! -s "$REPORT" ]; then sources_status=2; fi
 if [ "$sources_status" -eq 1 ]; then
-  echo "NOTE: sources changed or broke this week — see $LOG_DIR/sources-report.md"
+  echo "NOTE: sources changed or broke this week — see $REPORT"
 elif [ "$sources_status" -ne 0 ]; then
   echo "ERROR: sources failed with status $sources_status"
 fi
 # Optional alert. The webhook URL is a secret: set it in the launchd plist or the
 # shell, never in this repo. Only a week with something to report posts.
 if [ "$sources_status" -eq 1 ] && [ -n "${SOURCES_DISCORD_WEBHOOK:-}" ]; then
-  node -e 'const t=require("fs").readFileSync(process.argv[1],"utf8").slice(0,1900);fetch(process.env.SOURCES_DISCORD_WEBHOOK,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({content:t})}).then(r=>{if(!r.ok)process.exit(1)})' "$LOG_DIR/sources-report.md" || echo "WARN: Discord post failed"
+  node -e 'const t=require("fs").readFileSync(process.argv[1],"utf8").slice(0,1900);fetch(process.env.SOURCES_DISCORD_WEBHOOK,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({content:t})}).then(r=>{if(!r.ok)process.exit(1)})' "$REPORT" || echo "WARN: Discord post failed"
 fi
-# Ship the moved dates. Only the two data files, on their own branch, as a draft
-# PR; nothing reaches main without a merge.
-if [ "$sources_status" -le 1 ] && [ "${SOURCES_PUBLISH:-pr}" = "pr" ] && git rev-parse --is-inside-work-tree >/dev/null 2>&1 && ! git diff --quiet -- lib/catalog-pricing.json lib/catalog-realness.json; then
-  # A separate worktree, so the branch you have checked out is never touched.
-  BR="weekly/sources-$(date '+%Y-%m-%d')"
-  WT="$(mktemp -d)/sources"
-  if git fetch -q origin main && git worktree add -q -B "$BR" "$WT" origin/main \
-    && cp lib/catalog-pricing.json lib/catalog-realness.json "$WT/lib/" \
-    && git -C "$WT" add lib/catalog-pricing.json lib/catalog-realness.json \
-    && git -C "$WT" commit -q -m "Weekly source recheck $(date '+%Y-%m-%d')" -m "$(cat "$LOG_DIR/sources-report.md")" \
-    && git -C "$WT" push -q -u origin "$BR"; then
-    if command -v gh >/dev/null && gh pr create --draft --base main --head "$BR" --title "Weekly source recheck $(date '+%Y-%m-%d')" --body-file "$LOG_DIR/sources-report.md" >/dev/null 2>&1; then
-      echo "PR opened for $BR"
+# Ship the moved dates: only the two data files, on their own branch, as a
+# draft PR. Nothing reaches main without a merge.
+if [ -n "$WT" ]; then
+  if [ "$sources_status" -le 1 ] && ! git -C "$WT" diff --quiet -- lib/catalog-pricing.json lib/catalog-realness.json; then
+    if git -C "$WT" add lib/catalog-pricing.json lib/catalog-realness.json \
+      && git -C "$WT" commit -q -m "Weekly source recheck $(date '+%Y-%m-%d')" -m "$(cat "$REPORT")" \
+      && git -C "$WT" push -q -u origin "$BR"; then
+      if command -v gh >/dev/null && gh pr create --draft --base main --head "$BR" --title "Weekly source recheck $(date '+%Y-%m-%d')" --body-file "$REPORT" >/dev/null 2>&1; then
+        echo "PR opened for $BR"
+      else
+        echo "NOTE: pushed $BR; open the PR by hand"
+      fi
     else
-      echo "NOTE: pushed $BR; open the PR by hand"
+      echo "WARN: could not publish the source recheck"
     fi
-    # The data now lives on the PR; put the two files back so next week's git pull is clean.
-    git checkout -q -- lib/catalog-pricing.json lib/catalog-realness.json
-  else
-    echo "WARN: could not publish the source recheck; data left in the working tree"
   fi
   git worktree remove --force "$WT" 2>/dev/null || true
+  git branch -q -D "$BR" 2>/dev/null || true
 fi
 
 echo "--- discover ---"

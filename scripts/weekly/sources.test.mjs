@@ -150,7 +150,9 @@ test('a check that could not run keeps the last real record and is not listed as
   const a = rec('a', 'pass', [pass('site'), pass('repo')]), b = rec('b', 'pass', [pass('site')]), c = rec('c', 'pass', [pass('site')])
   const fresh = [{ ...a, checked_at: TODAY, checks: [pass('site'), { id: 'repo', result: 'unknown', observed: 'GitHub limit reached' }] }, { ...b, checked_at: TODAY }, { ...c, checked_at: TODAY }]
   const out = await mod.runSources({ today: TODAY, slugs: [], lib: fakeLib, fetcher, existingPricing: {}, existingRealness: { a, b, c }, checkRealness: async () => fresh })
-  assert.deepEqual(out.realness.a, a)
+  // Eval fix 2026-12-17 (review finding): the old check is carried for that one check only, marked with its date.
+  assert.equal(out.realness.a.checks.find((c) => c.id === 'repo').result, 'pass')
+  assert.match(out.realness.a.checks.find((c) => c.id === 'repo').observed, /last checked 2026-11-27/)
   assert.equal(out.realness.b.checked_at, TODAY)
   assert.ok(!out.report.some((l) => l.kind === 'source_changed'))
   assert.equal(out.notRechecked, 1)
@@ -203,7 +205,12 @@ test('run.sh ships changed data to a weekly branch and leaves your branch alone'
     await writeFile(path.join(work, '.gitignore'), 'scripts/weekly/logs/\n')
     git(work, 'add', '.'); git(work, 'commit', '-q', '-m', 'data'); git(work, 'branch', '-M', 'main'); git(work, 'push', '-q', '-u', 'origin', 'main'); git(work, 'checkout', '-q', '-b', 'my-work')
     const bin = path.join(dir, 'bin'); await mkdir(bin)
-    await writeFile(path.join(bin, 'node'), '#!/bin/bash\nif [ "$1" = scripts/weekly/sources.mjs ]; then echo \'{"moved":1}\' > lib/catalog-pricing.json; echo "report body" > "$3"; exit 1; fi\nexit 0\n')
+    // Stand-in for node: the sources step writes into the --data folder it is given, as the real script does.
+    await writeFile(path.join(bin, 'node'), '#!/bin/bash\nif [ "$1" = scripts/weekly/sources.mjs ]; then while [ $# -gt 0 ]; do case "$1" in --report) R="$2";; --data) DATA="$2";; esac; shift; done; echo \'{"moved":1}\' > "$DATA/lib/catalog-pricing.json"; echo "report body" > "$R"; exit 1; fi\nexit 0\n')
+    // Review finding: your branch differs from main and you have an unsaved edit to the same file. Both must survive,
+    // and the weekly branch must be built from main, not from your branch.
+    await writeFile(path.join(work, 'lib/catalog-realness.json'), '{"branch":"mine"}\n'); git(work, 'commit', '-qam', 'my branch data')
+    await writeFile(path.join(work, 'lib/catalog-pricing.json'), '{"unsaved":"edit"}\n')
     await writeFile(path.join(bin, 'gh'), '#!/bin/bash\nexit 1\n')
     await chmod(path.join(bin, 'node'), 0o755); await chmod(path.join(bin, 'gh'), 0o755)
     const sh = (await readFile(path.join(ROOT, 'scripts/weekly/run.sh'), 'utf8')).replace('ROOT="/Users/gianibrussich/project-claude/legalaimcp"', `ROOT="${work}"`)
@@ -211,10 +218,48 @@ test('run.sh ships changed data to a weekly branch and leaves your branch alone'
     const stdout = execFileSync('bash', [path.join(dir, 'run.sh')], { env: { ...env, PATH: `${bin}:${process.env.PATH}`, SUPABASE_ACCESS_TOKEN: 'synthetic-placeholder' }, encoding: 'utf8' })
     assert.match(stdout, /pushed weekly\/sources-/)
     assert.equal(git(work, 'rev-parse', '--abbrev-ref', 'HEAD'), 'my-work')
-    assert.equal(git(work, 'status', '--porcelain'), '')
+    assert.equal(git(work, 'status', '--porcelain'), 'M lib/catalog-pricing.json')
+    assert.match(await readFile(path.join(work, 'lib/catalog-pricing.json'), 'utf8'), /unsaved/)
     const branch = git(path.join(dir, 'origin.git'), 'branch', '--list', 'weekly/sources-*')
     assert.ok(branch)
-    assert.match(git(path.join(dir, 'origin.git'), 'show', `${branch.replace('*', '').trim()}:lib/catalog-pricing.json`), /moved/)
+    const ref = branch.replace('*', '').trim()
+    assert.match(git(path.join(dir, 'origin.git'), 'show', `${ref}:lib/catalog-pricing.json`), /moved/)
+    assert.doesNotMatch(git(path.join(dir, 'origin.git'), 'show', `${ref}:lib/catalog-realness.json`), /mine/)
+    // Review finding: a crash that also exits 1 must not pass off last week's report as this week's.
+    const crash = '#!/bin/bash\nif [ "$1" = scripts/weekly/sources.mjs ]; then echo "Cannot find package typescript" >&2; exit 1; fi\nexit 0\n'
+    await writeFile(path.join(bin, 'node'), crash)
+    let failed
+    try { execFileSync('bash', [path.join(dir, 'run.sh')], { env: { ...env, PATH: `${bin}:${process.env.PATH}`, SUPABASE_ACCESS_TOKEN: 'synthetic-placeholder', SOURCES_PUBLISH: 'off' }, encoding: 'utf8' }) } catch (e) { failed = e }
+    assert.equal(failed?.status, 2)
+    assert.match(failed.stdout, /ERROR: sources/)
     assert.equal(git(work, 'worktree', 'list').split('\n').length, 1)
   } finally { await rm(dir, { recursive: true, force: true }) }
+})
+
+// Review finding: one check that could not run must not hide another that broke in the same run.
+test('a rate-limited check does not hide an endpoint that broke in the same run', async () => {
+  const mod = await load()
+  const { loadRealness } = await import('../realness.mjs')
+  const lib = await loadRealness()
+  const ok = (id) => ({ id, result: 'pass', observed: `${id} ok`, how_to_repeat: 'x' })
+  const a = rec('a', 'pass', [ok('site'), ok('repo'), ok('mcp_endpoint')])
+  const others = ['b', 'c', 'd'].map((s) => rec(s, 'pass', [ok('site')]))
+  const freshA = { ...a, checked_at: TODAY, checks: [ok('site'), { ...ok('repo'), result: 'unknown', observed: 'GitHub limit reached' }, { ...ok('mcp_endpoint'), result: 'fail', observed: 'fetch_failed' }] }
+  const out = await mod.runSources({ today: TODAY, slugs: [], lib: fakeLib, fetcher, judge: lib.judge, existingPricing: {},
+    existingRealness: Object.fromEntries([a, ...others].map((r) => [r.slug, r])),
+    checkRealness: async () => [freshA, ...others.map((r) => ({ ...r, checked_at: TODAY }))] })
+  assert.equal(out.realness.a.checks.find((c) => c.id === 'mcp_endpoint').result, 'fail')
+  assert.equal(out.realness.a.level, 'fail')
+  assert.ok(out.report.some((l) => l.slug === 'a' && /mcp_endpoint pass -> fail/.test(l.text)))
+  assert.ok(!out.report.some((l) => l.slug === 'a' && /repo/.test(l.text)))
+})
+
+// Review finding: a listing that was already failing last week is not news this week.
+test('a failure that was already recorded is not reported again', async () => {
+  const mod = await load()
+  const f = rec('f', 'fail', [{ id: 'site', result: 'fail', observed: 'down' }], ['the site did not load'])
+  const out = await mod.runSources({ today: TODAY, slugs: [], lib: fakeLib, fetcher, existingPricing: {}, existingRealness: { f },
+    checkRealness: async () => [{ ...f, checked_at: TODAY }] })
+  assert.deepEqual(out.report, [])
+  assert.equal(out.exitCode, 0)
 })

@@ -37,13 +37,17 @@ Then commit `lib/catalog-pricing.json` and open one PR for the week's rechecks.
 3. Writes `scripts/weekly/logs/sources-report.md` with only what changed or broke: a quote gone, a page that did not
    load, a check that went from pass to fail, a listing that may now publish a price. A quiet week says "Nothing
    changed or broke."
-4. If `lib/catalog-pricing.json` or `lib/catalog-realness.json` changed, puts just those two files on a branch
-   `weekly/sources-DATE` and opens a draft PR with the report as its body. Merging it puts the new dates on the site.
+4. Works on a separate worktree of `origin/main`, so the branch you have checked out and any unsaved edits are never
+   read or touched. If `lib/catalog-pricing.json` or `lib/catalog-realness.json` changed, it pushes just those two files
+   to a branch `weekly/sources-DATE` and opens a draft PR with the report as its body. Merging it puts the new dates on
+   the site.
 
 Guards:
 
-- A check that could not run (DNS blocked, GitHub's hourly limit) keeps the listing's last real record and date. It is
-  counted, not listed as a change.
+- A check that could not run (DNS blocked, GitHub's hourly limit) keeps its last real answer, marked "last checked
+  DATE; could not recheck". The listing's other checks still take this week's answers, so a break is never hidden.
+- A failure is reported the week it starts, not every week after.
+- Last week's report is deleted before the run, so a crash can never send an old report as new.
 - If more than half the pricing pages fail to load, or more than half the listings could not be checked, the run calls
   it a network outage, writes nothing and exits 2.
 - A listing whose site is a shared host (GitHub, PyPI and the like) is never matched against that host's own

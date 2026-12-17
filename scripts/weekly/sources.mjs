@@ -9,18 +9,17 @@
 // It never changes a price, a description or a listing's status. Those still go through a primary-source review.
 // Network: run on a machine that can reach vendor sites. Every request goes through safeFetch in realness.mjs.
 //
-// Usage: node scripts/weekly/sources.mjs [--dry-run] [--report FILE]
+// Usage: node scripts/weekly/sources.mjs [--dry-run] [--report FILE] [--data DIR]
 //   --dry-run   check and report, but write nothing to lib/
 //   --report    where to write the report (default scripts/weekly/logs/sources-report.md)
+//   --data      a checkout whose lib/ data files are read and written (default this repo). run.sh passes a worktree
+//               of origin/main, so the week's data is built on main and your own checkout is never touched.
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 import { checkOne, lookForPrice, merge, loadPricing } from '../pricing-check.mjs'
 
 const ROOT = path.resolve(import.meta.dirname, '../..')
-const PRICING = path.join(ROOT, 'lib/catalog-pricing.json')
-const REALNESS = path.join(ROOT, 'lib/catalog-realness.json')
-const REVIEWS = path.join(ROOT, 'lib/catalog-reviews.json')
 const CONCURRENCY = 4
 // Below this many items a run is too small to call an outage.
 const OUTAGE_MIN = 4
@@ -53,7 +52,7 @@ function sourceChanges(before, after) {
  * One weekly pass. Everything outside is passed in, so the eval can run it with fixed pages.
  * Returns the new pricing checks, the new realness records, the report lines and the exit code.
  */
-export async function runSources({ today, slugs, lib, fetcher, existingPricing, existingRealness, checkRealness, allowEmptyRealness = false }) {
+export async function runSources({ today, slugs, lib, fetcher, existingPricing, existingRealness, checkRealness, judge, allowEmptyRealness = false }) {
   const priced = await pool(slugs, (s) => checkOne(s, lib, today, fetcher))
   const found = (await pool(slugs, (s) => lookForPrice(s, lib, fetcher))).filter(Boolean)
   const pricing = merge(existingPricing, priced)
@@ -65,11 +64,25 @@ export async function runSources({ today, slugs, lib, fetcher, existingPricing, 
   const fresh = await checkRealness()
   if (!allowEmptyRealness && fresh.length === 0) throw Error('The source check returned no records; nothing was written')
   // "unknown" means the check could not run this time (DNS blocked, GitHub rate limit). That is not news about the
-  // source, so a listing with a check that went from a real answer to unknown keeps its last real record and date.
-  const couldNotRun = (r) => { const b = existingRealness[r.slug]; return !!b && r.checks.some((c) => c.result === 'unknown' && b.checks.some((o) => o.id === c.id && o.result !== 'unknown')) }
-  const stale = fresh.filter(couldNotRun)
+  // source, so that one check keeps its last real answer, marked with the date it was seen. Every other check takes
+  // this week's answer, and the level is worked out again from the merged checks.
+  const carried = (r) => { const b = existingRealness[r.slug]; return b ? r.checks.filter((c) => c.result === 'unknown' && b.checks.some((o) => o.id === c.id && o.result !== 'unknown')).map((c) => c.id) : [] }
+  const stale = fresh.filter((r) => carried(r).length)
   if (fresh.length >= OUTAGE_MIN && stale.length / fresh.length > 0.5) throw Error(`Likely network outage: ${stale.length} of ${fresh.length} listings could not be checked; nothing was written`)
-  const realness = Object.fromEntries(fresh.map((r) => [r.slug, couldNotRun(r) ? existingRealness[r.slug] : r]))
+  if (stale.length && !judge) judge = (await (await import('../realness.mjs')).loadRealness()).judge
+  const mergeRecord = (r) => {
+    const ids = carried(r)
+    if (!ids.length) return r
+    const b = existingRealness[r.slug]
+    const checks = r.checks.map((c) => {
+      if (!ids.includes(c.id)) return c
+      const old = b.checks.find((o) => o.id === c.id)
+      // Carried again: keep the date it was really seen, not last week's record date.
+      return /\(last checked \d{4}-\d{2}-\d{2}; could not recheck\)$/.test(old.observed) ? old : { ...old, observed: `${old.observed} (last checked ${b.checked_at}; could not recheck)` }
+    })
+    return { ...r, ...judge(checks, today), checks }
+  }
+  const realness = Object.fromEntries(fresh.map((r) => [r.slug, mergeRecord(r)]))
 
   const report = []
   for (const r of priced) {
@@ -77,9 +90,10 @@ export async function runSources({ today, slugs, lib, fetcher, existingPricing, 
     if (r.result === 'unreachable') report.push({ kind: 'price_not_loaded', slug: r.slug, text: `${r.url} did not load (${r.note ?? 'no detail'}); the "as of" date stays at the last good check` })
   }
   for (const f of found) report.push({ kind: 'price_may_publish', slug: f.slug, text: `${f.url} now shows an amount; review it before listing it` })
-  for (const r of Object.values(realness).filter((x) => x.level === 'fail' && x.checked_at === today)) {
+  // A failure is news once: the week it starts. An unchanged failure stays out of the report.
+  for (const r of Object.values(realness).filter((x) => x.level === 'fail' && existingRealness[x.slug]?.level !== 'fail')) {
     const was = existingRealness[r.slug]?.level
-    report.push({ kind: 'source_failed', slug: r.slug, text: `${r.reasons.join('; ') || 'a check failed'}${was && was !== 'fail' ? ` (was ${was})` : ''}` })
+    report.push({ kind: 'source_failed', slug: r.slug, text: `${r.reasons.join('; ') || 'a check failed'}${was ? ` (was ${was})` : ''}` })
   }
   report.push(...sourceChanges(existingRealness, realness))
   for (const slug of Object.keys(existingRealness)) {
@@ -119,7 +133,10 @@ async function writeAtomic(file, text) {
 async function main() {
   const argv = process.argv.slice(2)
   const dryRun = argv.includes('--dry-run')
-  const reportFile = path.resolve(argv[argv.indexOf('--report') + 1] && argv.includes('--report') ? argv[argv.indexOf('--report') + 1] : path.join(ROOT, 'scripts/weekly/logs/sources-report.md'))
+  const value = (flag) => (argv.includes(flag) && argv[argv.indexOf(flag) + 1] && !argv[argv.indexOf(flag) + 1].startsWith('--') ? argv[argv.indexOf(flag) + 1] : null)
+  const reportFile = path.resolve(value('--report') ?? path.join(ROOT, 'scripts/weekly/logs/sources-report.md'))
+  const data = path.resolve(value('--data') ?? ROOT)
+  const PRICING = path.join(data, 'lib/catalog-pricing.json'), REALNESS = path.join(data, 'lib/catalog-realness.json'), REVIEWS = path.join(data, 'lib/catalog-reviews.json')
   const realnessMod = await import('../realness.mjs')
   const lib = await loadPricing()
   const reviews = JSON.parse(await readFile(REVIEWS, 'utf8')).reviews
@@ -133,6 +150,7 @@ async function main() {
     slugs: reviews.map((r) => r.slug),
     lib,
     fetcher: realnessMod.safeFetch,
+    judge: ctx.lib.judge,
     existingPricing: pricingFile.checks,
     existingRealness: realnessFile.records,
     checkRealness: async () => {
