@@ -47,11 +47,12 @@ test('weekly wrapper attempts both phases, propagates failures and accepts norma
  try {
   const original=await readFile(new URL('./run.sh',import.meta.url),'utf8')
   const runner=path.join(dir,'run.sh');await writeFile(runner,original.replace('ROOT="/Users/gianibrussich/project-claude/legalaimcp"',`ROOT="${dir}"`))
-  const node=path.join(dir,'node');await writeFile(node,'#!/bin/bash\nif [ "$1" = scripts/weekly/health.mjs ]; then echo HEALTH_WRITE_\"$#\"; exit 0; fi\nif [ "$2" = verify ]; then exit "$VERIFY_STATUS"; fi\nif [ "$2" = discover ]; then echo DISCOVER_RAN; exit "$DISCOVER_STATUS"; fi\nexit 9\n');await chmod(node,0o755)
-  for(const [verify,discover,expected] of [[0,0,0],[1,0,0],[2,0,2],[0,2,2],[2,2,2]]){
+  const node=path.join(dir,'node');await writeFile(node,'#!/bin/bash\nif [ "$1" = scripts/weekly/health.mjs ]; then echo HEALTH_WRITE_\"$#\"; exit 0; fi\nif [ "$2" = verify ]; then exit "$VERIFY_STATUS"; fi\nif [ "$2" = discover ]; then echo DISCOVER_RAN; exit "$DISCOVER_STATUS"; fi\nif [ "$1" = scripts/weekly/sources.mjs ]; then echo SOURCES_RAN; exit "$SOURCES_STATUS"; fi\nexit 9\n');await chmod(node,0o755)
+  // Claude Opus 5.5, 2026-12-17: third phase (sources). 1 means it found changes (a normal week with news), 2 is a failure.
+  for(const [verify,discover,expected,sources=0] of [[0,0,0],[1,0,0],[2,0,2],[0,2,2],[2,2,2],[0,0,0,1],[0,0,2,2],[2,0,2,1]]){
    let result
-   try{result=await execute('bash',[runner],{env:{...process.env,PATH:`${dir}:${process.env.PATH}`,SUPABASE_ACCESS_TOKEN:'synthetic-placeholder',VERIFY_STATUS:String(verify),DISCOVER_STATUS:String(discover)}});result.code=0}catch(error){result=error}
-   assert.equal(result.code,expected);assert.match(result.stdout,/DISCOVER_RAN/);assert.match(result.stdout,/HEALTH_WRITE_2/);assert.match(result.stdout,/HEALTH_WRITE_4/)
+   try{result=await execute('bash',[runner],{env:{...process.env,PATH:`${dir}:${process.env.PATH}`,SUPABASE_ACCESS_TOKEN:'synthetic-placeholder',VERIFY_STATUS:String(verify),DISCOVER_STATUS:String(discover),SOURCES_STATUS:String(sources)}});result.code=0}catch(error){result=error}
+   assert.equal(result.code,expected);assert.match(result.stdout,/DISCOVER_RAN/);assert.match(result.stdout,/SOURCES_RAN/);assert.match(result.stdout,/HEALTH_WRITE_2/);assert.match(result.stdout,/HEALTH_WRITE_4/)
   }
  } finally {await rm(dir,{recursive:true,force:true})}
 })

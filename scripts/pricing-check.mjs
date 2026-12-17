@@ -18,7 +18,7 @@ import { compileFunction } from 'node:vm'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 import ts from 'typescript'
-import { safeFetch } from './realness.mjs'
+import { safeFetch, SHARED_DOMAINS } from './realness.mjs'
 
 const ROOT = resolve(import.meta.dirname, '..')
 const OUT = resolve(ROOT, 'lib/catalog-pricing.json')
@@ -49,6 +49,9 @@ export async function checkOne(slug, lib, today, fetcher = safeFetch) {
 export async function lookForPrice(slug, lib, fetcher = safeFetch) {
   const p = lib.pricingFor(slug)
   if (!p || p.kind !== 'not_published' || !p.url) return null
+  // A repo on a shared host (github.com, pypi.org ...) has no pricing page of its own; that host's is not the vendor's.
+  const host = new URL(p.url).hostname.replace(/^www\./, '')
+  if ([...SHARED_DOMAINS].some((d) => host === d || host.endsWith(`.${d}`))) return null
   const url = new URL('/pricing', p.url).href
   try {
     const res = await fetcher(url)
