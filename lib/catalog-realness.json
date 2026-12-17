@@ -1,6 +1,63 @@
 {
-  "generated_at": "2026-12-07",
+  "generated_at": "2026-12-17",
   "records": {
+    "ai-workdeck": {
+      "slug": "ai-workdeck",
+      "checked_at": "2026-12-16",
+      "level": "pass",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at github.com.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://github.com/AI-WorkDeck/aiworkdeck",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "not_applicable",
+          "observed": "github.com is a shared host, so its age says nothing about the vendor.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/github.com",
+          "public": true
+        },
+        {
+          "id": "mail",
+          "result": "not_applicable",
+          "observed": "github.com is a shared host, so its mail records say nothing about the vendor.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=github.com&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "github.com resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=github.com&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=github.com&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "not_applicable",
+          "observed": "The listing names no remote MCP address.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "pass",
+          "observed": "The GitHub repository AI-WorkDeck/aiworkdeck exists and is not archived; its last push was 2026-12-16.",
+          "how_to_repeat": "curl -s https://api.github.com/repos/AI-WorkDeck/aiworkdeck",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "not_applicable",
+          "observed": "The listing sits on a shared host, so no namespace can be matched to it.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        }
+      ]
+    },
     "ailex-v2": {
       "slug": "ailex-v2",
       "checked_at": "2026-11-23",
@@ -401,6 +458,66 @@
           "result": "not_applicable",
           "observed": "The listing sits on a shared host, so no namespace can be matched to it.",
           "how_to_repeat": "See the listing page.",
+          "public": true
+        }
+      ]
+    },
+    "chiostro-legal-ai": {
+      "slug": "chiostro-legal-ai",
+      "checked_at": "2026-12-16",
+      "level": "watch",
+      "reasons": [
+        "the domain is under 180 days old (60 days)"
+      ],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at chiostro.legal.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://chiostro.legal/en",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "warn",
+          "observed": "The registry (RDAP) shows chiostro.legal registered on 2026-10-17. That is under 180 days ago.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/chiostro.legal",
+          "public": true,
+          "value": "2026-10-17"
+        },
+        {
+          "id": "mail",
+          "result": "pass",
+          "observed": "chiostro.legal has 3 mail (MX) records.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=chiostro.legal&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "chiostro.legal resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=chiostro.legal&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=chiostro.legal&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "pass",
+          "observed": "https://chiostro.legal/mcp is reachable and sign-in is required.",
+          "how_to_repeat": "curl -s -X POST 'https://chiostro.legal/mcp' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"listing-review\",\"version\":\"1.0\"}}}'",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "not_applicable",
+          "observed": "The listing names no GitHub repository.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "pass",
+          "observed": "Listed as legal.chiostro/connector since 2026-12-10; the registry confirms control of that namespace, not quality.",
+          "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=chiostro'",
           "public": true
         }
       ]
@@ -1509,6 +1626,63 @@
         }
       ]
     },
+    "gdpr-shift-left-mcp": {
+      "slug": "gdpr-shift-left-mcp",
+      "checked_at": "2026-12-17",
+      "level": "pass",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at github.com.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://github.com/KevinRabun/GDPRShiftLeftMCP",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "not_applicable",
+          "observed": "github.com is a shared host, so its age says nothing about the vendor.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/github.com",
+          "public": true
+        },
+        {
+          "id": "mail",
+          "result": "not_applicable",
+          "observed": "github.com is a shared host, so its mail records say nothing about the vendor.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=github.com&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "github.com resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=github.com&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=github.com&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "not_applicable",
+          "observed": "The listing names no remote MCP address.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "pass",
+          "observed": "The GitHub repository KevinRabun/GDPRShiftLeftMCP exists and is not archived; its last push was 2026-02-21.",
+          "how_to_repeat": "curl -s https://api.github.com/repos/KevinRabun/GDPRShiftLeftMCP",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "not_applicable",
+          "observed": "The listing sits on a shared host, so no namespace can be matched to it.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        }
+      ]
+    },
     "german-law-mcp": {
       "slug": "german-law-mcp",
       "checked_at": "2026-11-23",
@@ -1910,6 +2084,64 @@
           "result": "not_applicable",
           "observed": "The listing names no MCP server or code repository, so the official MCP registry does not apply.",
           "how_to_repeat": "See the listing page.",
+          "public": true
+        }
+      ]
+    },
+    "jurisprudnciasai": {
+      "slug": "jurisprudnciasai",
+      "checked_at": "2026-12-17",
+      "level": "pass",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at jurisprudencias.ai.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://jurisprudencias.ai",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "pass",
+          "observed": "The registry (RDAP) shows jurisprudencias.ai registered on 2025-06-10.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/jurisprudencias.ai",
+          "public": true,
+          "value": "2025-06-10"
+        },
+        {
+          "id": "mail",
+          "result": "pass",
+          "observed": "jurisprudencias.ai has 3 mail (MX) records.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=jurisprudencias.ai&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "jurisprudencias.ai resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=jurisprudencias.ai&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=jurisprudencias.ai&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "pass",
+          "observed": "https://jurisprudencias.ai/mcp is reachable and sign-in is required.",
+          "how_to_repeat": "curl -s -X POST 'https://jurisprudencias.ai/mcp' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"listing-review\",\"version\":\"1.0\"}}}'",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "not_applicable",
+          "observed": "The listing names no GitHub repository.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "pass",
+          "observed": "Listed as ai.jurisprudencias/case-law since 2026-07-24; the registry confirms control of that namespace, not quality.",
+          "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=jurisprudencias'",
           "public": true
         }
       ]
@@ -3536,6 +3768,64 @@
           "result": "not_applicable",
           "observed": "The listing names no MCP server or code repository, so the official MCP registry does not apply.",
           "how_to_repeat": "See the listing page.",
+          "public": true
+        }
+      ]
+    },
+    "spain-legal-mcp-legal-fournier": {
+      "slug": "spain-legal-mcp-legal-fournier",
+      "checked_at": "2026-12-17",
+      "level": "pass",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at legalfournier.com.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://legalfournier.com/en/mcp/spain-legal/",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "pass",
+          "observed": "The registry (RDAP) shows legalfournier.com registered on 2025-12-07.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/legalfournier.com",
+          "public": true,
+          "value": "2025-12-07"
+        },
+        {
+          "id": "mail",
+          "result": "pass",
+          "observed": "legalfournier.com has 1 mail (MX) record.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=legalfournier.com&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "legalfournier.com resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=legalfournier.com&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=legalfournier.com&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "not_applicable",
+          "observed": "The listing names no remote MCP address.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "pass",
+          "observed": "The GitHub repository heyalerio/legalfournier-spain-legal-mcp exists and is not archived; its last push was 2026-10-19.",
+          "how_to_repeat": "curl -s https://api.github.com/repos/heyalerio/legalfournier-spain-legal-mcp",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "pass",
+          "observed": "Listed as com.legalfournier/spain-legal since 2026-03-25; the registry confirms control of that namespace, not quality.",
+          "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=legalfournier'",
           "public": true
         }
       ]
