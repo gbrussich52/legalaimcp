@@ -23,7 +23,9 @@ describe('published claim evidence',()=>{
  })
  it('corrects every supporting article with a revision date and primary-source references',()=>{
   const posts=getAllPosts();expect(posts).toHaveLength(6)
-  for(const post of posts){expect(post.updatedDate).toBe('2026-10-27');expect(post.content).toContain('https://');expect(post.content).not.toMatch(/data doesn.t leave your infrastructure|paralegal that never makes typos|\$50,000|\$5,000/)}
+  // Claude Opus 5.5, 2026-12-14: was pinned to '2026-10-27'. A post whose sources changed later (the contract review post
+  // added Gavel Exec) must show that later date, so the floor is the October 27 correction, not a fixed day.
+  for(const post of posts){expect(post.updatedDate).toMatch(/^\d{4}-\d{2}-\d{2}$/);expect(post.updatedDate! >= '2026-10-27').toBe(true);expect(post.content).toContain('https://');expect(post.content).not.toMatch(/data doesn.t leave your infrastructure|paralegal that never makes typos|\$50,000|\$5,000/)}
   // Claude Sonnet 5.5, 2026-11-12: title now names the three vendors the post compares (gap query "compare ai contract review tools"); the guard still pins the three-vendor scope.
   expect(posts.find(p=>p.slug==='ai-contract-review-tools-compared')?.title).toMatch(/Luminance, Ironclad, Kira$/)
  })

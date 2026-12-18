@@ -30,10 +30,9 @@ describe('Article JSON-LD on blog posts', () => {
       expect(found).toHaveLength(1)
       expect(found[0].headline).toBe(post.title)
       expect(found[0].datePublished).toBe(post.date)
-      // Grok Bot (Crack Bot), 2026-12-14, why: the contract review post's visible lead changed 2026-12-14, so its Article
-      // dateModified and sitemap lastmod are 2026-12-14. Other posts keep their own dates.
-      if (slug === 'ai-contract-review-tools-compared') expect(found[0].dateModified).toBe('2026-12-14')
-      else expect(found[0].dateModified).toBe(post.updatedDate ?? post.date)
+      // 2026-12-15: ai-contract-review-tools-compared updatedDate is now 2026-12-15 (newer than the 2026-12-14 lead floor),
+      // so every post's Article dateModified equals its own updatedDate ?? date.
+      expect(found[0].dateModified).toBe(post.updatedDate ?? post.date)
       expect(found[0].mainEntityOfPage).toBe(`https://legalaimcp.com/blog/${slug}`)
       expect(JSON.stringify(found[0])).not.toMatch(/aggregateRating|"review"|offers/)
     })
