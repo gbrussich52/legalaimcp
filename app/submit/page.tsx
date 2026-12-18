@@ -1,5 +1,9 @@
 import type { Metadata } from 'next'
+import { connection } from 'next/server'
 import SubmitForm from '../components/SubmitForm'
+// Claude Opus 5.5, 2026-12-12: the page signs the time it was served, so the action can see a form sent faster than a
+// person could fill it. connection() makes the page render per request; a build-time token would be days old.
+import { issueFillToken } from '@/lib/submit-fill-token'
 import { withSocial } from '@/lib/seo-meta'
 
 const baseMetadata: Metadata = {
@@ -9,7 +13,9 @@ const baseMetadata: Metadata = {
   alternates: { canonical: 'https://legalaimcp.com/submit' },
 }
 
-export default function SubmitPage() {
+export default async function SubmitPage() {
+  await connection()
+  const fillToken = issueFillToken()
   return (
     <div className="py-20 px-6">
       <div className="max-w-2xl mx-auto">
@@ -18,7 +24,7 @@ export default function SubmitPage() {
           Built an MCP server or AI integration for legal professionals? We&apos;d love to list it.
           Every submission is manually reviewed for quality.
         </p>
-        <SubmitForm />
+        <SubmitForm fillToken={fillToken} />
       </div>
     </div>
   )
