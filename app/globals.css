@@ -48,22 +48,56 @@ body {
 @layer components {
   /* Primary CTA button — navy background */
   .btn-primary {
-    @apply bg-navy text-white font-sans font-semibold px-6 py-3 rounded-lg transition-colors hover:bg-slate-800 active:bg-slate-900;
+    @apply bg-navy text-white font-sans font-semibold px-6 py-3 rounded-lg transition-all duration-200 hover:bg-slate-800 active:bg-slate-900;
   }
 
   /* Base card — clean white */
   .card {
-    @apply bg-white rounded-xl p-6 transition-shadow hover:shadow-md;
+    @apply bg-white rounded-xl p-6 transition-all duration-200 hover:shadow-md;
   }
 
   /* Card with visible border */
   .card-bordered {
-    @apply card border border-slate-200;
+    @apply card border border-slate-200 hover:-translate-y-0.5 hover:border-slate-300;
   }
 
   /* Standard section padding */
   .section-padding {
     @apply py-20 px-6;
+  }
+}
+
+/* 2026-12-09: Themed browser surfaces and reduced-motion guard for directory scannability */
+body {
+  caret-color: var(--color-gold-text);
+}
+::selection {
+  background: rgba(var(--rgb-gold-text), 0.18);
+  color: var(--color-ink);
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-warm-white);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(var(--rgb-charcoal), 0.24);
+  border-radius: 999px;
+  border: 2px solid var(--color-warm-white);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(var(--rgb-gold-text), 0.6);
+}
+@media (prefers-reduced-motion: reduce) {
+  .card-bordered,
+  .card,
+  .btn-primary {
+    transition: none;
+  }
+  .card-bordered:hover {
+    transform: none;
   }
 }
 
