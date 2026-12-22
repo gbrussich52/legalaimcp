@@ -1,6 +1,64 @@
 {
-  "generated_at": "2026-12-17",
+  "generated_at": "2026-12-22",
   "records": {
+    "ai-lawyer": {
+      "slug": "ai-lawyer",
+      "checked_at": "2026-12-22",
+      "level": "pass",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at ailawyer.pro.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://ailawyer.pro/",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "pass",
+          "observed": "The registry (RDAP) shows ailawyer.pro registered on 2023-02-12.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/ailawyer.pro",
+          "public": true,
+          "value": "2023-02-12"
+        },
+        {
+          "id": "mail",
+          "result": "pass",
+          "observed": "ailawyer.pro has 1 mail (MX) record.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=ailawyer.pro&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "ailawyer.pro resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=ailawyer.pro&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=ailawyer.pro&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "pass",
+          "observed": "https://mcp.ailawyer.pro/mcp is reachable and sign-in is required.",
+          "how_to_repeat": "curl -s -X POST 'https://mcp.ailawyer.pro/mcp' -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"initialize\",\"params\":{\"protocolVersion\":\"2025-06-18\",\"capabilities\":{},\"clientInfo\":{\"name\":\"listing-review\",\"version\":\"1.0\"}}}'",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "not_applicable",
+          "observed": "The listing names no GitHub repository.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "pass",
+          "observed": "Listed as pro.ailawyer/ai-lawyer since 2026-12-17; the registry confirms control of that namespace, not quality.",
+          "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=ailawyer'",
+          "public": true
+        }
+      ]
+    },
     "ai-workdeck": {
       "slug": "ai-workdeck",
       "checked_at": "2026-12-16",
@@ -3652,6 +3710,64 @@
           "result": "unknown",
           "observed": "No entry in the official MCP registry matched this listing. Absence proves nothing either way.",
           "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=signal87'",
+          "public": true
+        }
+      ]
+    },
+    "skipcalls": {
+      "slug": "skipcalls",
+      "checked_at": "2026-12-22",
+      "level": "pass",
+      "reasons": [],
+      "checks": [
+        {
+          "id": "site",
+          "result": "pass",
+          "observed": "The site answered HTTP 200 at skipcalls.com.",
+          "how_to_repeat": "curl -sL -o /dev/null -w '%{http_code} %{url_effective}\\n' --max-redirs 5 https://skipcalls.com/",
+          "public": true
+        },
+        {
+          "id": "domain_age",
+          "result": "pass",
+          "observed": "The registry (RDAP) shows skipcalls.com registered on 2025-04-14.",
+          "how_to_repeat": "curl -sL https://rdap.org/domain/skipcalls.com",
+          "public": true,
+          "value": "2025-04-14"
+        },
+        {
+          "id": "mail",
+          "result": "pass",
+          "observed": "skipcalls.com has 5 mail (MX) records.",
+          "how_to_repeat": "curl -s 'https://dns.google/resolve?name=skipcalls.com&type=MX'",
+          "public": true
+        },
+        {
+          "id": "security_resolver",
+          "result": "pass",
+          "observed": "skipcalls.com resolves on both the plain and the security resolver.",
+          "how_to_repeat": "curl -s -H 'accept: application/dns-json' 'https://cloudflare-dns.com/dns-query?name=skipcalls.com&type=A'; curl -s -H 'accept: application/dns-json' 'https://security.cloudflare-dns.com/dns-query?name=skipcalls.com&type=A'",
+          "public": false
+        },
+        {
+          "id": "mcp_endpoint",
+          "result": "not_applicable",
+          "observed": "The listing names no remote MCP address.",
+          "how_to_repeat": "See the listing page.",
+          "public": true
+        },
+        {
+          "id": "repo",
+          "result": "pass",
+          "observed": "The GitHub repository cail-io/skipcalls-agent-skills exists and is not archived; its last push was 2026-12-19.",
+          "how_to_repeat": "curl -s https://api.github.com/repos/cail-io/skipcalls-agent-skills",
+          "public": true
+        },
+        {
+          "id": "registry",
+          "result": "pass",
+          "observed": "Listed as com.skipcalls/skipcalls since 2026-11-02; the registry confirms control of that namespace, not quality.",
+          "how_to_repeat": "curl -s 'https://registry.modelcontextprotocol.io/v0.1/servers?search=skipcalls'",
           "public": true
         }
       ]
