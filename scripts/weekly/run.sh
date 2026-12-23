@@ -15,9 +15,14 @@
 #                 dates only where the quote is still there, and writes a report
 #                 of only what changed or broke. It works on a worktree of
 #                 origin/main; if the data changed it goes to a draft PR
-#                 (SOURCES_PUBLISH=pr, the default) so the new dates reach the
-#                 site after a merge. SOURCES_PUBLISH=off updates this checkout
-#                 and publishes nothing. Added 2026-12-17 (Claude Opus 5.5).
+#                 (SOURCES_PUBLISH=pr) so the new dates reach the site after a
+#                 merge. SOURCES_PUBLISH=off updates this checkout and publishes
+#                 nothing. Added 2026-12-17 (Claude Opus 5.5).
+#                 Claude Opus 5.5, 2026-12-23: the default is now
+#                 SOURCES_PUBLISH=report (dry run: report only, no write, no
+#                 push, no PR). Merging must not arm a scheduled push; set
+#                 SOURCES_PUBLISH=pr in the plist only after the
+#                 com.giani.legalaimcp-weekly registry entry names the push.
 #   3. discover — sweep GitHub for new legal MCP servers into the /admin review
 #                 queue. Coverage second, and only ever as a proposal.
 #
@@ -66,12 +71,12 @@ rm -f "$REPORT" "${REPORT%.md}.json"
 # checked-out branch and any unsaved edits are never read or touched.
 # SOURCES_PUBLISH=off runs it against this checkout and publishes nothing.
 DATA="$ROOT"; WT=""
-if [ "${SOURCES_PUBLISH:-pr}" = "pr" ] && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+if [ "${SOURCES_PUBLISH:-report}" = "pr" ] && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   BR="weekly/sources-$(date '+%Y-%m-%d')"
   WT="$(mktemp -d)/sources"
-  if git fetch -q origin main && git worktree add -q -B "$BR" "$WT" origin/main; then DATA="$WT"; else echo "WARN: could not build a worktree of main; checking without publishing"; WT=""; SOURCES_PUBLISH=off; fi
+  if git fetch -q origin main && git worktree add -q -B "$BR" "$WT" origin/main; then DATA="$WT"; else echo "WARN: could not build a worktree of main; checking without publishing"; WT=""; SOURCES_PUBLISH=report; fi
 fi
-if [ "$DATA" = "$ROOT" ] && [ "${SOURCES_PUBLISH:-pr}" = "off" ]; then DRY=""; elif [ "$DATA" = "$ROOT" ]; then DRY="--dry-run"; else DRY=""; fi
+if [ "$DATA" = "$ROOT" ] && [ "${SOURCES_PUBLISH:-report}" = "off" ]; then DRY=""; elif [ "$DATA" = "$ROOT" ]; then DRY="--dry-run"; else DRY=""; fi
 node scripts/weekly/sources.mjs --report "$REPORT" --data "$DATA" $DRY || sources_status=$?
 # Exit 1 also means "node could not start", so 1 counts as a report only when this run wrote one.
 if [ "$sources_status" -eq 1 ] && [ ! -s "$REPORT" ]; then sources_status=2; fi

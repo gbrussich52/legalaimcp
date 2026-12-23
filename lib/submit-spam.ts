@@ -170,7 +170,9 @@ export function classifySubmission(input: SpamInput, fill: FillCheck = { status:
     disposable || offTopicTerms.length > 0 || input.category === 'general' || fill.status === 'missing' || fill.status === 'stale'
 
   let verdict: SpamVerdict
-  if (hardBot) verdict = 'spam'
+  // Claude Opus 5.5, 2026-12-23: was spam on any timing fault. A bad token can be our fault (key rotation, clock skew)
+  // and spam is rejected with no alert, so a submission that names legal use fails open to 'suspect' for a person.
+  if (hardBot) verdict = legal === 0 ? 'spam' : 'suspect'
   else if (legal === 0 && otherBad) verdict = 'spam'
   else if (legal === 0) verdict = 'suspect' // a specific legal category but no legal words: let a person look
   else if (offTopicTerms.length || disposable) verdict = 'suspect'

@@ -37,7 +37,7 @@ Then commit `lib/catalog-pricing.json` and open one PR for the week's rechecks.
 3. Writes `scripts/weekly/logs/sources-report.md` with only what changed or broke: a quote gone, a page that did not
    load, a check that went from pass to fail, a listing that may now publish a price. A quiet week says "Nothing
    changed or broke."
-4. Works on a separate worktree of `origin/main`, so the branch you have checked out and any unsaved edits are never
+4. With `SOURCES_PUBLISH=pr` only (not the default), works on a separate worktree of `origin/main`, so the branch you have checked out and any unsaved edits are never
    read or touched. If `lib/catalog-pricing.json` or `lib/catalog-realness.json` changed, it pushes just those two files
    to a branch `weekly/sources-DATE` and opens a draft PR with the report as its body. Merging it puts the new dates on
    the site.
@@ -57,7 +57,7 @@ Settings (environment of the launchd job, never in the repo):
 
 | Variable | Default | Effect |
 |---|---|---|
-| `SOURCES_PUBLISH` | `pr` | `off` keeps the data local and opens no PR. |
+| `SOURCES_PUBLISH` | `report` | `report` checks and writes the report only. `off` writes the data to this checkout and opens no PR. `pr` pushes a branch and opens a draft PR; set it only after the loop registry entry names the push (Claude Opus 5.5, 2026-12-23). |
 | `SOURCES_DISCORD_WEBHOOK` | unset | When set, a week with something to report posts the report there. |
 
 Exit codes: 0 nothing changed, 1 something changed or broke (a normal week with news), 2 error or outage. Run it by

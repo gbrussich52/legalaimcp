@@ -10,7 +10,20 @@ import { HONEYPOT_FIELD } from '@/lib/submit-honeypot'
 // Claude Opus 5.5, 2026-12-12: bot spam filter. Spam is kept as 'rejected' with the reasons in notes, never deleted.
 import { classifySubmission, spamNote } from '@/lib/submit-spam'
 import { checkFillToken, FILL_TOKEN_FIELD } from '@/lib/submit-fill-token'
+import { getAdminClient } from '@/lib/supabase-admin'
 import { z } from 'zod'
+
+// Claude Opus 5.5, 2026-12-23: insert with the server-only service key when it is set, so the anon insert policy
+// ("Public can submit", WITH CHECK true) can be narrowed to status = 'pending' without breaking the spam filter's
+// 'rejected' rows. See supabase/proposed/20261223_submissions_anon_insert_pending_only.sql. Falls back to anon.
+function submissionsClient() {
+  if (!process.env.SUPABASE_SERVICE_ROLE_KEY) return null
+  try {
+    return getAdminClient()
+  } catch {
+    return null
+  }
+}
 
 /**
  * z.string().url() accepts ANY parseable URL — including javascript: and
@@ -111,13 +124,22 @@ export async function submitListing(
   // Claude Opus 5.5, 2026-12-12: spam is saved as 'rejected' so the owner's pending-queue alert stays quiet, and the
   // sender gets the same success screen as everyone else, so a bot learns nothing about what tripped it.
   // Suspect stays 'pending' with a note, so a person still reviews it.
-  const check = classifySubmission({ ...listingData, submitter_email }, fill)
-  const note = spamNote(check)
-  const { error } = await supabase.from('submissions').insert({
+  // Claude Opus 5.5, 2026-12-23: fail open. If the check throws, save as pending with a note rather than lose a real
+  // submission behind a 48-hour reply promise.
+  let check: ReturnType<typeof classifySubmission> | null = null
+  let note: string | null
+  try {
+    check = classifySubmission({ ...listingData, submitter_email }, fill)
+    note = spamNote(check)
+  } catch {
+    note = `Spam check failed ${new Date().toISOString().slice(0, 10)}; saved as pending. Review by hand.`
+  }
+  const db = submissionsClient() ?? supabase
+  const { error } = await db.from('submissions').insert({
     listing_data: listingData,
     submitter_email,
     submitter_name: creator_name,
-    ...(check.verdict === 'spam' ? { status: 'rejected' as const } : {}),
+    ...(check?.verdict === 'spam' ? { status: 'rejected' as const } : {}),
     ...(note ? { notes: note } : {}),
   })
 

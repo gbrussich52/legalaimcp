@@ -138,7 +138,21 @@ export function FAQJsonLd({ faqs }: { faqs: readonly { q: string; a: string }[] 
 // WebApplication on purpose: the note above ItemListJsonLd records that Google's software-app rich result demands a rating
 // the directory does not have and must not invent. Service has no rich result, so it cannot fail that check. No offers,
 // ratings or reviews are added. Every string comes from the page's own visible copy.
-export function ServiceJsonLd({ name, description, path, serviceType }: { name: string; description: string; path: string; serviceType: string }) {
+// Claude Opus 5.5, 2026-12-23: areaServed 'US' removed (no page states it). provider is now a parameter: the
+// assessment page says "Delivered by NYClaw", so its provider must be NYClaw, not LegalAIMCP.
+export function ServiceJsonLd({
+  name,
+  description,
+  path,
+  serviceType,
+  provider = { name: SITE_NAME, url: SITE_URL },
+}: {
+  name: string
+  description: string
+  path: string
+  serviceType: string
+  provider?: { name: string; url: string }
+}) {
   const schema = {
     '@context': 'https://schema.org',
     '@type': 'Service',
@@ -146,8 +160,7 @@ export function ServiceJsonLd({ name, description, path, serviceType }: { name: 
     description,
     serviceType,
     url: `${SITE_URL}${path}`,
-    areaServed: 'US',
-    provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    provider: { '@type': 'Organization', name: provider.name, url: provider.url },
   }
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }} />
 }

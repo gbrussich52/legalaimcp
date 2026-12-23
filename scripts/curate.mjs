@@ -70,8 +70,11 @@ async function loadEnv() {
   }
   if (!process.env.SUPABASE_ACCESS_TOKEN && out.SUPABASE_ACCESS_TOKEN) process.env.SUPABASE_ACCESS_TOKEN = out.SUPABASE_ACCESS_TOKEN
   const url = out.NEXT_PUBLIC_SUPABASE_URL
-  const key = out.NEXT_PUBLIC_SUPABASE_ANON_KEY
+  // Claude Opus 5.5, 2026-12-23: prefer the service key so the anon insert policy can be narrowed (it writes notes,
+  // which the proposed policy refuses for anon). Falls back to anon until the key is in .env.local.
+  const key = out.SUPABASE_SERVICE_ROLE_KEY || out.NEXT_PUBLIC_SUPABASE_ANON_KEY
   if (!url || !key) throw new Error('Missing NEXT_PUBLIC_SUPABASE_URL / ANON_KEY in .env.local')
+  log(out.SUPABASE_SERVICE_ROLE_KEY ? 'curate: using the service key' : 'curate: WARN using the anon key')
   if (new URL(url).hostname !== `${PROJECT_REF}.supabase.co`) throw new Error('Unexpected database project')
   return createClient(url, key, { db: { schema: 'legalaimcp' } })
 }

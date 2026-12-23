@@ -31,4 +31,10 @@ describe('pages render the tags', () => {
     const t = blocks(renderToStaticMarkup(createElement(AssessmentPage))).map((b) => b['@type'])
     expect(t).toContain('Service')
   })
+  // Claude Opus 5.5, 2026-12-23: the page says "Delivered by NYClaw" and names no service area, so the schema must too.
+  it('/workflow-assessment Service names NYClaw as provider and claims no service area', () => {
+    const s = blocks(renderToStaticMarkup(createElement(AssessmentPage))).find((b) => b['@type'] === 'Service')!
+    expect((s.provider as { name: string }).name).toBe('NYClaw')
+    expect(s).not.toHaveProperty('areaServed')
+  })
 })

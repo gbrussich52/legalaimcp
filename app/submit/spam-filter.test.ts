@@ -2,7 +2,7 @@
 // that a bot sees the same success screen whether or not it was caught.
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 
-const state: { client: unknown } = { client: null }
+const state: { client: unknown; throwClassify?: boolean } = { client: null }
 vi.mock('@/lib/supabase', () => ({
   get supabase() {
     return state.client
@@ -10,6 +10,17 @@ vi.mock('@/lib/supabase', () => ({
 }))
 vi.mock('next/headers', () => ({ headers: async () => new Headers() }))
 vi.mock('@/lib/pilot-store', () => ({ pilotSourceKey: () => null }))
+// Claude Opus 5.5, 2026-12-23: lets one test make the classifier throw, to prove the action fails open.
+vi.mock('@/lib/submit-spam', async (importOriginal) => {
+  const m = await importOriginal<typeof import('@/lib/submit-spam')>()
+  return {
+    ...m,
+    classifySubmission: (...a: Parameters<typeof m.classifySubmission>) => {
+      if (state.throwClassify) throw new Error('boom')
+      return m.classifySubmission(...a)
+    },
+  }
+})
 
 import { submitListing, type SubmissionState } from './actions'
 import { issueFillToken, FILL_TOKEN_FIELD } from '@/lib/submit-fill-token'
@@ -80,10 +91,23 @@ describe('spam filter in the submit action', () => {
     expect(row).not.toHaveProperty('status')
     expect(String(row.notes)).toMatch(/^Possible spam/)
   })
-  it('a form sent one second after the page loaded is spam, whatever it says', async () => {
+  // Claude Opus 5.5, 2026-12-23: fast fill on a real legal tool now stays pending with a note (fail open); bare spam is still rejected.
+  it('a form sent one second after the page loaded is held for review if legal, rejected if not', async () => {
     const insert = client()
     await submitListing(PREV, form(LEGAL, { [FILL_TOKEN_FIELD]: issueFillToken(Date.now() - 1000) }))
-    expect(insert.mock.calls[0][0].status).toBe('rejected')
+    expect(insert.mock.calls[0][0]).not.toHaveProperty('status')
+    expect(String(insert.mock.calls[0][0].notes)).toMatch(/^Possible spam/)
+    await submitListing(PREV, form(SPAM, { [FILL_TOKEN_FIELD]: issueFillToken(Date.now() - 1000) }))
+    expect(insert.mock.calls[1][0].status).toBe('rejected')
+  })
+  it('if the spam check itself throws, the submission is still saved as pending with a note', async () => {
+    const insert = client()
+    state.throwClassify = true
+    const res = await submitListing(PREV, form(LEGAL, { [FILL_TOKEN_FIELD]: oldToken() })).finally(() => { state.throwClassify = false })
+    expect(res).toEqual({ success: true, error: null })
+    const row = insert.mock.calls[0][0]
+    expect(row).not.toHaveProperty('status')
+    expect(String(row.notes)).toMatch(/^Spam check failed/)
   })
   it('a script posting straight to the action with no token cannot slip spam through', async () => {
     const insert = client()

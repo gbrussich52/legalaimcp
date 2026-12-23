@@ -109,17 +109,21 @@ describe('attacks', () => {
     expect(r.legalTerms).toEqual([])
     expect(r.offTopicTerms).toEqual([]) // "updating" must not read as "dating"
   })
-  it('a form sent faster than a person can is spam even with strong legal words', () => {
+  // Claude Opus 5.5, 2026-12-23: a timing or token fault can be ours (key rotation, clock skew, browser autofill), and
+  // spam is rejected with no alert, so a real legal tool must fail open to 'suspect' and reach a person.
+  it('a form sent faster than a person can is held for review when it names legal use', () => {
     const r = classifySubmission(base({ tagline: 'Contract review for law firms', description: 'Reviews contracts for lawyers and flags clauses under GDPR.' }), { status: 'valid', elapsedMs: MIN_FILL_MS - 1 })
-    expect(r.verdict).toBe('spam')
+    expect(r.verdict).toBe('suspect')
     expect(r.reasons.join(' ')).toMatch(/filled in/)
   })
   it('exactly the minimum fill time is allowed', () => {
     const r = classifySubmission(base({ tagline: 'Contract review for law firms', description: 'Reviews contracts for lawyers and flags clauses.' }), { status: 'valid', elapsedMs: MIN_FILL_MS })
     expect(r.verdict).toBe('ok')
   })
-  it('a forged token is spam even with strong legal words', () => {
-    expect(classifySubmission(base({ tagline: 'Litigation support for lawyers' }), { status: 'invalid' }).verdict).toBe('spam')
+  it('a bad token is held for review when it names legal use, spam when it names none', () => {
+    expect(classifySubmission(base({ tagline: 'Litigation support for lawyers' }), { status: 'invalid' }).verdict).toBe('suspect')
+    expect(classifySubmission(base({ name: 'Thing', tagline: 'Does things', description: 'It does many things for many people in many places, quickly and well.' }), { status: 'invalid' }).verdict).toBe('spam')
+    expect(classifySubmission(base({ name: 'Thing', tagline: 'Does things', description: 'It does many things for many people in many places, quickly and well.' }), { status: 'valid', elapsedMs: 10 }).verdict).toBe('spam')
   })
   it('no token: legal tools still go through, bare spam does not', () => {
     expect(classifySubmission(base({ tagline: 'Litigation support for lawyers', category: 'legal_research' }), { status: 'missing' }).verdict).toBe('ok')

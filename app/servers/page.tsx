@@ -86,8 +86,8 @@ export default async function BrowsePage({
   return (
     <main className="max-w-7xl mx-auto px-4 py-12">
       <ItemListJsonLd listings={listings} name="AI Tools for Law Firms" />
-      {/* Claude Sonnet 5.5, 2026-12-23: SEO audit found ItemList only on /servers. Add CollectionPage and a two-step BreadcrumbList. */}
-      <CollectionPageJsonLd name="Browse Legal MCP Servers and AI Tools" description="Directory of AI tools and MCP servers for law firms." path="/servers" />
+      {/* Claude Sonnet 5.5, 2026-12-23: SEO audit found ItemList only on /servers. Add CollectionPage and a two-step BreadcrumbList. Claude Opus 5.5, 2026-12-23: description is the page's own meta description, not new text. */}
+      <CollectionPageJsonLd name="Browse Legal MCP Servers and AI Tools" description={baseMetadata.description as string} path="/servers" />
       <BreadcrumbJsonLd items={[{ name: 'Home', path: '/' }, { name: 'Servers', path: '/servers' }]} />
 
       <h1 className="font-display text-4xl font-bold text-navy mb-2">
