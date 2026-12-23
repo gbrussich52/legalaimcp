@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { WorkflowPlanner } from './planner'
 import { withSocial } from '@/lib/seo-meta'
+import { ServiceJsonLd } from '../components/JsonLd'
 
 const baseMetadata: Metadata = {
   title: 'Free Law Firm AI Workflow Planner',
@@ -12,6 +13,8 @@ const baseMetadata: Metadata = {
 export default function WorkflowPlanPage() {
   return (
     <main className="max-w-6xl mx-auto px-6 py-12 sm:py-16">
+      {/* Claude Sonnet 5.5, 2026-12-23: Service schema from this page's own title and description (SEO audit). */}
+      <ServiceJsonLd name="Free Law Firm AI Workflow Planner" description={baseMetadata.description as string} path="/workflow-plan" serviceType="Workflow planning template" />
       <p className="font-sans text-xs font-bold text-gold-text">Free workflow planner</p>
       <h1 className="font-display text-4xl sm:text-5xl font-bold text-navy mt-3 max-w-3xl">Make one part of your workday easier.</h1>
       <p className="text-lg text-charcoal/75 mt-5 max-w-2xl">Choose a task. Get a starting plan, a test checklist, and a way to measure whether it helps. Start with the software you already pay for.</p>
