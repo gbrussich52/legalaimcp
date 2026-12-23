@@ -215,7 +215,8 @@ test('run.sh ships changed data to a weekly branch and leaves your branch alone'
     await chmod(path.join(bin, 'node'), 0o755); await chmod(path.join(bin, 'gh'), 0o755)
     const sh = (await readFile(path.join(ROOT, 'scripts/weekly/run.sh'), 'utf8')).replace('ROOT="/Users/gianibrussich/project-claude/legalaimcp"', `ROOT="${work}"`)
     await writeFile(path.join(dir, 'run.sh'), sh)
-    const stdout = execFileSync('bash', [path.join(dir, 'run.sh')], { env: { ...env, PATH: `${bin}:${process.env.PATH}`, SUPABASE_ACCESS_TOKEN: 'synthetic-placeholder' }, encoding: 'utf8' })
+    // Claude Opus 5.5, 2026-12-23: publishing is opt-in now (default report), so this test sets SOURCES_PUBLISH=pr.
+    const stdout = execFileSync('bash', [path.join(dir, 'run.sh')], { env: { ...env, PATH: `${bin}:${process.env.PATH}`, SUPABASE_ACCESS_TOKEN: 'synthetic-placeholder', SOURCES_PUBLISH: 'pr' }, encoding: 'utf8' })
     assert.match(stdout, /pushed weekly\/sources-/)
     assert.equal(git(work, 'rev-parse', '--abbrev-ref', 'HEAD'), 'my-work')
     assert.equal(git(work, 'status', '--porcelain'), 'M lib/catalog-pricing.json')
