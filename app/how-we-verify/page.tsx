@@ -6,7 +6,7 @@ import { withSocial } from '@/lib/seo-meta'
 import { CHECK_METHODS, FAQS, OPERATOR_METHOD, PAID_SENTENCE, REGISTER_LOOKUP_SINCE } from '@/lib/how-we-verify'
 import { NOT_CHECKED } from '@/lib/verification'
 
-// Claude Sonnet 5.5, 2026-11-23: the method page the "Check this yourself" block on every listing links to. It says we are
+// Claude Sonnet 5.5, 2026-11-23: the method page the verification block on every listing ("How we checked this listing", formerly "Check this yourself") links to. It says we are
 // not the vendor, what happens before a listing goes up, what each check shows and does not show, and how to repeat it.
 // It says nothing about how often checks are re-run: the scheduled job is not installed yet.
 const baseMetadata: Metadata = {
@@ -36,7 +36,8 @@ export default function HowWeVerifyPage() {
           <section aria-labelledby="not-vendor">
             <h2 id="not-vendor" className={h2}>We are not the vendor</h2>
             <p className="mt-3">LegalAIMCP is an independent directory. We do not make, sell or run the tools we list.</p>
-            <p className="mt-3">Each listing has a block called Check this yourself. It shows what we looked at, the date we looked, and a command for each check. Each listing shows the date of its last check.</p>
+            <p className="mt-3">Each listing has a block called How we checked this listing. It shows what we looked at, the date we looked, and a command for each check. Each listing shows the date of its last check.</p>
+            <p className="mt-3">{/* Claude Opus 5.5, 2026-12-16: the dated pricing line. */}Each listing also says &ldquo;Pricing as of&rdquo; a date and names the page the price came from. That date moves forward only when we find the same price on the same page again. When a vendor publishes no price, the listing says so.</p>
             <p className="mt-3">AI agents get the same checks from our MCP server at <code className="font-mono text-sm">https://legalaimcp.com/api/mcp</code>. Call <code className="font-mono text-sm">get_legal_ai_tool</code> with a listing slug. See <Link href="/mcp" className={link}>the MCP page</Link> for setup.</p>
           </section>
 
