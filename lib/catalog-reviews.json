@@ -3121,6 +3121,72 @@
       }
     },
     {
+      "slug": "occlira",
+      "decision": "approved",
+      "reviewed_at": "2026-12-23",
+      "reviewer": "Claude primary-source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://occlira.com/",
+          "kind": "vendor",
+          "sha256": "0fa75d6c5244b2cb2b98369a820d0def8e9a53394791c6579d73c227fdead8f5",
+          "quote": "Occlira is not legal advice."
+        },
+        {
+          "url": "https://occlira.com/",
+          "kind": "vendor",
+          "sha256": "0fa75d6c5244b2cb2b98369a820d0def8e9a53394791c6579d73c227fdead8f5",
+          "quote": "MCP connector: Claude and ChatGPT work on your matters as usual"
+        },
+        {
+          "url": "https://occlira.com/data-practices/",
+          "kind": "vendor",
+          "sha256": "1fcb7f5a3ebb2131b8c75c7e5f8be8037649cfbb06f41202dc3966561f2b7ff5",
+          "quote": "The originals — and the personal data inside them — never leave your computer."
+        },
+        {
+          "url": "https://occlira.com/terms/",
+          "kind": "vendor",
+          "sha256": "183d22a0bd5a74b413c7b2aa5ab4cd62656116a80e6b67fe82497d8b3bad78be",
+          "quote": "These terms are governed by the laws of the Republic of Cyprus"
+        }
+      ],
+      "listing_sha256": "3cb74eb9f07ca542a5d0d9d4baa609a2c3b607edd3271b71d1b14f0c82d92096",
+      "claims": {
+        "slug": "occlira",
+        "name": "Occlira",
+        "tagline": "Desktop app that anonymizes client files locally and gives Claude or ChatGPT placeholder copies",
+        "description": "Occlira is desktop software for Windows 10 and 11 and macOS on Apple Silicon that finds personal data in documents and replaces it with placeholders on your own computer before AI tools see it. Its site names lawyers among its users and says it is not legal advice. Its MCP connector lets Claude Desktop or the ChatGPT desktop app read a matter's reviewed copies with placeholders, works while Occlira is open, and can be turned off per matter. The vendor says originals and the personal data inside them never leave your computer, and warns that automated detection is not perfect, so findings should be reviewed. Its terms name Grigorii Moskalev as licensor, under the laws of the Republic of Cyprus, with Polar as merchant of record. A one-computer licence is a one-time purchase after a 14-day trial. We did not test the app or its detection accuracy.",
+        "category": "document_processing",
+        "external_url": "https://occlira.com/",
+        "mcp_repo_url": null,
+        "mcp_install_command": null,
+        "pricing_model": "paid",
+        "pricing_details": "One computer: EUR 149 one-time, after a 14-day free trial. The vendor also sells team keys for 3, 5 or 10 computers.",
+        "tags": [
+          "anonymization",
+          "redaction",
+          "privacy",
+          "desktop",
+          "mcp",
+          "claude",
+          "chatgpt"
+        ],
+        "creator_name": "Grigorii Moskalev",
+        "creator_url": "https://occlira.com/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's terms and privacy policy name Grigorii Moskalev as licensor and data controller and give no company name or registration number, so on 2026-12-23 there was no company to look up in a register."
+      },
+      "realness_ack": "Owner's decision, in his words: \"Publish Occlira now\" (Giani Brussich, 2026-12-23). It accepts the domain-age exception: occlira.com was registered on 2026-07-08, which is under the 180-day mark until early January 2027."
+    },
+    {
       "slug": "open-legal-compliance-mcp",
       "decision": "approved",
       "reviewed_at": "2026-11-17",
