@@ -7,6 +7,9 @@ import { pilotSourceKey } from '@/lib/pilot-store'
 import { checkSubmissionRate } from '@/lib/submit-rate-limit-shared'
 // Claude Sonnet 5.5, 2026-12-05: hidden trap field. People never see it, so only a bot fills it.
 import { HONEYPOT_FIELD } from '@/lib/submit-honeypot'
+// Claude Opus 5.5, 2026-12-12: bot spam filter. Spam is kept as 'rejected' with the reasons in notes, never deleted.
+import { classifySubmission, spamNote } from '@/lib/submit-spam'
+import { checkFillToken, FILL_TOKEN_FIELD } from '@/lib/submit-fill-token'
 import { z } from 'zod'
 
 /**
@@ -79,6 +82,8 @@ export async function submitListing(
     return { success: true, error: null }
   }
 
+  // Claude Opus 5.5, 2026-12-12: read the timing token before the schema strips unknown fields.
+  const fill = checkFillToken(formData.get(FILL_TOKEN_FIELD))
   const raw = Object.fromEntries(formData.entries())
   const parsed = submissionSchema.safeParse(raw)
   if (!parsed.success) {
@@ -103,10 +108,17 @@ export async function submitListing(
     return { success: false, error: 'Service unavailable. Please try again later.' }
   }
 
+  // Claude Opus 5.5, 2026-12-12: spam is saved as 'rejected' so the owner's pending-queue alert stays quiet, and the
+  // sender gets the same success screen as everyone else, so a bot learns nothing about what tripped it.
+  // Suspect stays 'pending' with a note, so a person still reviews it.
+  const check = classifySubmission({ ...listingData, submitter_email }, fill)
+  const note = spamNote(check)
   const { error } = await supabase.from('submissions').insert({
     listing_data: listingData,
     submitter_email,
     submitter_name: creator_name,
+    ...(check.verdict === 'spam' ? { status: 'rejected' as const } : {}),
+    ...(note ? { notes: note } : {}),
   })
 
   if (error) {
