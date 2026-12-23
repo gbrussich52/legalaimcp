@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { AssessmentBooking } from '../components/AssessmentBooking'
 import { withSocial } from '@/lib/seo-meta'
+import { ServiceJsonLd } from '../components/JsonLd'
 
 const baseMetadata: Metadata = {
   title: 'Law Firm AI Workflow Assessment',
@@ -11,6 +12,8 @@ const baseMetadata: Metadata = {
 
 export default function AssessmentPage() {
   return <main className="max-w-4xl mx-auto px-6 py-16">
+    {/* Claude Sonnet 5.5, 2026-12-23: Service schema from this page's own title and description (SEO audit). */}
+    <ServiceJsonLd name="Law Firm AI Workflow Assessment" description={baseMetadata.description as string} path="/workflow-assessment" serviceType="Workflow assessment" />
     <p className="text-xs font-semibold text-gold-text">For solo and small law firms · Delivered by NYClaw</p>
     <h1 className="font-display text-4xl sm:text-5xl font-bold text-navy mt-4">One workflow. A clear plan before you buy more software.</h1>
     <p className="text-xl text-charcoal/75 leading-relaxed mt-6">You have tools. You still spend time chasing documents, following up on inquiries, or preparing invoices. A workflow assessment identifies what you can improve with your current setup and what would need an integration.</p>

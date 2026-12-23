@@ -133,6 +133,37 @@ export function FAQJsonLd({ faqs }: { faqs: readonly { q: string; a: string }[] 
   )
 }
 
+// Claude Sonnet 5.5, 2026-12-23: today's SEO audit found /workflow-plan, /document-check and /workflow-assessment with only
+// WebSite and Organization schema. These two helpers add Service and CollectionPage. Service is used instead of
+// WebApplication on purpose: the note above ItemListJsonLd records that Google's software-app rich result demands a rating
+// the directory does not have and must not invent. Service has no rich result, so it cannot fail that check. No offers,
+// ratings or reviews are added. Every string comes from the page's own visible copy.
+export function ServiceJsonLd({ name, description, path, serviceType }: { name: string; description: string; path: string; serviceType: string }) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    description,
+    serviceType,
+    url: `${SITE_URL}${path}`,
+    areaServed: 'US',
+    provider: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+  }
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }} />
+}
+
+export function CollectionPageJsonLd({ name, description, path }: { name: string; description: string; path: string }) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+  }
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }} />
+}
+
 /** BreadcrumbList schema — pairs with the visible breadcrumb on category pages. */
 export function BreadcrumbJsonLd({
   items,
