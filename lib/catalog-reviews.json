@@ -64,6 +64,75 @@
       }
     },
     {
+      "slug": "ai-lawyer",
+      "decision": "approved",
+      "reviewed_at": "2026-12-21",
+      "reviewer": "Claude primary-source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://ailawyer.pro/about",
+          "kind": "vendor",
+          "sha256": "c7b7dd396e63946156bb0d8c088c31031348be744432372f51491243a8123f2e",
+          "quote": "a software company registered in Poland"
+        },
+        {
+          "url": "https://ailawyer.pro/docs/use-ai-lawyer-in-claude-and-chatgpt",
+          "kind": "vendor",
+          "sha256": "27f71a10209c1e973703c42225aaa02d9860b025d2380629c4fc42035f44ca7b",
+          "quote": "https://mcp.ailawyer.pro/mcp"
+        },
+        {
+          "url": "https://ailawyer.pro/docs/use-ai-lawyer-in-claude-and-chatgpt",
+          "kind": "vendor",
+          "sha256": "27f71a10209c1e973703c42225aaa02d9860b025d2380629c4fc42035f44ca7b",
+          "quote": "Every other action needs the plan."
+        },
+        {
+          "url": "https://ailawyer.pro/docs/plans",
+          "kind": "vendor",
+          "sha256": "0fa797697870cfccb2f55903aada57c171777c5d631e3cc1ef0b49cdabc57e77",
+          "quote": "Prices are shown in the app before you subscribe."
+        }
+      ],
+      "listing_sha256": "4a8c5eecec4500d807aa3e1c8f45c83c0a5cf2ce385f93a55d67b492c093a76d",
+      "claims": {
+        "slug": "ai-lawyer",
+        "name": "AI Lawyer",
+        "tagline": "Legal AI assistant with a Claude and ChatGPT connector for cases, documents and agreements",
+        "description": "AI Lawyer is a legal AI assistant for consumers, lawyers, law firms and law students, made by AI Lawtech Sp. z o.o., a software company registered in Poland. Its site lists research, document summaries and translation, drafting templates and a chat assistant on the web, iOS and Android. The vendor's setup guide documents a remote MCP server at https://mcp.ailawyer.pro/mcp that you connect to Claude or ChatGPT with an AI Lawyer sign-in. Through it the assistant can ask questions, search and read stored documents, draft and export agreements, and manage cases and chats. It can also rename and delete cases and chats and delete documents in the connected account; the guide says deleting is a separate action and the assistant is told to ask you first. Every action except viewing your account, usage and billing needs an active Pro plan. The guide says answers are legal information and working drafts, not advice from a licensed lawyer. We did not test the connector or check any answer for accuracy.",
+        "category": "case_management",
+        "external_url": "https://ailawyer.pro/",
+        "mcp_repo_url": "https://mcp.ailawyer.pro/mcp",
+        "mcp_install_command": null,
+        "pricing_model": "freemium",
+        "pricing_details": "Free plan with a limited number of requests. Pro plan billed weekly, monthly or yearly; the connector needs Pro. The vendor says prices are shown in the app before you subscribe.",
+        "tags": [
+          "legal assistant",
+          "drafting",
+          "case management",
+          "mcp",
+          "claude",
+          "chatgpt",
+          "poland"
+        ],
+        "creator_name": "AI Lawtech Sp. z o.o.",
+        "creator_url": "https://ailawyer.pro/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "name": "AI LAWTECH SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+        "register": "National Court Register of Poland (KRS), no. 0001035269",
+        "url": "https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0001035269?rejestr=P&format=json",
+        "status": "Registered, no entry in the liquidation and insolvency section",
+        "checked_at": "2026-12-21",
+        "formed": "2023-05-10"
+      }
+    },
+    {
       "slug": "ai-workdeck",
       "decision": "approved",
       "reviewed_at": "2026-12-16",
@@ -3862,6 +3931,71 @@
         "status": "a new company charter, filing ID 2025-001795362 (the list does not show current standing)",
         "checked_at": "2026-11-23",
         "formed": "2025-10-20"
+      }
+    },
+    {
+      "slug": "skipcalls",
+      "decision": "approved",
+      "reviewed_at": "2026-12-21",
+      "reviewer": "Claude primary-source review, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": true,
+      "sources": [
+        {
+          "url": "https://skipcalls.com/about",
+          "kind": "vendor",
+          "sha256": "4724720b26f0904f774be11155dd2fa764ad48bf0a8e3f67e8cf99ead52e2ee7",
+          "quote": "CailTech Inc., a Delaware corporation"
+        },
+        {
+          "url": "https://skipcalls.com/best-ai-answering-service-for-law-firms",
+          "kind": "vendor",
+          "sha256": "7aef7cf3b1c550f67e9a576c65b779a3edebd8bd70c6c859eefbf798a6c6edea",
+          "quote": "You write the intake questions in plain words: practice area, what happened and when, the other party, any court date."
+        },
+        {
+          "url": "https://skipcalls.com/best-ai-answering-service-for-law-firms",
+          "kind": "vendor",
+          "sha256": "7aef7cf3b1c550f67e9a576c65b779a3edebd8bd70c6c859eefbf798a6c6edea",
+          "quote": "It does not give legal advice, say whether someone has a case, or accept a matter for the firm."
+        },
+        {
+          "url": "https://github.com/cail-io/skipcalls-agent-skills",
+          "kind": "vendor",
+          "sha256": "c359267aaa40bb3e306f670d10682a906199b0db65f3dddc4230cc5c468003f8",
+          "quote": "https://be.skipcalls.com/mcp"
+        }
+      ],
+      "listing_sha256": "c81f3490a7f32c295ef212babd54483c106a76fae504d335eb7c069857a10e98",
+      "claims": {
+        "slug": "skipcalls",
+        "name": "SkipCalls",
+        "tagline": "AI phone receptionist for small law firms: intake questions, consult booking, and an MCP server",
+        "description": "SkipCalls is an AI receptionist and 24/7 answering service for small businesses, made by CailTech Inc., a Delaware corporation based in California. Its law firm page says you write the intake questions yourself, you choose which calls go straight to an attorney, and consultations are booked onto Google, Outlook, Apple, Calendly or Cal.com calendars. The same page says it does not give legal advice or accept matters, does not search your conflict database, makes no promise about privilege or bar-rule compliance, and has no built-in Clio or MyCase connection. The vendor's agent skills repository lists a remote MCP server at https://be.skipcalls.com/mcp for setting up the receptionist, placing outbound AI calls and reading call details and transcripts. Plans run from $29.99 a month (Starter, with a 7-day trial) to $129 a month (Business), with a custom Enterprise plan. We did not test the receptionist or the MCP server.",
+        "category": "client_communication",
+        "external_url": "https://skipcalls.com/",
+        "mcp_repo_url": "https://github.com/cail-io/skipcalls-agent-skills",
+        "mcp_install_command": null,
+        "pricing_model": "paid",
+        "pricing_details": "Starter $29.99/month (7-day free trial on monthly billing), PRO $49.99/month, Business $129/month. Yearly billing costs less. Prices as shown on the pricing page.",
+        "tags": [
+          "receptionist",
+          "client intake",
+          "scheduling",
+          "phone",
+          "mcp",
+          "claude",
+          "chatgpt"
+        ],
+        "creator_name": "CailTech Inc.",
+        "creator_url": "https://skipcalls.com/about",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "The vendor's about page names CailTech Inc., a Delaware corporation founded February 26, 2025, based in California. On 2026-12-21 the Delaware register was not checked: it has no open search by link."
       }
     },
     {
