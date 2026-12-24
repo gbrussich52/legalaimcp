@@ -55,3 +55,11 @@ Final artifact checks caught indefinite build-cache reuse of an old catalog comm
 ## 2026-11-26 — A link field can hold something that is not a page
 
 Ahrefs reported six new external 4XX links. All six were listing "MCP Repository" values that are the MCP server endpoint itself (for example `https://api.venley.ai/mcp`), which answers a browser GET with an error. The listing page now prints an endpoint as text to copy and links only real pages (`lib/mcp-endpoint.ts`). Also removed SoftwareApplication JSON-LD from listing pages and /mcp: Google's software-app rich result requires a rating or review, the directory has none and must not invent any, so the markup failed validation on 69 pages. Lesson: structured data that can never validate is worse than none; check a type's required fields against the data you actually hold before emitting it. — Claude
+
+## 2026-12-14 — A pinned review date blocks an honest one
+
+Adding Gavel Exec to the contract review comparison changed the post's sources, but a guard pinned every post's `updatedDate` to 2026-10-27, so the page would have kept claiming its sources were last reviewed in October. The guard now sets that date as a floor. The new comparison test runs its checker against broken copies of the post (dropped profile link, price text, MCP claim, tracking link) so each check is shown to fail on the flaw it names. — Claude
+
+## 2026-12-15 — Verify vendor-sent pages directly and watch for intra-site tension
+
+When Gavel sent six public URLs for Gavel Exec (`/features/playbooks`, `/features/redline`, `/exec`, `/security`, `/exec-pricing`, `/features/contract-review`), reading all six live pages confirmed each feature claim and surfaced a tension between `/security` ("does not store any documents" for AI features) and `/exec` (files attached to a Project remain attached until deleted). Keeping prices out of the no-price-comparison article and limiting the data-handling line to what both pages agree on (no model training; zero-retention agreements with AI providers) avoids overstating retention while citing every public source. — Antigravity

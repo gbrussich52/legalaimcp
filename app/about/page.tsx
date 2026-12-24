@@ -79,7 +79,7 @@ export default function AboutPage() {
 
           {/* Claude Sonnet 5.5, 2026-11-23: link to the method page. */}
           <p>
-            Each listing has a block called Check this yourself, with what we looked at and how to repeat
+            Each listing has a block called How we checked this listing, with what we looked at and how to repeat
             each check without us. The method is on{' '}
             <Link href="/how-we-verify" className="text-gold-text font-semibold hover:underline">
               How we check listings

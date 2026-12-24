@@ -1,9 +1,10 @@
 import Link from 'next/link'
 import type { ListingDetailData } from '@/lib/types'
+import { formatAsOf } from '@/lib/pricing'
 import { CHECK_LABELS, METHOD_PATH, resultLabel, getVerificationSource, hostnameOf, httpsHref, publicChecks, textFragmentUrl, type VerificationSource } from '@/lib/verification'
 
 // Claude Sonnet 5.5, 2026-11-23: this card used to print only the review date and the source hostnames. It is now the
-// "Check this yourself" block: what the vendor says (quoted, with a link that scrolls to the quote), what we observed
+// verification block ("How we checked this listing" since 2026-12-16): what the vendor says (quoted, with a link that scrolls to the quote), what we observed
 // with a command to repeat each check, who is behind the product, and what we did not check. Why: a reader or an AI
 // agent that pulls a listing must see that LegalAIMCP is not the vendor and how to repeat each check without us.
 // Every value comes from lib/catalog-realness.json and lib/catalog-reviews.json. Stored text is untrusted: React
@@ -24,9 +25,18 @@ export function CheckThisYourself({ name, source }: { name: string; source: Veri
   const checks = publicChecks(record)
   const quotes = (review?.sources ?? []).filter((s) => s.show !== false && httpsHref(s.url) !== null && String(s.quote ?? '').trim() !== '')
   const operatorHref = operator && 'url' in operator ? httpsHref(operator.url) : null
+  // Claude Opus 5.5, 2026-12-16: the heading was "Check this yourself". Giani asked for a more professional name, so it
+  // now says what the block is, with the date of the newest check under it. It avoids "verified", a word the site
+  // keeps for what it has shown (see lib/how-we-verify.test.ts). The section keeps its old anchor id so
+  // links already shared to #check-this-yourself still land here.
+  const lastChecked = [record?.checked_at, review?.reviewed_at, operator && 'checked_at' in operator ? operator.checked_at : undefined]
+    .filter((d): d is string => typeof d === 'string' && formatAsOf(d) !== null)
+    .sort()
+    .at(-1)
   return (
-    <section id="check-this-yourself" className="scroll-mt-24 mb-10 rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6" aria-labelledby="check-yourself-heading">
-      <h2 id="check-yourself-heading" className="font-display text-2xl font-bold text-navy">Check this yourself</h2>
+    <section id="check-this-yourself" className="scroll-mt-24 mb-10 rounded-xl border border-slate-200 bg-slate-50 p-5 sm:p-6" aria-labelledby="how-we-checked-heading">
+      <h2 id="how-we-checked-heading" className="font-display text-2xl font-bold text-navy">How we checked this listing</h2>
+      {lastChecked && <p className="font-sans text-sm font-semibold text-charcoal/75 mt-1">Last checked <time dateTime={lastChecked}>{formatAsOf(lastChecked)}</time></p>}
       <p className="font-body text-charcoal/80 mt-3 leading-relaxed">LegalAIMCP is an independent directory. We do not make, sell or run {name}. Here is what we looked at, the date we looked, and how to repeat each check without us.</p>
 
       <div className="mt-6 space-y-7 font-body text-sm leading-relaxed">

@@ -12,12 +12,12 @@ const claims = (slug: string) => (reviews.reviews as { slug: string; claims: Rec
 const html = (name: string, source: ReturnType<typeof getVerificationSource>) => renderToStaticMarkup(createElement(CheckThisYourself, { name, source }))
 const text = (h: string) => h.replace(/<\/(p|li|h\d|div|code|section)>/g, ' ').replace(/<[^>]+>/g, '').replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ')
 
-describe('Check this yourself block', () => {
+describe('How we checked this listing block', () => {
   const cap = html('Captain.Legal', getVerificationSource({ slug: 'captainlegal', ...claims('captainlegal') }))
   const t = text(cap)
 
   it('opens with the exact lead and names the vendor', () => {
-    expect(t).toContain('Check this yourself')
+    expect(t).toContain('How we checked this listing')
     expect(t).toContain('LegalAIMCP is an independent directory. We do not make, sell or run Captain.Legal. Here is what we looked at, the date we looked, and how to repeat each check without us.')
   })
   it('quotes the vendor with a hostname link, a text fragment and the review date', () => {
@@ -87,7 +87,7 @@ describe('Check this yourself block', () => {
   })
   it('still renders for a listing with no realness record or review', () => {
     const none = text(html('Unlisted Tool', getVerificationSource({ slug: 'no-such-listing' })))
-    expect(none).toContain('Check this yourself')
+    expect(none).toContain('How we checked this listing')
     expect(none).toContain('We do not make, sell or run Unlisted Tool.')
     expect(none).toContain('Not checked yet.')
     expect(none).toContain('We have not yet looked this operator up in a company register.')

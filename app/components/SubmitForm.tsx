@@ -5,6 +5,7 @@ import { CheckCircle2 } from 'lucide-react'
 import Link from 'next/link'
 import { submitListing, SubmissionState } from '../submit/actions'
 import { HONEYPOT_FIELD } from '@/lib/submit-honeypot'
+import { FILL_TOKEN_FIELD } from '@/lib/submit-fill-token-field'
 import { CATEGORY_LABELS } from '@/lib/constants'
 
 // ── Step definitions ─────────────────────────────────────────────────────────
@@ -21,7 +22,8 @@ const labelCls = 'block text-sm font-sans font-medium text-navy mb-1.5'
 
 const initialState: SubmissionState = { success: false, error: null }
 
-export default function SubmitForm() {
+// Claude Opus 5.5, 2026-12-12: fillToken is the signed time the page was served (see lib/submit-fill-token.ts).
+export default function SubmitForm({ fillToken = '' }: { fillToken?: string }) {
   const [state, formAction, isPending] = useActionState(submitListing, initialState)
   const [step, setStep] = React.useState(1)
   const [fields, setFields] = React.useState({
@@ -121,6 +123,7 @@ export default function SubmitForm() {
     <form action={formAction}>
       {/* Hidden inputs so all field values are in FormData on submit */}
       {hiddenFields}
+      <input type="hidden" name={FILL_TOKEN_FIELD} value={fillToken} />
       {/* Claude Sonnet 5.5, 2026-12-05: trap field for bots. Off screen, skipped by keyboard and screen readers, never autofilled. */}
       <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
         <label>

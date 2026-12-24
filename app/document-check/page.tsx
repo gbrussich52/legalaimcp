@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import DocumentChecker from './checker'
 import { withSocial } from '@/lib/seo-meta'
+import { ServiceJsonLd } from '../components/JsonLd'
 
 const baseMetadata: Metadata = {
   title: 'Document Check Demo for Law Firms',
@@ -12,6 +13,8 @@ const baseMetadata: Metadata = {
 export default function DocumentCheckPage() {
   return (
     <main>
+      {/* Claude Sonnet 5.5, 2026-12-23: Service schema from this page's own title and description (SEO audit). */}
+      <ServiceJsonLd name="Document Check Demo for Law Firms" description={baseMetadata.description as string} path="/document-check" serviceType="Document metadata check demo" />
       <section className="bg-gradient-to-b from-navy to-navy-deep text-white py-20 px-6">
         <div className="max-w-5xl mx-auto">
           <p className="font-sans text-xs font-bold text-gold-display">Document workflow demo</p>

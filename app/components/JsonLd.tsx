@@ -133,6 +133,50 @@ export function FAQJsonLd({ faqs }: { faqs: readonly { q: string; a: string }[] 
   )
 }
 
+// Claude Sonnet 5.5, 2026-12-23: today's SEO audit found /workflow-plan, /document-check and /workflow-assessment with only
+// WebSite and Organization schema. These two helpers add Service and CollectionPage. Service is used instead of
+// WebApplication on purpose: the note above ItemListJsonLd records that Google's software-app rich result demands a rating
+// the directory does not have and must not invent. Service has no rich result, so it cannot fail that check. No offers,
+// ratings or reviews are added. Every string comes from the page's own visible copy.
+// Claude Opus 5.5, 2026-12-23: areaServed 'US' removed (no page states it). provider is now a parameter: the
+// assessment page says "Delivered by NYClaw", so its provider must be NYClaw, not LegalAIMCP.
+export function ServiceJsonLd({
+  name,
+  description,
+  path,
+  serviceType,
+  provider = { name: SITE_NAME, url: SITE_URL },
+}: {
+  name: string
+  description: string
+  path: string
+  serviceType: string
+  provider?: { name: string; url: string }
+}) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name,
+    description,
+    serviceType,
+    url: `${SITE_URL}${path}`,
+    provider: { '@type': 'Organization', name: provider.name, url: provider.url },
+  }
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }} />
+}
+
+export function CollectionPageJsonLd({ name, description, path }: { name: string; description: string; path: string }) {
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description,
+    url: `${SITE_URL}${path}`,
+    isPartOf: { '@type': 'WebSite', name: SITE_NAME, url: SITE_URL },
+  }
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: toJsonLd(schema) }} />
+}
+
 /** BreadcrumbList schema — pairs with the visible breadcrumb on category pages. */
 export function BreadcrumbJsonLd({
   items,
