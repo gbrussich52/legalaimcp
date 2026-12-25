@@ -1304,40 +1304,40 @@
         {
           "url": "https://www.directcase.ai/gb/en/terms/",
           "kind": "vendor",
-          "sha256": "7fdc619b9ae498fbd806847d7c14b61cd3fabf779800624f250c871c7ee92355",
+          "sha256": "0bdd341ee3e2463244bb906a4dc46bef4197a1c0d9d03699484a2d428d956e41",
           "quote": "DirectCase s.r.o., Company ID (IČO): 24337269, with its registered office at Zenklova 2530/23, 180 00 Praha, Czech Republic"
         },
         {
           "url": "https://www.directcase.ai/gb/en/home/",
           "kind": "vendor",
-          "sha256": "f866453c9855d66cba548cba55ff1b7d939b8a5416bfa793e95e6869de5b7073",
+          "sha256": "f998907c4264cdffb0467ccb59948458cbb58e6da3d468354fca76ba9ed650c3",
           "quote": "DirectCase is AI built for lawyers, trainee lawyers and in-house teams."
         },
         {
           "url": "https://www.directcase.ai/gb/en/docs/mcp/",
           "kind": "vendor",
-          "sha256": "648574f1e1bccd3c2f7b3628b33f8a1d6ed7c06ace3ce0413994800d715cee3c",
-          "quote": "DirectCase Legal Search is a remote Model Context Protocol (MCP) connector"
+          "sha256": "2227864ccb4c05dc4ef0ac8e8da9c697c795e754d330bbb60210a741ab4ffcbe",
+          "quote": "DirectCase MCP v2 ( mcp2 over be2 ) is a remote Model Context Protocol server connecting Claude, ChatGPT, and Microsoft Copilot Studio to European case law, citation polarity analysis, and date-accurate national and EU legislation"
         },
         {
           "url": "https://www.directcase.ai/gb/en/home/",
           "kind": "vendor",
-          "sha256": "f866453c9855d66cba548cba55ff1b7d939b8a5416bfa793e95e6869de5b7073",
+          "sha256": "f998907c4264cdffb0467ccb59948458cbb58e6da3d468354fca76ba9ed650c3",
           "quote": "All plans include 10 free trial queries."
         },
         {
           "url": "https://www.directcase.ai/gb/en/terms/",
           "kind": "vendor",
-          "sha256": "7fdc619b9ae498fbd806847d7c14b61cd3fabf779800624f250c871c7ee92355",
+          "sha256": "0bdd341ee3e2463244bb906a4dc46bef4197a1c0d9d03699484a2d428d956e41",
           "quote": "Free use of the Service without a paid subscription is limited to 10 requests per natural person in any period of three months."
         }
       ],
-      "listing_sha256": "5e1c279353abd594164520ec7d6537cbaf9747d898c7610b92e6cf518651e0fe",
+      "listing_sha256": "4339bc6fff626ff6f546d469b14cea0116477ddcfeca840f408d1da748479fd8",
       "claims": {
         "slug": "directcase-legal-search",
         "name": "DirectCase Legal Search",
         "tagline": "Legal research with linked citations to EU law, plus a hosted MCP connector with OAuth sign-in.",
-        "description": "DirectCase Legal Search is a legal research tool from DirectCase s.r.o. of Prague. It answers legal questions with citations that link to the original law or decision, and it covers EU law, including the Court of Justice of the EU and the European Court of Human Rights. It is built for lawyers, trainee lawyers and in-house teams. The vendor also runs a remote MCP connector at https://mcp.directcase.ai that signs in with OAuth 2.1, so an AI assistant can use the same sources. Country coverage and document counts differ between the vendor's own pages, so this listing gives neither; check your jurisdiction with the vendor first. New accounts get 10 free trial queries. We did not verify accuracy, whether every citation resolves, which countries are covered, MCP tool behavior after sign-in, or security claims.",
+        "description": "DirectCase Legal Search is a legal research tool from DirectCase s.r.o. of Prague. It answers legal questions with citations that link to the original law or decision, and it covers EU law, including the Court of Justice of the EU and the European Court of Human Rights. It is built for lawyers, trainee lawyers and in-house teams. The vendor also runs a remote MCP server at https://mcp.directcase.ai that signs in with OAuth 2.1, so an AI assistant can use the same sources. Country coverage and document counts differ between the vendor's own pages, so this listing gives neither; check your jurisdiction with the vendor first. New accounts get 10 free trial queries. We did not verify accuracy, whether every citation resolves, which countries are covered, MCP tool behavior after sign-in, or security claims.",
         "category": "legal_research",
         "external_url": "https://www.directcase.ai/gb/en/home/",
         "mcp_repo_url": null,
