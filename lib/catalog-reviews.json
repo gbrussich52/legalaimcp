@@ -5025,6 +5025,74 @@
       }
     },
     {
+      "slug": "virtis",
+      "decision": "approved",
+      "reviewed_at": "2026-12-25",
+      "reviewer": "LegalAIMCP intake auto-admit (admit.py), draft sonnet, second read gpt-oss:20b, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": false,
+      "sources": [
+        {
+          "url": "https://virtis.app/",
+          "kind": "vendor",
+          "sha256": "f560fd94d11d2a9bea7528d75f0d2d1be4f041849080fdacbb59666e28aee03f",
+          "quote": "Virtis busca en más de 3,3 millones de fallos argentinos y cada cita te lleva al pasaje resaltado en el fallo original."
+        },
+        {
+          "url": "https://virtis.app/terminos",
+          "kind": "vendor",
+          "sha256": "d39888c394dedf63a37c88ad499c479fb8f648244358f02e2dc8ba4bf14f33fe",
+          "quote": "El Servicio consiste en una herramienta de búsqueda e investigación jurisprudencial asistida por inteligencia artificial, diseñada para profesionales del derecho y estudiantes de la carrera de abogacía en la República Argentina."
+        },
+        {
+          "url": "https://virtis.app/privacidad",
+          "kind": "vendor",
+          "sha256": "53ad6073a7a612997dfab7d8460a49763f03595c8adf426be12c1dcd043421c2",
+          "quote": "El responsable del tratamiento de los datos personales es: Titular: Tobías Demeco"
+        },
+        {
+          "url": "https://virtis.app/pricing",
+          "kind": "vendor",
+          "sha256": "8ed99a8f0ef2b377248e6ef71ca7cc85dc85092ec974accaf60eda9edeb0ff24",
+          "quote": "Plan Gratuito: 10 consultas por mes."
+        },
+        {
+          "url": "https://virtis.app/pricing",
+          "kind": "vendor",
+          "sha256": "8ed99a8f0ef2b377248e6ef71ca7cc85dc85092ec974accaf60eda9edeb0ff24",
+          "quote": "Un pago anual de ARS 240.000"
+        }
+      ],
+      "listing_sha256": "37e6d5968f51fba4d6c628379f03c7a14757fd60ae2020f68fd7d69c7f3b6df5",
+      "claims": {
+        "slug": "virtis",
+        "name": "Virtis",
+        "tagline": "Search and research tool assisted by artificial intelligence, with more than 3.3 million Argentine rulings",
+        "description": "Virtis searches in more than 3.3 million Argentine rulings. Each citation takes you to the highlighted passage in the original ruling. The Service consists of a search and research tool assisted by artificial intelligence, designed for legal professionals and law students in the Argentine Republic. We did not test the product.",
+        "category": "legal_research",
+        "external_url": "https://virtis.app/",
+        "mcp_repo_url": null,
+        "mcp_install_command": null,
+        "pricing_model": "freemium",
+        "pricing_details": "Free Plan: 10 queries per month, and an annual payment of ARS 240,000.",
+        "tags": [
+          "argentina",
+          "case law",
+          "legal research",
+          "ai search"
+        ],
+        "creator_name": "Tobías Demeco",
+        "creator_url": "https://virtis.app/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "Automatic admission: the vendor page https://virtis.app/ names Tobías Demeco as operator. No company register was searched by this stage."
+      }
+    },
+    {
       "slug": "vlex-vincent",
       "decision": "approved",
       "reviewed_at": "2026-11-17",
