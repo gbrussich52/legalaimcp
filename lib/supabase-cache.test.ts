@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { fetchPublicCatalog, CATALOG_CACHE_REVISION } from './supabase'
+import { fetchPublicCatalog, createSchemaClient, CATALOG_CACHE_REVISION, CATALOG_FETCH_TIMEOUT_MS } from './supabase'
 
 describe('public catalog cache boundary', () => {
   afterEach(() => vi.unstubAllGlobals())
@@ -30,5 +30,59 @@ describe('public catalog cache boundary', () => {
     }
     await fetchPublicCatalog(new Request('https://example.test/submissions', { method: 'POST' }))
     expect(fetchMock.mock.lastCall![1]).toMatchObject({ cache: 'no-store', next: { revalidate: 0 } })
+  })
+})
+
+// Claude Fable 5.2, 2026-12-26: a stalled Supabase read must end inside the
+// MCP route's 30-second limit. Before the fix this read made 4 attempts and
+// took 47 seconds (10s timeout x 4, plus 1s + 2s + 4s waits in postgrest-js).
+describe('stalled catalog read', () => {
+  afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); vi.unstubAllGlobals() })
+
+  /** A fetch that never answers; it rejects only when its signal aborts, as Node's fetch does. */
+  function stallForever() {
+    return vi.fn((_input: unknown, init?: RequestInit) => new Promise<Response>((_resolve, reject) => {
+      init!.signal!.addEventListener('abort', () => reject(init!.signal!.reason))
+    }))
+  }
+  /** AbortSignal.timeout runs on a real clock; this copy runs on vitest's fake one and aborts with the same TimeoutError. */
+  function fakeTimeoutSignal() {
+    vi.spyOn(AbortSignal, 'timeout').mockImplementation((ms: number) => {
+      const controller = new AbortController()
+      setTimeout(() => controller.abort(new DOMException('The operation was aborted due to timeout', 'TimeoutError')), ms)
+      return controller.signal
+    })
+  }
+
+  it('fails once at the 10-second timeout and does not retry', async () => {
+    vi.useFakeTimers()
+    fakeTimeoutSignal()
+    const fetchMock = stallForever()
+    vi.stubGlobal('fetch', fetchMock)
+    const client = createSchemaClient('https://example.test', 'anon-test', { global: { fetch: fetchPublicCatalog } })
+    const started = Date.now()
+    let finished = 0
+    const settled = client.from('listings').select('id').then((result) => { finished = Date.now(); return result })
+    await vi.advanceTimersByTimeAsync(60_000)
+    const { data, error } = await settled
+    expect(data).toBeNull()
+    expect(error).toBeTruthy()
+    expect(fetchMock).toHaveBeenCalledTimes(1)
+    expect(finished - started).toBe(CATALOG_FETCH_TIMEOUT_MS)
+  })
+
+  it('still retries a read that fails fast with a network error', async () => {
+    vi.useFakeTimers()
+    const fetchMock = vi.fn()
+      .mockRejectedValueOnce(new TypeError('fetch failed'))
+      .mockResolvedValue(new Response('[{"id":1}]', { status: 200, headers: { 'content-type': 'application/json' } }))
+    vi.stubGlobal('fetch', fetchMock)
+    const client = createSchemaClient('https://example.test', 'anon-test', { global: { fetch: fetchPublicCatalog } })
+    const settled = client.from('listings').select('id').then((result) => result)
+    await vi.advanceTimersByTimeAsync(5_000)
+    const { data, error } = await settled
+    expect(error).toBeNull()
+    expect(data).toEqual([{ id: 1 }])
+    expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 })
