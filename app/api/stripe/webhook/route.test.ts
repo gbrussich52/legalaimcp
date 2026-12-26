@@ -286,3 +286,78 @@ it('a status write that fails twice logs the slug so the alert can still be matc
   expect((await POST(request())).status).toBe(200)
   expect(vi.mocked(console.error).mock.calls.map(c=>String(c[0]))).toContain('NO_PLACEMENT_STATUS_NOT_SAVED session=cs_original slug=listing-slug')
 })
+
+// Claude Opus, 2026-12-25: the Stripe account is shared with other products, so this endpoint also gets their paid
+// Checkout sessions. Prod logged PAID_NO_PLACEMENT ... reason=missing_listing_id slug=unknown twice in December 2026,
+// each time in the minute another product took a payment. Fixtures below are made up. A session with
+// no LegalAIMCP mark is someone else's: one quiet line, no alarm, no database. A LegalAIMCP session missing its listing
+// id still raises the alarm.
+const quietLines=()=>vi.mocked(console.info).mock.calls.map(c=>String(c[0])).filter(m=>m.startsWith('FOREIGN_CHECKOUT_SESSION'))
+it('another product\'s session (its own metadata keys, its own success url) is ignored quietly',async()=>{
+  session={id:'cs_live_otherproduct',payment_status:'paid',metadata:{record:'0000000000',label:'1 Example Street'},success_url:'https://other-product.example/report/0000000000?session_id={CHECKOUT_SESSION_ID}',amount_total:4900,currency:'usd'}
+  expect((await POST(request())).status).toBe(200)
+  expect(noPlacementLines()).toEqual([])
+  expect(quietLines()).toEqual(['FOREIGN_CHECKOUT_SESSION session=cs_live_otherproduct ignored: not a LegalAIMCP checkout'])
+  expect(vi.mocked(getAdminClient)).not.toHaveBeenCalled()
+  expect(payments.size).toBe(0);expect(updateCount).toBe(0)
+})
+it('a payment-link session with no metadata and no success url is ignored quietly',async()=>{
+  session={id:'cs_live_paymentlink',payment_status:'paid',metadata:{},success_url:null,payment_link:'plink_fixture',amount_total:5000,currency:'usd'}
+  expect((await POST(request())).status).toBe(200)
+  expect(noPlacementLines()).toEqual([])
+  expect(quietLines()).toEqual(['FOREIGN_CHECKOUT_SESSION session=cs_live_paymentlink ignored: not a LegalAIMCP checkout'])
+  expect(vi.mocked(getAdminClient)).not.toHaveBeenCalled()
+})
+it('a LegalAIMCP session (product featured_30d, legalaimcp.com success url) missing its listing id still raises the alarm',async()=>{
+  session={id:'cs_live_ours',payment_status:'paid',metadata:{product:'featured_30d',amount_cents:'6900'},success_url:'https://legalaimcp.com/featured/success?session_id={CHECKOUT_SESSION_ID}&slug=x',amount_total:6900,currency:'usd'}
+  expect((await POST(request())).status).toBe(200)
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_live_ours listing=none reason=missing_listing_id slug=unknown'])
+  expect(quietLines()).toEqual([])
+})
+it('a session whose only LegalAIMCP mark is the legalaimcp.com success url still raises the alarm',async()=>{
+  session={id:'cs_live_ours2',payment_status:'paid',metadata:{},success_url:'https://legalaimcp.com/featured/success?session_id={CHECKOUT_SESSION_ID}',amount_total:6900,currency:'usd'}
+  expect((await POST(request())).status).toBe(200)
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_live_ours2 listing=none reason=missing_listing_id slug=unknown'])
+  expect(quietLines()).toEqual([])
+})
+
+// Claude Opus, 2026-12-25 (review round, outside-model attack): one case per mark alone, host variants, null metadata,
+// the async event, unpaid foreign, the $69 safety net and a non-string id. Amount 4900 keeps the safety net out of the
+// cases that test one mark.
+const OURS='https://legalaimcp.com/featured/success?session_id={CHECKOUT_SESSION_ID}'
+const bare=(over:Record<string,unknown>)=>({id:'cs_live_case',payment_status:'paid',metadata:{},success_url:null,amount_total:4900,currency:'usd',...over})
+const loud=()=>{expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_live_case listing=none reason=missing_listing_id slug=unknown']);expect(quietLines()).toEqual([])}
+const quiet=()=>{expect(noPlacementLines()).toEqual([]);expect(quietLines()).toEqual(['FOREIGN_CHECKOUT_SESSION session=cs_live_case ignored: not a LegalAIMCP checkout']);expect(vi.mocked(getAdminClient)).not.toHaveBeenCalled()}
+it('mark alone: listing_id only is ours and goes to placement',async()=>{
+  session=bare({metadata:{listing_id:'listing-one'}})
+  expect((await POST(request())).status).toBe(200)
+  expect(quietLines()).toEqual([]);expect(vi.mocked(getAdminClient)).toHaveBeenCalled()
+})
+it('mark alone: slug only is ours (loud)',async()=>{
+  session=bare({metadata:{slug:'acme'}})
+  expect((await POST(request())).status).toBe(200)
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=cs_live_case listing=none reason=missing_listing_id slug=acme']);expect(quietLines()).toEqual([])
+})
+it('mark alone: product featured_30d only is ours (loud)',async()=>{session=bare({metadata:{product:'featured_30d'}});expect((await POST(request())).status).toBe(200);loud()})
+it('mark alone: app legalaimcp only is ours (loud)',async()=>{session=bare({metadata:{app:'legalaimcp'}});expect((await POST(request())).status).toBe(200);loud()})
+it('mark alone: success_url only is ours (loud)',async()=>{session=bare({success_url:OURS});expect((await POST(request())).status).toBe(200);loud()})
+it('www host success_url is ours (loud)',async()=>{session=bare({success_url:'https://www.legalaimcp.com/featured/success?session_id=x'});expect((await POST(request())).status).toBe(200);loud()})
+it('uppercase host success_url is ours (loud)',async()=>{session=bare({success_url:'https://LegalAIMCP.com/featured/success'});expect((await POST(request())).status).toBe(200);loud()})
+it('bare origin success_url with no path is ours (loud)',async()=>{session=bare({success_url:'https://legalaimcp.com'});expect((await POST(request())).status).toBe(200);loud()})
+it('lookalike host legalaimcp.com.evil.com is foreign (quiet)',async()=>{session=bare({success_url:'https://legalaimcp.com.evil.com/x'});expect((await POST(request())).status).toBe(200);quiet()})
+it('unparseable success_url is foreign, not a 500',async()=>{session=bare({success_url:'not a url'});expect((await POST(request())).status).toBe(200);quiet()})
+it('metadata null is foreign (quiet)',async()=>{session=bare({metadata:null});expect((await POST(request())).status).toBe(200);quiet()})
+it('a foreign session on checkout.session.async_payment_succeeded is quiet',async()=>{eventType='checkout.session.async_payment_succeeded';session=bare({});expect((await POST(request())).status).toBe(200);quiet()})
+it('an unpaid foreign session logs the quiet line and touches no database',async()=>{session=bare({payment_status:'unpaid'});expect((await POST(request())).status).toBe(200);quiet();expect(vi.mocked(console.warn)).not.toHaveBeenCalled()})
+it('safety net: an unmarked paid session for exactly 6900 usd is treated as ours (loud)',async()=>{session=bare({amount_total:6900,currency:'usd'});expect((await POST(request())).status).toBe(200);loud()})
+it('safety net is usd only: 6900 eur unmarked stays foreign',async()=>{session=bare({amount_total:6900,currency:'eur'});expect((await POST(request())).status).toBe(200);quiet()})
+it('a non-string session id on a foreign session answers 200, not 500',async()=>{
+  session=bare({id:12345})
+  expect((await POST(request())).status).toBe(200)
+  expect(quietLines()).toEqual(['FOREIGN_CHECKOUT_SESSION session=12345 ignored: not a LegalAIMCP checkout'])
+})
+it('a non-string session id on our missing-listing path answers 200 and still alarms',async()=>{
+  session=bare({id:12345,metadata:{product:'featured_30d'}})
+  expect((await POST(request())).status).toBe(200)
+  expect(noPlacementLines()).toEqual(['PAID_NO_PLACEMENT session=12345 listing=none reason=missing_listing_id slug=unknown'])
+})

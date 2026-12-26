@@ -3,6 +3,8 @@ import type Stripe from 'stripe'
 import { getAdminClient } from '@/lib/supabase-admin'
 import { FEATURED_PRICE_CENTS, getStripe, isStripeConfigured } from '@/lib/stripe'
 import { FEATURED_DURATION_DAYS } from '@/lib/featured-pricing'
+// Claude Opus, 2026-12-25: SITE_URL tells this site's Checkout sessions from other products' on the shared account.
+import { SITE_URL } from '@/lib/constants'
 
 export const runtime = 'nodejs'
 
@@ -89,8 +91,8 @@ function plainSlug(value: unknown): string {
   return typeof value === 'string' && /^[a-z0-9-]{1,200}$/.test(value) ? value : 'unknown'
 }
 function alertPaidNoPlacement(sessionId: string, listingId: string, slug: unknown, reason: string) {
-  const id = (v: string) => v.replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200)
-  console.error(`PAID_NO_PLACEMENT session=${id(sessionId)} listing=${id(listingId)} reason=${reason} slug=${plainSlug(slug)}`)
+  // Claude Opus, 2026-12-25 (review round): logId coerces first, so a non-string id cannot throw here.
+  console.error(`PAID_NO_PLACEMENT session=${logId(sessionId)} listing=${logId(listingId)} reason=${reason} slug=${plainSlug(slug)}`)
 }
 
 async function markNoPlacement(db: ReturnType<typeof getAdminClient>, sessionId: string, slug: unknown) {
@@ -106,7 +108,43 @@ async function markNoPlacement(db: ReturnType<typeof getAdminClient>, sessionId:
   console.error(`NO_PLACEMENT_STATUS_NOT_SAVED session=${sessionId} slug=${plainSlug(slug)}`)
 }
 
+// Claude Opus, 2026-12-25: the Stripe account is shared with other products, and this endpoint receives their
+// checkout.session.completed events too. Before, every paid session without listing_id raised PAID_NO_PLACEMENT, so
+// another product's sale showed up as an unplaced LegalAIMCP payment (seen twice in December 2026). A session is
+// ours when it carries any mark app/api/stripe/checkout/route.ts has set on every session since 2026-09-04: metadata
+// listing_id, slug or product 'featured_30d', or a success_url on this site. Missing all of them means foreign.
+// Claude Opus, 2026-12-25 (review round): success_url is compared by parsed, lowercased hostname (apex or www), so
+// a www or uppercase host or a bare origin still counts as ours and a lookalike such as legalaimcp.com.evil.com does
+// not. metadata.app 'legalaimcp' is the explicit mark checkout sets from now on. Safety net: an unmarked paid session
+// for exactly the Featured price in usd is treated as ours, so a session of ours that lost every mark alarms loudly
+// rather than being dropped quietly. No other product on the account charges 6900 usd in code (checked 2026-12-25).
+const SITE_HOST = new URL(SITE_URL).hostname.toLowerCase()
+function isOurHost(url: unknown): boolean {
+  if (typeof url !== 'string') return false
+  try {
+    const host = new URL(url).hostname.toLowerCase()
+    return host === SITE_HOST || host === `www.${SITE_HOST}`
+  } catch {
+    return false
+  }
+}
+function isLegalAimcpSession(session: Stripe.Checkout.Session): boolean {
+  const m = session.metadata ?? {}
+  if (m.app === 'legalaimcp' || m.listing_id || m.slug || m.product === 'featured_30d') return true
+  if (isOurHost(session.success_url)) return true
+  return session.amount_total === FEATURED_PRICE_CENTS && (session.currency ?? '').toLowerCase() === 'usd'
+}
+// Claude Opus, 2026-12-25 (review round): a non-string id must not throw inside the handler (that became a 500 and
+// Stripe retries); coerce before cleaning it for a log line.
+function logId(v: unknown): string {
+  return String(v ?? '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 200)
+}
+
 async function applyFeaturedPurchase(session: Stripe.Checkout.Session) {
+  if (!isLegalAimcpSession(session)) {
+    console.info(`FOREIGN_CHECKOUT_SESSION session=${logId(session.id)} ignored: not a LegalAIMCP checkout`)
+    return
+  }
   if (session.payment_status !== 'paid') {
     console.warn('[stripe/webhook] session not paid, not granting featured', session.id, session.payment_status)
     return

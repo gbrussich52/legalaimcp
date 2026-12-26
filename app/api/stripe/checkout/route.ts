@@ -151,7 +151,10 @@ export async function POST(req: Request) {
           message: `One-time ${priceDisplay} payment for ${FEATURED_DURATION_DAYS} days. No auto-renewal. Sponsored placement activates within ~5 minutes, with a Stripe PDF invoice emailed automatically.`,
         },
       },
+      // Claude Opus, 2026-12-25: `app` is the explicit namespace the webhook reads to tell this site's sessions from
+      // other products' on the shared Stripe account. The older keys stay, so sessions from before still count.
       metadata: {
+        app: 'legalaimcp',
         listing_id: listing.id,
         slug: listing.slug,
         product: 'featured_30d',
@@ -160,6 +163,7 @@ export async function POST(req: Request) {
       // Keep amount visible in session for webhook audit even if Price changes later.
       payment_intent_data: {
         metadata: {
+          app: 'legalaimcp',
           listing_id: listing.id,
           slug: listing.slug,
           product: 'featured_30d',
