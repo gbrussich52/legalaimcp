@@ -34,7 +34,8 @@ export const SUPABASE_SCHEMA = 'legalaimcp'
 // Claude Fable 5.2, 2026-12-21: bumped from '2026-12-17-intake-1' so the AI Lawyer and SkipCalls listings (docs/changes/2026-12-21-intake.md) are not hidden by a cached catalog read.
 // Claude Fable 5.2, 2026-12-23: bumped for the Occlira listing (owner's domain-age exception), so cached catalog pages rebuild.
 // Claude Opus 5.5, 2026-12-25: bumped by the intake admit stage so cached catalog reads refresh after the new listing row.
-export const CATALOG_CACHE_REVISION = '2026-12-25-admit-sub-c17ce58c'
+// Claude Opus 5.6, 2026-12-26: bumped again; the Virtis pricing text was corrected after the vendor wrote in.
+export const CATALOG_CACHE_REVISION = '2026-12-26-virtis-pricing'
 
 export function createSchemaClient(
   url: string,
