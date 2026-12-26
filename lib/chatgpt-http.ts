@@ -43,6 +43,12 @@ function validateJsonEnvelope(body: Uint8Array): string | null {
 /** Bound actual bytes before mcp-handler parses JSON; Content-Length is only an early hint. */
 export async function boundedMcpRequest(request: Request): Promise<Request | Response> {
   if (!trustedMcpOrigin(request)) return new Response('Origin not allowed', { status: 403 })
+  // Claude Opus, 2026-12-25: Next.js serves HEAD with the GET export, and mcp-handler 1.1.0 answers GET, DELETE
+  // and POST but writes nothing for HEAD, so every HEAD hung until the 30s Vercel timeout (504). Answer it here,
+  // where the request enters: same 405 a GET gets, the Allow header 405 requires, and no body.
+  if (request.method === 'HEAD') {
+    return new Response(null, { status: 405, headers: { allow: 'POST', 'content-type': 'application/json' } })
+  }
   if (request.method !== 'POST') return request
   const size = request.headers.get('content-length')
   if (size !== null && (!/^\d+$/.test(size) || Number(size) > MCP_MAX_BYTES)) {

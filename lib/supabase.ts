@@ -54,10 +54,26 @@ export const fetchPublicCatalog: typeof fetch = (input, init) => {
   // Claude Opus, 2026-11-12: bound every catalog request. Runtime errors show
   // Supabase sockets closing with no reply ("other side closed") on /api/mcp;
   // a stalled read held the function open until the platform timeout.
+  const ownTimeout = !init?.signal
   const signal = init?.signal ?? AbortSignal.timeout(CATALOG_FETCH_TIMEOUT_MS)
   return fetch(input, method === 'GET' || method === 'HEAD'
     ? { ...init, signal, headers: Object.fromEntries(headers.entries()), cache: 'force-cache', next: { revalidate: 300 } }
     : { ...init, signal, cache: 'no-store', next: { revalidate: 0 } })
+    // Claude Fable 5.2, 2026-12-26: a timed-out read ends here. AbortSignal.timeout
+    // rejects with a TimeoutError, which postgrest-js (2.102.1 when written) retries
+    // 3 more times (1s, 2s, 4s waits), so one stalled read ran 47 seconds against the
+    // MCP route's 30-second limit. It never retries an AbortError, so our own timeout
+    // is re-thrown under that name. A fast network failure ("fetch failed") is not
+    // touched and still gets its retries. Not a hard cap: four slow failures that
+    // each end just under 10 seconds can still pass 30 seconds.
+    .catch((error: unknown) => {
+      if (ownTimeout && (error as { name?: string } | null)?.name === 'TimeoutError') {
+        const timedOut = new Error(`Supabase request timed out after ${CATALOG_FETCH_TIMEOUT_MS} ms`, { cause: error })
+        timedOut.name = 'AbortError'
+        throw timedOut
+      }
+      throw error
+    })
 }
 
 export type SchemaClient = ReturnType<typeof createSchemaClient>

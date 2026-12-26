@@ -125,3 +125,13 @@ it('rejects malformed or overlong customer_email with 400 and creates no session
   expect(tooLong.status).toBe(400)
   expect(create).not.toHaveBeenCalled()
 })
+
+// Claude Opus, 2026-12-25: the webhook tells this site's sessions from other products' on the shared Stripe account;
+// metadata.app is the explicit namespace for that, set next to the older keys.
+it('marks the session and the payment intent with metadata app legalaimcp, keeping the older keys', async () => {
+  row = { id: 'l1', slug: 'acme', name: 'Acme', status: 'published', featured: false, featured_until: null }
+  expect((await POST(req())).status).toBe(200)
+  const args = create.mock.calls[0][0]
+  expect(args.metadata).toMatchObject({ app: 'legalaimcp', listing_id: 'l1', slug: 'acme', product: 'featured_30d' })
+  expect(args.payment_intent_data.metadata).toMatchObject({ app: 'legalaimcp', listing_id: 'l1', slug: 'acme', product: 'featured_30d' })
+})
