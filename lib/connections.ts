@@ -264,6 +264,20 @@ export const SOFTWARE_CONNECTIONS: readonly SoftwareConnection[] = [
     ],
     faqsChecked: '2026-11-13',
   },
+  // Claude Opus 5.6, 2026-12-26: added after DirectCase wrote in that its MCP page has setup steps. Every line was read that day on
+  // the source page (Connect, Authentication, Supported clients, and the watch_court_hearing tool). Setup was not run.
+  {
+    slugs: ['directcase-legal-search'],
+    name: 'DirectCase Legal Search',
+    kind: 'official',
+    workflow: 'Search case law and read national and EU legislation through the DirectCase MCP server.',
+    requirements: 'A DirectCase account; you can create one at sign-in. DirectCase names Claude on the web, Claude Desktop, Claude Code and any MCP-compatible client as supported.',
+    permissions: 'You sign in with OAuth 2.1. The tools you get depend on your account’s country. For Czech accounts, one tool can add or remove email alerts for court hearings, so do not assume every tool is read-only.',
+    setup: 'In Claude, open Settings, then Connectors, then Add custom connector. Paste https://mcp.directcase.ai, sign in with a DirectCase account and approve access.',
+    source: 'https://www.directcase.ai/gb/en/docs/mcp/',
+    sourceLabel: 'DirectCase MCP setup documentation',
+    reviewed: '2026-12-26',
+  },
 ]
 
 export function getSoftwareConnection(slug: string): SoftwareConnection | undefined {
