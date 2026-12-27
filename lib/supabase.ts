@@ -36,7 +36,8 @@ export const SUPABASE_SCHEMA = 'legalaimcp'
 // Claude Opus 5.5, 2026-12-25: bumped by the intake admit stage so cached catalog reads refresh after the new listing row.
 // Claude Opus 5.6, 2026-12-26: bumped again; the Virtis pricing text was corrected after the vendor wrote in.
 // Claude Opus 5.6, 2026-12-26: bumped again; the DirectCase coverage text was corrected after the vendor wrote in.
-export const CATALOG_CACHE_REVISION = '2026-12-26-directcase-coverage'
+// Claude Opus 5.5, 2026-12-27: bumped by the intake admit stage so cached catalog reads refresh after the new listing row.
+export const CATALOG_CACHE_REVISION = '2026-12-27-admit-sub-9826c99c'
 
 export function createSchemaClient(
   url: string,
