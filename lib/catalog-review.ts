@@ -143,6 +143,9 @@ export async function readPrimarySource(url: URL, fetcher: typeof fetch = fetch)
   }
 }
 
+// Claude Fable 5.2, 2026-12-27: one named limit for how many sources a review may hold (was 5, written inline in the check below).
+export const MAX_REVIEW_SOURCES = 8
+
 /** Normal admission fails closed. This is editorial evidence, not a customer integration test. */
 export async function assertCatalogReview(listing: Candidate, {
   reviews = records.reviews as CatalogReview[], fetcher = fetch, now = new Date(), onSourceDrift, onSourceFailure,
@@ -160,7 +163,9 @@ export async function assertCatalogReview(listing: Candidate, {
   if (review.identity_confirmed !== true || review.capabilities_confirmed !== true || (claimsMcp && review.mcp_confirmed !== true)) {
     throw new Error('Publication blocked: product identity, every advertised capability and any MCP claim must be explicitly confirmed.')
   }
-  if (!review.sources?.length || review.sources.length > 5) throw new Error('Publication blocked: primary-source evidence is required (maximum five sources).')
+  // Claude Fable 5.2, 2026-12-27: the limit was a bare 5 here and the message said "maximum five sources". It is now MAX_REVIEW_SOURCES (8),
+  // so a listing can carry more proof quotes; scripts/catalog-admit.mjs and the tests read the same constant.
+  if (!review.sources?.length || review.sources.length > MAX_REVIEW_SOURCES) throw new Error('Publication blocked: primary-source evidence is required (maximum eight sources).')
   // Claude Sonnet 5.5, 2026-12-02: with onSourceFailure (the audit only) every source is checked and each failure is reported, then one error is
   // thrown. Without it (admission and publication) the first failing source throws at once, as before. Errors that are not source failures,
   // such as the audit's request budget, always stop the check.
