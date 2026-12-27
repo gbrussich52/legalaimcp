@@ -3076,35 +3076,35 @@
         {
           "url": "https://motyv.ai/mcp-dlya-yurystiv/",
           "kind": "vendor",
-          "sha256": "de201f7baf8eee2dc243791793a10990cdb0812bc602165c19ece9a1da500e9d",
+          "sha256": "d01a952ea64d59c446154891aa88d6cbb2d0cb96454c5b7dcf7ef48eb43f78c0",
           "quote": "Якщо ви вже працюєте з Claude, ChatGPT, Codex чи Cursor, підключіть до нього базу Motyv."
         },
         {
           "url": "https://motyv.ai/mcp-dlya-yurystiv/",
           "kind": "vendor",
-          "sha256": "de201f7baf8eee2dc243791793a10990cdb0812bc602165c19ece9a1da500e9d",
-          "quote": "14 днів безкоштовно · без картки · підключення за 3 хвилини"
+          "sha256": "d01a952ea64d59c446154891aa88d6cbb2d0cb96454c5b7dcf7ef48eb43f78c0",
+          "quote": "7 днів безкоштовно, без картки."
         },
         {
           "url": "https://mcp.motyv.ai/install.md",
           "kind": "vendor",
-          "sha256": "ae52c0dfbbb84a7f66a58ed065b145c7b1b1a07266f0224659b1e43547e2b78c",
+          "sha256": "1f47267d485243457d995b2f4b039e312d8e2b0ce7b7a1753b6f2544d1e6b49c",
           "quote": "адреса: https://mcp.motyv.ai/mcp"
         },
         {
           "url": "https://mcp.motyv.ai/install.md",
           "kind": "vendor",
-          "sha256": "ae52c0dfbbb84a7f66a58ed065b145c7b1b1a07266f0224659b1e43547e2b78c",
+          "sha256": "1f47267d485243457d995b2f4b039e312d8e2b0ce7b7a1753b6f2544d1e6b49c",
           "quote": "вхід: OAuth — клієнт сам відкриє браузер, людина входить у Motyv і натискає «Дозволити»."
         },
         {
           "url": "https://motyv.ai/oferta/",
           "kind": "vendor",
-          "sha256": "6e672a8a2292a2da98d3ffccab51871cd0d4db76e88cc10ec8a1eb328efbf101",
-          "quote": "Новий Користувач отримує безкоштовний доступ на 14 днів без введення даних картки"
+          "sha256": "c358a11504f9c49b626edd2f983e4948fdc61123d70ea926937c54b50bca4ed6",
+          "quote": "Новий Користувач отримує безкоштовний доступ на 7 днів (Користувачі, чий пробний період почався до 15 грудня 2026 року, — на 14 днів) без введення даних картки"
         }
       ],
-      "listing_sha256": "4a03832958ca2c929c017fbdea5257f2dbc096b5a95ade200529ff96bb2142ec",
+      "listing_sha256": "dc9547a4acb0ee3b97c0b41be1930efaf486ede3342c37e7aab02ccca3ef586c",
       "claims": {
         "slug": "motyv",
         "name": "Motyv",
@@ -3115,7 +3115,7 @@
         "mcp_repo_url": "https://mcp.motyv.ai/mcp",
         "mcp_install_command": null,
         "pricing_model": "paid",
-        "pricing_details": "The vendor offers a 14-day free trial without a card, then paid plans listed on its price page.",
+        "pricing_details": "The vendor offers a 7-day free trial without a card, then paid plans listed on its price page.",
         "tags": [
           "ukraine",
           "ukrainian law",
