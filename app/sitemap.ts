@@ -24,7 +24,7 @@ const MODIFIED = {
   home: '2026-11-12',
   // Claude Sonnet 5.5, 2026-12-05: privacy now names the checklist form; terms bumped again for the refund line.
   privacy: '2026-12-05',
-  terms: '2026-12-05',
+  terms: '2026-12-27',
   servers: '2026-11-12',
   mcp: '2026-10-19',
   submit: '2026-06-10',
