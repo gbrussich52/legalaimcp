@@ -122,10 +122,13 @@ describe('admission check', () => {
     expect(changed.ok).toBe(false)
   })
 
-  it('needs 1 to 5 sources with quotes of at least 15 normalized characters', async () => {
+  it('needs 1 to 8 sources with quotes of at least 15 normalized characters', async () => {
     expect(await reasonOf(plan({ admit: [{ ...baseAdmit(), sources: [] }] }), { fetchSources: false })).toContain('source')
-    const six = Array.from({ length: 6 }, () => ({ url: SRC_URL, kind: 'vendor', quote: QUOTE }))
-    expect(await reasonOf(plan({ admit: [{ ...baseAdmit(), sources: six }] }), { fetchSources: false })).toContain('source')
+    // Claude Fable 5.2, 2026-12-27: was six sources against a limit of 5; now nine against a limit of 8, and eight must pass the count rule.
+    const eight = Array.from({ length: 8 }, () => ({ url: SRC_URL, kind: 'vendor', quote: QUOTE }))
+    expect((await run(plan({ admit: [{ ...baseAdmit(), sources: eight }] }), { fetchSources: false })).ok).toBe(true)
+    const nine = Array.from({ length: 9 }, () => ({ url: SRC_URL, kind: 'vendor', quote: QUOTE }))
+    expect(await reasonOf(plan({ admit: [{ ...baseAdmit(), sources: nine }] }), { fetchSources: false })).toContain('source')
     expect(await reasonOf(plan({ admit: [{ ...baseAdmit(), sources: [{ url: SRC_URL, kind: 'vendor', quote: '  <b>short</b>   quote ' }] }] }), { fetchSources: false })).toContain('quote')
     expect(await reasonOf(plan({ admit: [{ ...baseAdmit(), sources: [{ url: SRC_URL, kind: 'directory', quote: QUOTE }] }] }), { fetchSources: false })).toContain('kind')
   })

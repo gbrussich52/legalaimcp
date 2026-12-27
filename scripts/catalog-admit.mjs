@@ -106,7 +106,9 @@ function submissionIds(raw, seen) {
 }
 
 function staticSources(raw, gate) {
-  if (!Array.isArray(raw) || raw.length < 1 || raw.length > 5) refuse('sources: 1 to 5 primary sources required')
+  // Claude Fable 5.2, 2026-12-27: was 1 to 5. The limit now comes from the gate (MAX_REVIEW_SOURCES in lib/catalog-review.ts); 8 is the fallback.
+  const max = gate.MAX_REVIEW_SOURCES ?? 8
+  if (!Array.isArray(raw) || raw.length < 1 || raw.length > max) refuse(`sources: 1 to ${max} primary sources required`)
   return raw.map((source, i) => {
     if (!source || !['vendor', 'maintainer'].includes(source.kind)) refuse(`sources[${i}].kind: must be vendor or maintainer`)
     try { gate.primarySourceUrl(source.url) } catch { refuse(`sources[${i}].url: not a valid public https source`) }

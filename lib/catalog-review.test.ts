@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { createHash } from 'node:crypto'
-import { assertCatalogReview, catalogFingerprint, sourceFingerprint, normalize } from './catalog-review'
+import { assertCatalogReview, catalogFingerprint, sourceFingerprint, normalize, MAX_REVIEW_SOURCES } from './catalog-review'
 
 const listing = { slug: 'real-tool', name: 'Real Tool MCP', tagline: 'Search published decisions.', description: 'Search published court decisions with the maintainer MCP server.', external_url: 'https://vendor.example/tool', mcp_repo_url: null, mcp_install_command: null }
 const source = '<main>Real Tool provides an MCP server to search published court decisions.</main>'
@@ -200,5 +200,18 @@ describe('normalize decodes HTML entities', () => {
   })
   it('ignores an entity that decodes to a tag, so decoded text is never re-read as markup', () => {
     expect(normalize('x &lt;script&gt;alert(1)&lt;/script&gt; y')).toBe('x <script>alert(1)</script> y')
+  })
+})
+
+// Claude Fable 5.2, 2026-12-27: the limit moved from five to eight sources. Eight pass the count rule; nine are refused with the new message.
+describe('source count limit', () => {
+  it('is eight', () => { expect(MAX_REVIEW_SOURCES).toBe(8) })
+  it('accepts a record with eight sources', async () => {
+    const review = approved(); review.sources = Array.from({ length: 8 }, () => ({ ...review.sources[0] }))
+    await expect(assertCatalogReview(listing, { reviews: [review], fetcher, now })).resolves.toBeUndefined()
+  })
+  it('refuses a record with nine sources and says maximum eight', async () => {
+    const review = approved(); review.sources = Array.from({ length: 9 }, () => ({ ...review.sources[0] }))
+    await expect(assertCatalogReview(listing, { reviews: [review], fetcher, now })).rejects.toThrow('maximum eight sources')
   })
 })
