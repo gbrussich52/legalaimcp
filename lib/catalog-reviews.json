@@ -1930,34 +1930,28 @@
         {
           "url": "https://gleanmark.com/llms.txt",
           "kind": "vendor",
-          "sha256": "8e7beb40563aaa1aeccda65fa88a511f53e14baf20a9eef221ed5c0a928e7af1",
+          "sha256": "8253908b40f6b4916b60306f747faf7f7645e0f8079bd62e7219338824ed594f",
           "quote": "Legal entity: TMZap Incorporated"
         },
         {
-          "url": "https://gleanmark.com/llms-full.txt",
+          "url": "https://gleanmark.com/llms.txt",
           "kind": "vendor",
-          "sha256": "77b126632c1f902a469728137b3da08dcd502a1b1b14b220080f05d7b37fd5a3",
-          "quote": "Built for IP attorneys, brand teams, and startup founders."
+          "sha256": "8253908b40f6b4916b60306f747faf7f7645e0f8079bd62e7219338824ed594f",
+          "quote": "Endpoint https://gleanmark.com/mcp"
         },
         {
           "url": "https://gleanmark.com/llms.txt",
           "kind": "vendor",
-          "sha256": "8e7beb40563aaa1aeccda65fa88a511f53e14baf20a9eef221ed5c0a928e7af1",
-          "quote": "Endpoint: https://gleanmark.com/mcp"
-        },
-        {
-          "url": "https://gleanmark.com/llms.txt",
-          "kind": "vendor",
-          "sha256": "8e7beb40563aaa1aeccda65fa88a511f53e14baf20a9eef221ed5c0a928e7af1",
+          "sha256": "8253908b40f6b4916b60306f747faf7f7645e0f8079bd62e7219338824ed594f",
           "quote": "Free ($0/mo): 10 searches a day (up to 15 a week), 3 monitored marks, basic alerts, 1 portfolio"
         }
       ],
-      "listing_sha256": "b0374b7f2380e0de013aed2ebee0bcdd6e09627fbe1ab8ee73da3a5e42d93328",
+      "listing_sha256": "05388fe950805783d5be0f42c077a1f510b4fc88f201ccb0a67bec443b557fed",
       "claims": {
         "slug": "gleanmark-trademark-search",
         "name": "GleanMark Trademark Search",
         "tagline": "Search USPTO trademark records from your AI assistant over MCP",
-        "description": "GleanMark is a trademark research and monitoring service for U.S. federal (USPTO) trademarks. It runs a remote MCP server at https://gleanmark.com/mcp using streamable HTTP. Public register research needs no account; knockout and similar-mark searches, portfolios and other workspace tools need a GleanMark sign-in. Tools include trademark search, lookup by serial number, sound-alike search, owner and attorney search, mark comparison and TTAB owner statistics. The vendor says it is built for IP attorneys, brand teams and startup founders. It covers U.S. federal marks only, not state, common-law or international marks. It is a research tool, not a filing service. Not verified by us: search accuracy, clearance analysis quality, data freshness, security claims, and account behavior.",
+        "description": "GleanMark is a trademark research and monitoring service for U.S. federal (USPTO) trademarks. Endpoint https://gleanmark.com/mcp using streamable HTTP. Public register research needs no account; knockout and similar-mark searches, portfolios and other workspace tools need a GleanMark sign-in. Tools include trademark search, lookup by serial number, sound-alike search, owner and attorney search, mark comparison and TTAB owner statistics. It covers U.S. federal marks only, not state, common-law or international marks. It is a research tool, not a filing service. Not verified by us: search accuracy, clearance analysis quality, data freshness, security claims, and account behavior.",
         "category": "legal_research",
         "external_url": "https://gleanmark.com/",
         "mcp_repo_url": "https://gleanmark.com/mcp",
@@ -2217,12 +2211,6 @@
           "quote": "An invalidity search with claim charts costs about $0.60 to $12 at the usual depths."
         },
         {
-          "url": "https://iptorch.com/pricing",
-          "kind": "vendor",
-          "sha256": "1ec974da887af8104b828a1d35184dd01d0276adcf34f4eb2205a991d86d310f",
-          "quote": "A prior-art search is free without an account."
-        },
-        {
           "url": "https://iptorch.com/contact",
           "kind": "vendor",
           "sha256": "aebe2456c0ec1885d7c38d3813a163b145f5f62be305ce92d557d5bbbd562a4c",
@@ -2233,14 +2221,20 @@
           "kind": "vendor",
           "sha256": "3cde7be68214269779c494fc2ee3339e79e5b35fa1333be3c6a2e1315f7480cd",
           "quote": "A registered attorney or agent makes the legal judgment, signs, and submits."
+        },
+        {
+          "url": "https://iptorch.com/llms.txt",
+          "kind": "vendor",
+          "sha256": "0c9da23504c16454af1fc38cd2a9bdfe3d414bada1716f727c9782cd86083a80",
+          "quote": "[Free MCP endpoint](https://iptorch.com/mcp/open): patent search over streamable HTTP, without a key or an account"
         }
       ],
-      "listing_sha256": "a8ce8a3d9a2f3038294fc938c2a399670352cee517d79be936ef89bc70becd05",
+      "listing_sha256": "d83314b3b26d7e8f0597b78fad9d900658e4e904f8c51d6bf9a77c041b954782",
       "claims": {
         "slug": "iptorch",
         "name": "IPtorch",
         "tagline": "Prior-art search and claim charts for mechanical patents",
-        "description": "IPtorch offers prior-art search and claim charts for mechanical patents. The prior-art search is free without an account. A registered attorney or agent makes the legal judgment, signs, and submits. We did not test the product.",
+        "description": "IPtorch offers prior-art search and claim charts for mechanical patents. The prior-art search is free without an account. A registered attorney or agent makes the legal judgment, signs, and submits. IPtorch has a free MCP endpoint at https://iptorch.com/mcp/open, with patent search over streamable HTTP, without a key or an account. We did not test the product.",
         "category": "legal_research",
         "external_url": "https://iptorch.com/",
         "mcp_repo_url": null,
@@ -3076,40 +3070,40 @@
         {
           "url": "https://motyv.ai/mcp-dlya-yurystiv/",
           "kind": "vendor",
-          "sha256": "de201f7baf8eee2dc243791793a10990cdb0812bc602165c19ece9a1da500e9d",
+          "sha256": "d01a952ea64d59c446154891aa88d6cbb2d0cb96454c5b7dcf7ef48eb43f78c0",
           "quote": "Якщо ви вже працюєте з Claude, ChatGPT, Codex чи Cursor, підключіть до нього базу Motyv."
         },
         {
           "url": "https://motyv.ai/mcp-dlya-yurystiv/",
           "kind": "vendor",
-          "sha256": "de201f7baf8eee2dc243791793a10990cdb0812bc602165c19ece9a1da500e9d",
-          "quote": "14 днів безкоштовно · без картки · підключення за 3 хвилини"
+          "sha256": "d01a952ea64d59c446154891aa88d6cbb2d0cb96454c5b7dcf7ef48eb43f78c0",
+          "quote": "7 днів безкоштовно · без картки · підключення за 3 хвилини"
         },
         {
           "url": "https://mcp.motyv.ai/install.md",
           "kind": "vendor",
-          "sha256": "ae52c0dfbbb84a7f66a58ed065b145c7b1b1a07266f0224659b1e43547e2b78c",
+          "sha256": "1f47267d485243457d995b2f4b039e312d8e2b0ce7b7a1753b6f2544d1e6b49c",
           "quote": "адреса: https://mcp.motyv.ai/mcp"
         },
         {
           "url": "https://mcp.motyv.ai/install.md",
           "kind": "vendor",
-          "sha256": "ae52c0dfbbb84a7f66a58ed065b145c7b1b1a07266f0224659b1e43547e2b78c",
+          "sha256": "1f47267d485243457d995b2f4b039e312d8e2b0ce7b7a1753b6f2544d1e6b49c",
           "quote": "вхід: OAuth — клієнт сам відкриє браузер, людина входить у Motyv і натискає «Дозволити»."
         },
         {
           "url": "https://motyv.ai/oferta/",
           "kind": "vendor",
-          "sha256": "6e672a8a2292a2da98d3ffccab51871cd0d4db76e88cc10ec8a1eb328efbf101",
-          "quote": "Новий Користувач отримує безкоштовний доступ на 14 днів без введення даних картки"
+          "sha256": "c358a11504f9c49b626edd2f983e4948fdc61123d70ea926937c54b50bca4ed6",
+          "quote": "Новий Користувач отримує безкоштовний доступ на 7 днів (Користувачі, чий пробний період почався до 15 грудня 2026 року, — на 14 днів) без введення даних картки"
         }
       ],
-      "listing_sha256": "4a03832958ca2c929c017fbdea5257f2dbc096b5a95ade200529ff96bb2142ec",
+      "listing_sha256": "f8cea4b6e8a654ce02d8353a3144db150a039991fb5776a3f9329c3dc634bc56",
       "claims": {
         "slug": "motyv",
         "name": "Motyv",
         "tagline": "MCP server for Ukrainian Supreme Court practice, court decisions and laws.",
-        "description": "Motyv is a Ukrainian court-practice research service. The vendor says its MCP server gives AI agents such as Claude, ChatGPT, Codex and Cursor access to Supreme Court and appeal court legal positions, full court decision texts, laws of Ukraine with their editions and registers, with case numbers and verbatim quotes in the answers. The remote server address is https://mcp.motyv.ai/mcp, with sign-in through the vendor's OAuth page and no API key. The vendor says new users get a 14-day free trial without a card, and the paid plans are on its price page. The pages are in Ukrainian. We did not test the server, and we did not check any answer for accuracy.",
+        "description": "Motyv is a Ukrainian court-practice research service. The vendor says its MCP server gives AI agents such as Claude, ChatGPT, Codex and Cursor access to Supreme Court and appeal court legal positions, full court decision texts, laws of Ukraine with their editions and registers, with case numbers and verbatim quotes in the answers. The remote server address is https://mcp.motyv.ai/mcp, with sign-in through the vendor's OAuth page and no API key. The vendor says new users get a 7‑day free trial without a card, and the paid plans are on its price page. The pages are in Ukrainian. We did not test the server, and we did not check any answer for accuracy.",
         "category": "legal_research",
         "external_url": "https://motyv.ai/mcp-dlya-yurystiv/",
         "mcp_repo_url": "https://mcp.motyv.ai/mcp",
@@ -5031,40 +5025,40 @@
         {
           "url": "https://venley.ai/nosotros",
           "kind": "vendor",
-          "sha256": "08504da7889df425ad7dd16e58f9d85fbbe46f6879f9431f07ffb2715ffbd68a",
+          "sha256": "2fb7908d68c8b717cb5769a6363a036aecc580e2e77282ac40aeb3cd6e3b9f65",
           "quote": "Venley es un producto de Venezolana de Tecnología Legal S.A., RIF J-50551555-1."
         },
         {
           "url": "https://venley.ai/producto/mcp",
           "kind": "vendor",
-          "sha256": "762e174d0e95c8b52716bdbcf40d5b24ecf9910ebeca17de754a3c6fa515269e",
-          "quote": "Conecte ChatGPT o Claude con Sentencias del TSJ y normas habilitadas para su cuenta, sus referencias de publicación y sus Colecciones."
+          "sha256": "cb4be67db8099972921f5aa6a51ced97619ca6de2410272ec4802946b9f6d597",
+          "quote": "Conecte ChatGPT, Claude o Grok y GrokBot con Sentencias del TSJ y normas habilitadas para su cuenta, sus referencias de publicación y sus Colecciones."
         },
         {
           "url": "https://venley.ai/ayuda/guias/conectar-claude",
           "kind": "vendor",
-          "sha256": "fda32ddaba0e71e09f94de15d28cced6409894916e535a439155d691a248386f",
-          "quote": "Use el nombre Venley y la URL https://api.venley.ai/mcp. Haga clic en Añadir."
+          "sha256": "b46329bd5048ff84c959357980866dc73e6998003e8a9f4e9be5fbd602eb7e82",
+          "quote": "Use el botón Copiar URL."
         },
         {
           "url": "https://venley.ai/precios",
           "kind": "vendor",
-          "sha256": "4b57bb4a6bdcbff1ba137ef0acb8e4cfa0b9093c67853e4bb781c08d5016cd25",
+          "sha256": "244fa20af92932a6bea7160fa6a7543c631b2af5a73b60426bebdcd3dcaac3f5",
           "quote": "Precios de Venley: Gratis, Básico $6,99 y Pro $24,99 + IVA"
         },
         {
           "url": "https://venley.ai/producto/mcp",
           "kind": "vendor",
-          "sha256": "762e174d0e95c8b52716bdbcf40d5b24ecf9910ebeca17de754a3c6fa515269e",
+          "sha256": "cb4be67db8099972921f5aa6a51ced97619ca6de2410272ec4802946b9f6d597",
           "quote": "Gratis incluye 10 lecturas por ciclo mensual, Básico 100 y Pro 500"
         }
       ],
-      "listing_sha256": "7d063fa355d65ebfb21eba063003a7f299d56a1694e220a2882f297c5725f86d",
+      "listing_sha256": "6c0e06039dbbb4a24ad1bde5cfdf919e233075330d7e5e0983ece30f59369e00",
       "claims": {
         "slug": "venley-mcp",
         "name": "Venley MCP",
         "tagline": "Connect ChatGPT or Claude to Venezuelan TSJ judgments and laws, with links back to the source document.",
-        "description": "Venley MCP connects ChatGPT or Claude to judgments of Venezuela's Supreme Court (TSJ), laws and other norms enabled for the user's account, publication references and the user's own Collections. It runs on the permissions of the user's Venley account, and answers link to the document so the user can check the cited passage in context. Venezolana de Tecnología Legal S.A. makes it for independent lawyers, law firms and legal departments that research Venezuelan law. Its pages are in Spanish. The vendor publishes the server URL and connector steps for ChatGPT and Claude. A free plan includes 10 MCP reads per month, and paid plans allow more. We did not verify answer accuracy, citation quality, account behavior or security claims.",
+        "description": "Venley MCP connects ChatGPT, Claude, Grok and GrokBot to judgments of Venezuela's Supreme Court (TSJ), laws and other norms enabled for the user's account, publication references and the user's own Collections. It runs on the permissions of the user's Venley account, and answers link to the document so the user can check the cited passage in context. Venezolana de Tecnología Legal S.A. makes it for independent lawyers, law firms and legal departments that research Venezuelan law. Its pages are in Spanish. The vendor publishes the server URL and connector steps for ChatGPT, Claude, Grok and GrokBot. A free plan includes 10 MCP reads per month, and paid plans allow more. We did not verify answer accuracy, citation quality, account behavior or security claims.",
         "category": "legal_research",
         "external_url": "https://venley.ai/producto/mcp",
         "mcp_repo_url": "https://api.venley.ai/mcp",
