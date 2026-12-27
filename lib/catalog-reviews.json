@@ -2196,6 +2196,74 @@
       }
     },
     {
+      "slug": "iptorch",
+      "decision": "approved",
+      "reviewed_at": "2026-12-27",
+      "reviewer": "LegalAIMCP intake auto-admit (admit.py), draft sonnet, second read gpt-oss:20b, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": false,
+      "sources": [
+        {
+          "url": "https://iptorch.com/",
+          "kind": "vendor",
+          "sha256": "0740700dea753433efb83204eeeb46bf963b101a508b9e848400626658cac60b",
+          "quote": "Prior-art search and claim charts for mechanical patents."
+        },
+        {
+          "url": "https://iptorch.com/pricing",
+          "kind": "vendor",
+          "sha256": "1ec974da887af8104b828a1d35184dd01d0276adcf34f4eb2205a991d86d310f",
+          "quote": "An invalidity search with claim charts costs about $0.60 to $12 at the usual depths."
+        },
+        {
+          "url": "https://iptorch.com/pricing",
+          "kind": "vendor",
+          "sha256": "1ec974da887af8104b828a1d35184dd01d0276adcf34f4eb2205a991d86d310f",
+          "quote": "A prior-art search is free without an account."
+        },
+        {
+          "url": "https://iptorch.com/contact",
+          "kind": "vendor",
+          "sha256": "aebe2456c0ec1885d7c38d3813a163b145f5f62be305ce92d557d5bbbd562a4c",
+          "quote": "IPtorch is operated by Nebula Innovations, LLC, 6000 S Eastern Ave, Suite 9E, Las Vegas, NV 89119."
+        },
+        {
+          "url": "https://iptorch.com/about",
+          "kind": "vendor",
+          "sha256": "3cde7be68214269779c494fc2ee3339e79e5b35fa1333be3c6a2e1315f7480cd",
+          "quote": "A registered attorney or agent makes the legal judgment, signs, and submits."
+        }
+      ],
+      "listing_sha256": "a8ce8a3d9a2f3038294fc938c2a399670352cee517d79be936ef89bc70becd05",
+      "claims": {
+        "slug": "iptorch",
+        "name": "IPtorch",
+        "tagline": "Prior-art search and claim charts for mechanical patents",
+        "description": "IPtorch offers prior-art search and claim charts for mechanical patents. The prior-art search is free without an account. A registered attorney or agent makes the legal judgment, signs, and submits. We did not test the product.",
+        "category": "legal_research",
+        "external_url": "https://iptorch.com/",
+        "mcp_repo_url": null,
+        "mcp_install_command": null,
+        "pricing_model": "freemium",
+        "pricing_details": "The prior-art search is free without an account, and an invalidity search with claim charts costs about $0.60 to $12 at the usual depths.",
+        "tags": [
+          "patents",
+          "prior art",
+          "claim charts",
+          "invalidity search"
+        ],
+        "creator_name": "Nebula Innovations, LLC",
+        "creator_url": "https://iptorch.com/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "Automatic admission: the vendor page https://iptorch.com/ names Nebula Innovations, LLC as operator. No company register was searched by this stage."
+      }
+    },
+    {
       "slug": "ironclad",
       "decision": "approved",
       "reviewed_at": "2026-11-17",
