@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
-import { Fraunces, Inter, DM_Sans } from 'next/font/google';
+// Claude Fable 5.2, 2026-12-27: fonts are now files in app/fonts (next/font/local). The old code used next/font/google, which
+// downloaded all three fonts from Google on every build, and a failed download ("An error occurred in next/font") killed the build.
+import localFont from 'next/font/local';
 import Link from 'next/link';
 import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
@@ -7,25 +9,27 @@ import { Footer } from './components/Footer';
 import { WebSiteJsonLd, OrganizationJsonLd } from './components/JsonLd';
 
 // --- Fonts ---
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
+// Same CSS variable names, display and weights (400 to 700 covers 400/500/600/700) as the Google config. Each file is the
+// fontsource variable latin subset (weight axis only), so one file serves every weight. Licenses sit beside the files.
+const fraunces = localFont({
+  src: [{ path: './fonts/fraunces-latin-wght-normal.woff2', weight: '400 700', style: 'normal' }],
   variable: '--font-fraunces',
   display: 'swap',
+  fallback: ['Georgia', 'serif'],
 });
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const inter = localFont({
+  src: [{ path: './fonts/inter-latin-wght-normal.woff2', weight: '400 700', style: 'normal' }],
   variable: '--font-inter',
   display: 'swap',
+  fallback: ['system-ui', 'sans-serif'],
 });
 
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
+const dmSans = localFont({
+  src: [{ path: './fonts/dm-sans-latin-wght-normal.woff2', weight: '400 700', style: 'normal' }],
   variable: '--font-dm-sans',
   display: 'swap',
+  fallback: ['system-ui', 'sans-serif'],
 });
 
 // --- Metadata ---
