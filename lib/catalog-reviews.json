@@ -5126,12 +5126,12 @@
           "quote": "Un pago anual de ARS 240.000"
         }
       ],
-      "listing_sha256": "7765f139054f69dcf055666bd1e06470b8ad52ea05d90da9306c75ce9acd5db4",
+      "listing_sha256": "a92c175afded614094f108961bb6bd4d4280e3c564caff2ad121b57bcb559df4",
       "claims": {
         "slug": "virtis",
         "name": "Virtis",
         "tagline": "Search and research tool assisted by artificial intelligence, with more than 3.3 million Argentine rulings",
-        "description": "Virtis searches in more than 3.3 million Argentine rulings and le entrega cada uno con su enlace, para que lo abras y lo verifiques. The Service consists of a search and research tool assisted by artificial intelligence, designed for legal professionals and law students in the Argentine Republic. We did not test the product.",
+        "description": "Virtis searches in more than 3.3 million Argentine rulings and gives you each one with its link, so you can open it and verify it. The Service consists of a search and research tool assisted by artificial intelligence, designed for legal professionals and law students in the Argentine Republic. We did not test the product.",
         "category": "legal_research",
         "external_url": "https://virtis.app/",
         "mcp_repo_url": null,
