@@ -4353,14 +4353,20 @@
         {
           "url": "https://www.specterlaw.ai/loesungen/kanzleien",
           "kind": "vendor",
-          "sha256": "9a2a0d37860d104281efeb91bbbc7c05d776b01751157e68d95369bdfce57da0",
+          "sha256": "f0a81983f055e3cd2e15592e4faf42ffe27ec62f90f51e5c291d92be0d936d88",
           "quote": "Specter hilft Ihrer Kanzlei, mehr Fälle konsistent und schneller zu bearbeiten"
         },
         {
           "url": "https://www.specterlaw.ai/specter-cite",
           "kind": "vendor",
-          "sha256": "6fbd0121816bebcdc06285a2dccc241f801619ddb61acd0744636a489e502663",
-          "quote": "Specter Cite ist ein MCP-Server für deutsches und europäisches Recht. Er verbindet KI-Assistenten wie Claude und ChatGPT mit den Rechtsquellen von Specter. Das Modell liest Gesetze und Gerichtsentscheidungen im geltenden Wortlaut und zitiert sie mit Quelle, statt aus dem Gedächtnis zu antworten. Was ist ein MCP-Server? Das Model Context Protocol (MCP) ist ein offener Standard, über den KI-Assistenten externe Werkzeuge und Datenquellen nutzen. Ein MCP-Server stellt diese Werkzeuge bereit. Specter Cite liefert darüber Werkzeuge für die Rechtsrecherche: Rechtsquellen durchsuchen, Vorschriften im Wortlaut lesen, Entscheidungen lesen und Fundstellen auflösen. Mit welchen KI-Assistenten funktioniert Specter Cite? Mit jedem KI-Assistenten, der das Model Context Protocol unterstützt, darunter Claude und ChatGPT. Die Verbindung wird einmal über die Server-Adresse https://cite.specterlaw.ai/mcp eingerichtet und mit dem Specter-Konto bestätigt."
+          "sha256": "ab79a1b63ea4aa05775e1ecf1f0bf0068597270a9ddafb00391de0b87dad6a0e",
+          "quote": "Specter Cite ist ein MCP-Server für deutsches und europäisches Recht. Er verbindet KI-Assistenten wie Claude und ChatGPT mit den Rechtsquellen von Specter. Das Modell liest Gesetze und Gerichtsentscheidungen im geltenden Wortlaut und zitiert sie mit Quelle, statt aus dem Gedächtnis zu antworten."
+        },
+        {
+          "url": "https://www.specterlaw.ai/specter-cite",
+          "kind": "vendor",
+          "sha256": "ab79a1b63ea4aa05775e1ecf1f0bf0068597270a9ddafb00391de0b87dad6a0e",
+          "quote": "Die Verbindung wird einmal über die Server-Adresse https://cite.specterlaw.ai/mcp eingerichtet und mit dem Specter-Konto bestätigt."
         },
         {
           "url": "https://www.specterlaw.ai/ueber-uns",
@@ -4371,7 +4377,7 @@
         {
           "url": "https://www.specterlaw.ai/pricing",
           "kind": "vendor",
-          "sha256": "f7bd7488be14ee2f4f069dd1ba32724725c5a461a2b3a653cebd8a210710facd",
+          "sha256": "365dff663752bd991ce3cc07986d08f03355f08b0bf036a0af8614c1569ae90c",
           "quote": "99,99 € / Nutzer / Monat"
         }
       ],
@@ -4735,35 +4741,60 @@
         {
           "url": "https://raw.githubusercontent.com/georgejeffers/uk-case-law-mcp-server/main/package.json",
           "kind": "maintainer",
-          "sha256": "02573c9c7c3df8dabe22ec8c3ff8e93e7098bc96847f14865512e4cec0e27826",
+          "sha256": "6d48ee49bbdc59802aefce77294e917af2bcf65fba77526960810cf7c49760ea",
           "quote": "\"author\": \"George Jefferson\",",
           "show": false
         },
         {
           "url": "https://raw.githubusercontent.com/georgejeffers/uk-case-law-mcp-server/main/README.md",
           "kind": "maintainer",
-          "sha256": "63fabd560379de7d6b77436d2201b2f1e215be4a02a7f627c230d057b42449d7",
-          "quote": "A [Model Context Protocol (MCP)](https://modelcontextprotocol.io) server that provides Claude with tools to search and retrieve UK case law from [The National Archives](https://caselaw.nationalarchives.gov.uk/)."
+          "sha256": "353975dc9be737ca659cf696876b257cc355aeac42c3ff15e4e9c1c8da72042b",
+          "quote": "A neutral citation such as `[2024] UKSC 1` or `[2023] EWHC 123 (Ch)`, or a path or URL from Find Case Law."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/georgejeffers/uk-case-law-mcp-server/main/README.md",
+          "kind": "maintainer",
+          "sha256": "353975dc9be737ca659cf696876b257cc355aeac42c3ff15e4e9c1c8da72042b",
+          "quote": "The judgments come from [Find Case Law](https://caselaw.nationalarchives.gov.uk/), the National Archives' official service. It covers courts and tribunals in England and Wales, the UK Supreme Court and the Privy Council. You don't need an account or an API key."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/georgejeffers/uk-case-law-mcp-server/main/README.md",
+          "kind": "maintainer",
+          "sha256": "353975dc9be737ca659cf696876b257cc355aeac42c3ff15e4e9c1c8da72042b",
+          "quote": "Each court starts in a different year."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/georgejeffers/uk-case-law-mcp-server/main/README.md",
+          "kind": "maintainer",
+          "sha256": "353975dc9be737ca659cf696876b257cc355aeac42c3ff15e4e9c1c8da72042b",
+          "quote": "You need [Node.js](https://nodejs.org) 22 or later, and git."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/georgejeffers/uk-case-law-mcp-server/main/README.md",
+          "kind": "maintainer",
+          "sha256": "353975dc9be737ca659cf696876b257cc355aeac42c3ff15e4e9c1c8da72042b",
+          "quote": "**This software** is under the [PolyForm Noncommercial License 1.0.0](LICENSE). You can use it for non-commercial purposes. Commercial use needs a separate licence from the author."
         },
         {
           "url": "https://raw.githubusercontent.com/georgejeffers/uk-case-law-mcp-server/main/src/server.ts",
           "kind": "maintainer",
-          "sha256": "d7039a47068a69f89d15c2a16c4a4c2bd96eaca64ee8978c8cb9473a51d65436",
-          "quote": "import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';"
+          "sha256": "671934f862ac6f57783b62782258415299c23197e342bc166a61a8d4a52c82bf",
+          "quote": "import { serveStdio } from '@modelcontextprotocol/server/stdio';"
         },
         {
           "url": "https://raw.githubusercontent.com/georgejeffers/uk-case-law-mcp-server/main/package.json",
           "kind": "maintainer",
-          "sha256": "02573c9c7c3df8dabe22ec8c3ff8e93e7098bc96847f14865512e4cec0e27826",
-          "quote": "Model Context Protocol (MCP) server for searching UK case law via The National Archives API"
+          "sha256": "6d48ee49bbdc59802aefce77294e917af2bcf65fba77526960810cf7c49760ea",
+          "quote": "MCP server for finding UK court judgments and tribunal decisions on the National Archives' Find Case Law service and reading them by numbered paragraph",
+          "show": false
         }
       ],
-      "listing_sha256": "faee8b2958ef1a26afe7a616d74b17eb1647f31e4398c891ddb3df0734ae304e",
+      "listing_sha256": "490b04f08789eaa4fbd79361bfcc0ff7f102938d2adddb53820c358e46fa1ed5",
       "claims": {
         "slug": "uk-case-law-mcp-server",
         "name": "UK Case Law MCP Server",
         "tagline": "MCP server that searches and retrieves UK case law from The National Archives Find Case Law API.",
-        "description": "An MCP server by an individual maintainer that gives an AI assistant two tools: search UK case law, and fetch the text of a judgment by neutral citation or document URI. It reads from The National Archives Find Case Law API, which the README says covers judgments from 2003 onward and needs no authentication. The README lists the UK Supreme Court, Court of Appeal, High Court divisions and several tribunals. It runs locally on Bun over stdio. The license is PolyForm Noncommercial 1.0.0, so use is limited to personal, educational and non-commercial purposes, and commercial use needs a separate license from the maintainer. The public history is one commit, titled New Repo Public, on 28 December 2025. The National Archives says its Open Justice Licence allows commercial use of judgments but does not permit computational analysis, and that programmatic searching in bulk across Find Case Law records needs a licence. Read its re-use page before using the server at scale. Not verified by us: accuracy or completeness of results, behavior of the National Archives API, whether the server runs as documented, and long-term maintenance.",
+        "description": "An MCP server by an individual maintainer that gives an AI assistant two tools: search UK case law, and fetch the text of a judgment by neutral citation or by a path or URL from Find Case Law. It reads from The National Archives Find Case Law API, which the README says needs no account or API key. The README says it covers courts and tribunals in England and Wales, the UK Supreme Court and the Privy Council, and that each court starts in a different year. It runs locally on Node.js 22 or later over stdio. The license is PolyForm Noncommercial 1.0.0, so use is limited to personal, educational and non-commercial purposes, and commercial use needs a separate license from the maintainer. The National Archives says its Open Justice Licence allows commercial use of judgments but does not permit computational analysis, and that programmatic searching in bulk across Find Case Law records needs a licence. Read its re-use page before using the server at scale. Not verified by us: accuracy or completeness of results, behavior of the National Archives API, whether the server runs as documented, and long-term maintenance.",
         "category": "legal_research",
         "external_url": "https://github.com/georgejeffers/uk-case-law-mcp-server",
         "mcp_repo_url": "https://github.com/georgejeffers/uk-case-law-mcp-server",
@@ -4807,13 +4838,13 @@
         {
           "url": "https://www.bouch.dev/products/uk-legal-mcp",
           "kind": "vendor",
-          "sha256": "b44c7baac78419842ada70ae3a9be0aa5b6e333bfdc57ee99eaecf5c4bfa85bf",
+          "sha256": "df9b93eda5eed189880ac10ffbd97183e43f0869102bc6c712244bd08a8ab94a",
           "quote": "Search UK legislation, court judgments, Hansard debates and HMRC guidance, with citations your agent can point back to."
         },
         {
           "url": "https://raw.githubusercontent.com/paulieb89/uk-legal-mcp/main/server.json",
           "kind": "maintainer",
-          "sha256": "b6b7efb5ab360ed019e33eb235154d0ed7d79f6fcd8d7b74eb1cd01b4517d496",
+          "sha256": "b4ba6329367bec2207afcc86404a8ce3ba978d9059c1c2112b3097e06a679dac",
           "quote": "\"url\": \"https://uk-legal-mcp.fly.dev/mcp\""
         },
         {
@@ -4825,8 +4856,8 @@
         {
           "url": "https://www.bouch.dev/products/uk-legal-mcp",
           "kind": "vendor",
-          "sha256": "b44c7baac78419842ada70ae3a9be0aa5b6e333bfdc57ee99eaecf5c4bfa85bf",
-          "quote": "claude mcp add --transport http uk-legal https://uk-legal-mcp.fly.dev/mcp"
+          "sha256": "df9b93eda5eed189880ac10ffbd97183e43f0869102bc6c712244bd08a8ab94a",
+          "quote": "claude mcp add --transport http --scope user uk-legal https://uk-legal-mcp.fly.dev/mcp"
         }
       ],
       "listing_sha256": "77848df0c15acc9c2154440b5f8a2dba222b2c628631d5b45a75ec20eaf41802",
@@ -4878,13 +4909,31 @@
         {
           "url": "https://raw.githubusercontent.com/davendra/uk-legal-skills/main/README.md",
           "kind": "maintainer",
-          "sha256": "05554cff67173f56a9dd71b856c5446a8a25ab403289bea2ffb49da7c1ad1d59",
-          "quote": "Each skill is grounded in a specific corner of England & Wales law, with the precise statute in the margin"
+          "sha256": "0cd027a6a4cd9f7d3a01ce953e73b857bbbbb0050c89384660e2a5070db84575",
+          "quote": "UK Legal Skills · 48 legal skills for your AI · England and Wales · Claude Code, ChatGPT and Codex"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/davendra/uk-legal-skills/main/README.md",
+          "kind": "maintainer",
+          "sha256": "0cd027a6a4cd9f7d3a01ce953e73b857bbbbb0050c89384660e2a5070db84575",
+          "quote": "Meet the 12 agents"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/davendra/uk-legal-skills/main/README.md",
+          "kind": "maintainer",
+          "sha256": "0cd027a6a4cd9f7d3a01ce953e73b857bbbbb0050c89384660e2a5070db84575",
+          "quote": "**For England and Wales only.** Treat outputs as working drafts for solicitor review. They are not legal advice."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/davendra/uk-legal-skills/main/README.md",
+          "kind": "maintainer",
+          "sha256": "0cd027a6a4cd9f7d3a01ce953e73b857bbbbb0050c89384660e2a5070db84575",
+          "quote": "For live research, configure the optional [UK legislation](mcp-servers/uk-legislation/) and [case law](mcp-servers/caselaw/) servers separately."
         },
         {
           "url": "https://raw.githubusercontent.com/davendra/uk-legal-skills/main/mcp-servers/uk-legislation/src/index.ts",
           "kind": "maintainer",
-          "sha256": "8ddfce4a99bb34aa87b5bdea92e2fab4161c40baed4a4dc745cff3445206662e",
+          "sha256": "4badd22e07cc1d2d76bccbd44fc21f54df5a556c092e0945c8539168f989d0ad",
           "quote": "import { McpServer } from \"@modelcontextprotocol/sdk/server/mcp.js\";"
         },
         {
@@ -4900,12 +4949,12 @@
           "quote": "Permission is hereby granted, free of charge, to any person obtaining a copy"
         }
       ],
-      "listing_sha256": "62cb2ed7cdd89857b93ebde1066f62bfb833a63707c4daff73f70ac915772408",
+      "listing_sha256": "f92be6f413f3332bbf0d8f67d0394c21994cb510f97c626cef751ca3686b2343",
       "claims": {
         "slug": "uk-legal-skills",
         "name": "UK Legal Skills",
         "tagline": "Claude Code skills and local MCP servers for England and Wales law",
-        "description": "UK Legal Skills is a set of Claude Code skills run as /legal commands. The README lists 38 skills and 12 agents for England and Wales legal work, such as contract triage and review. It includes two local MCP servers written in TypeScript, one for legislation and one for case law, that query public government sources and need no API key. It covers England and Wales only, and the README says it is not legal advice. The maintainer first published the repository on 8 June 2026 under the MIT licence and changed it to the Functional Source License (FSL-1.1-Apache-2.0) later the same day, as the commit history shows. The code is now source-available under the FSL, not open source, and cannot be repackaged as a competing hosted service. The public history is 16 commits over 8 and 9 June 2026. Not verified: output accuracy, price, the operator's location, and the separate hosted product.",
+        "description": "UK Legal Skills is a set of legal skills for Claude Code, ChatGPT and Codex. The README lists 48 skills and 12 agents for England and Wales legal work. It also includes two optional local MCP servers written in TypeScript, one for legislation and one for case law, that you set up separately for live research. It covers England and Wales only, and the README says it is not legal advice. The maintainer first published the repository on 8 June 2026 under the MIT licence and changed it to the Functional Source License (FSL-1.1-Apache-2.0) later the same day, as the commit history shows. The code is now source-available under the FSL, not open source, and cannot be repackaged as a competing hosted service. Not verified: output accuracy, price, the operator's location, and the separate hosted product.",
         "category": "legal_research",
         "external_url": "https://github.com/davendra/uk-legal-skills",
         "mcp_repo_url": "https://github.com/davendra/uk-legal-skills",
@@ -4993,46 +5042,64 @@
         {
           "url": "https://www.vaquill.ai/terms",
           "kind": "vendor",
-          "sha256": "56b59da47633b1bae8aceaa6aef5f4ce641c6fc0570f60459a965101f9ec511c",
+          "sha256": "a1eb7a76d550f6b691f3003e439f01283b851c4915f6474b59b747ce4c44e5cd",
           "quote": "an India-registered limited liability partnership that operates Vaquill AI"
-        },
-        {
-          "url": "https://www.vaquill.ai/about",
-          "kind": "vendor",
-          "sha256": "77d3b607a7467ca8df775849f3cc608edbb3df6d1f3b8711c5bc1fab44709add",
-          "quote": "6M+ sections across the US Code, the CFR and all 56 state and territory codes, reached through a REST API, an MCP server"
-        },
-        {
-          "url": "https://www.vaquill.ai/mcp",
-          "kind": "vendor",
-          "sha256": "27f0471fc8021652ea11d2959329ed2e9f8dfa58d0680ce49d11a8371154da4e",
-          "quote": "Search the US Code, the CFR, and 56 state and territory statute codes (6M+ sections) from Claude, ChatGPT, Gemini, Cursor, VS Code, and Windsurf."
         },
         {
           "url": "https://www.vaquill.ai/llms.txt",
           "kind": "vendor",
-          "sha256": "35dd8c33990c243418362e87c2560f0495f8e72c0c0582c7d44f112552f2df70",
+          "sha256": "1cce142bbce2ea3ca1928204af6c6b47796a3d17d70502c31e49bb556c5c6bd5",
+          "quote": "US case law, and every US statute, regulation, constitution, court rule, and executive order, through one REST API and MCP server. Case law is 20M+ case records and 20M+ opinions from 2,400+ federal, state, territorial, tribal and military courts. Statutes and regulations are 7M+ sections across all 56 US jurisdictions"
+        },
+        {
+          "url": "https://www.vaquill.ai/llms.txt",
+          "kind": "vendor",
+          "sha256": "1cce142bbce2ea3ca1928204af6c6b47796a3d17d70502c31e49bb556c5c6bd5",
           "quote": "Sold as a developer API, not as an end-user application."
+        },
+        {
+          "url": "https://www.vaquill.ai/llms.txt",
+          "kind": "vendor",
+          "sha256": "1cce142bbce2ea3ca1928204af6c6b47796a3d17d70502c31e49bb556c5c6bd5",
+          "quote": "the same corpus as native tools inside Claude, Claude Code, ChatGPT, Gemini, Grok, Perplexity, Codex, Cursor, VS Code, and Windsurf."
+        },
+        {
+          "url": "https://www.vaquill.ai/mcp",
+          "kind": "vendor",
+          "sha256": "bcb9ff771f9083bd6e34d7960734a0e4dc8ca354dd98e5bc7ac40a4f46bf5d12",
+          "quote": "Search statutes, regulations, constitutions, court rules and agency guidance, ranked by meaning or by a Boolean expression. resolve_citations Resolve up to 50 statute, regulation and case citations ('42 U.S.C. 1983', '410 U.S. 113') in one call. extract_citations Find and resolve every citation in a passage of text. The text is not stored. get_us_statute_section_text The text of one section, with tables and images where printed."
+        },
+        {
+          "url": "https://www.vaquill.ai/mcp",
+          "kind": "vendor",
+          "sha256": "bcb9ff771f9083bd6e34d7960734a0e4dc8ca354dd98e5bc7ac40a4f46bf5d12",
+          "quote": "https://mcp.vaquill.ai/mcp Prefer to run it locally? uvx vaquill-mcp"
         },
         {
           "url": "https://raw.githubusercontent.com/vaquill-AI/vaquill-mcp/main/README.md",
           "kind": "maintainer",
-          "sha256": "df829008415d06a38822bf73568c99658bacdb90f4691c887d7294ed6b6d09b3",
-          "quote": "new accounts get 1,000 free API credits, no card required"
+          "sha256": "4bfce98db7c2f050827b9fb2bcc9f6bfed5cafdae626b98d170146a48978e0e7",
+          "quote": "new accounts get 2,000 free API credits, no card required"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/vaquill-AI/vaquill-mcp/main/README.md",
+          "kind": "maintainer",
+          "sha256": "4bfce98db7c2f050827b9fb2bcc9f6bfed5cafdae626b98d170146a48978e0e7",
+          "quote": "publishes 35 tools, the hosted India server 40 and the regulatory server 7, counting `search` and `fetch`. Every one is read-only."
         }
       ],
-      "listing_sha256": "2eae3a972e4194de521d535df917abab7523f36d37a4e03974ef36fbb41f981a",
+      "listing_sha256": "5011020078a7f715471548076d2f119acacc38b0ed86d3c3e3c779a2de11909a",
       "claims": {
         "slug": "vaquill-ai",
         "name": "Vaquill AI",
         "tagline": "US statutes, regulations, court rules and case law as MCP tools and an API",
-        "description": "Vaquill AI is a data service for US primary law, sold to developers and companies, with an MCP server. Through MCP tools an AI client can search the US Code, the CFR and 56 state and territory statute codes (6M+ sections per the vendor), resolve Bluebook citations and read section text. The vendor's README says the US server also covers state and US constitutions, state court rules, the Federal Register, executive orders and agency guidance. It also lists US case law tools: search opinion text, resolve reporter citations, read a decision and follow the cases it cites. The vendor says it holds 20M+ case records and 20M+ opinions from 2,400+ courts. The README says the US server publishes 52 tools and every one is read-only. The vendor also publishes hosted MCP servers for Indian law, which this listing does not cover. The vendor lists Claude, ChatGPT, Gemini, Cursor, VS Code and Windsurf as supported clients. Install the local package with pip install vaquill-mcp, or add the hosted server at https://mcp.vaquill.ai/mcp. New accounts get 1,000 free API credits, no card required. The vendor says it is a developer API, not an end-user application. Its terms name Aralsura Solutions LLP, an India-registered partnership, as the operator. We did not test search accuracy, corpus completeness, credit billing, paid prices, or security claims.",
+        "description": "Vaquill AI is a data service for US primary law, sold to developers and companies, with an MCP server. Through MCP tools an AI client can search the US Code, the CFR and 56 state and territory statute codes (7M+ sections per the vendor), resolve statute, regulation and case citations and read section text. The vendor says its US corpus also covers constitutions, court rules, executive orders and agency guidance. It also lists US case law tools: search opinion text, resolve reporter citations, read a decision and follow the cases it cites. The vendor says it holds 20M+ case records and 20M+ opinions from 2,400+ courts. The README says the US server publishes 35 tools and every one is read-only. The vendor also publishes hosted MCP servers for Indian law, which this listing does not cover. The vendor lists Claude, ChatGPT, Gemini, Cursor, VS Code and Windsurf as supported clients. Run the local package with uvx vaquill-mcp, or add the hosted server at https://mcp.vaquill.ai/mcp. New accounts get 2,000 free API credits, no card required. The vendor says it is a developer API, not an end-user application. Its terms name Aralsura Solutions LLP, an India-registered partnership, as the operator. We did not test search accuracy, corpus completeness, credit billing, paid prices, or security claims.",
         "category": "legal_research",
         "external_url": "https://www.vaquill.ai/",
         "mcp_repo_url": "https://github.com/Vaquill-AI/vaquill-mcp",
         "mcp_install_command": null,
         "pricing_model": "freemium",
-        "pricing_details": "New accounts get 1,000 free API credits, no card required.",
+        "pricing_details": "New accounts get 2,000 free API credits, no card required.",
         "tags": [
           "statutes",
           "us-law",
