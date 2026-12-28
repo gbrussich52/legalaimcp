@@ -23,3 +23,8 @@ Prior behavior: the audit flagged ai-workdeck and taiwan-legal-rag; the vendor r
 ## Order of operations (owner)
 1. Read `guards_read.sql` (every guard 1). 2. Dry run `apply.rollback.sql`, then `apply.sql`, then `readback.sql` (ok = true). 3. Merge and deploy. 4. On failure after apply, run `rollback.sql`.
 The SQL pack is in scripts/loops/legalaimcp-listings/out/sql/legalaimcp-heal-2026-12-28-corrections/ in the main checkout, not in this branch.
+
+## Final pass (Claude Fable 5.2, 2026-12-28)
+
+- DirectCase: the listing says the law tools are live across 28 countries, not "28 EU member states". The vendor's page says 28 and its table includes the United Kingdom; the EU has 27 member states, so the listing does not repeat that label.
+- `lib/supabase.ts`: `CATALOG_CACHE_REVISION` stepped to `2026-12-28-fix-2`.

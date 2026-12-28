@@ -41,7 +41,8 @@ export const SUPABASE_SCHEMA = 'legalaimcp'
 // Claude Sonnet 5.5, 2026-12-27: bumped by heal.py so cached catalog reads refresh once the healed listing rows are applied.
 // Claude Fable 5.2, 2026-12-27: bumped so cached catalog reads refresh once the Virtis description is back in English.
 // Claude Fable 5.2, 2026-12-28: bumped so cached catalog reads refresh once the Jurisprudencias.ai pricing line is in English.
-export const CATALOG_CACHE_REVISION = '2026-12-28-fix-1'
+// Claude Fable 5.2, 2026-12-28: bumped so cached catalog reads refresh once the four corrected listings are applied.
+export const CATALOG_CACHE_REVISION = '2026-12-28-fix-2'
 
 export function createSchemaClient(
   url: string,
