@@ -278,6 +278,19 @@ export const SOFTWARE_CONNECTIONS: readonly SoftwareConnection[] = [
     sourceLabel: 'DirectCase MCP setup documentation',
     reviewed: '2026-12-26',
   },
+  // Claude Fable 5.2, 2026-12-27: Mitralex asked on 2026-12-08 for its setup guide to be named; each line is from the vendor's page. Before: the panel said no reviewed guide was attached.
+  {
+    slugs: ['mitralex'],
+    name: 'Mitralex',
+    kind: 'official',
+    workflow: 'Search Ukrainian legislation, court decisions, Supreme Court legal positions and tax consultations from Claude or ChatGPT through the Mitralex connector.',
+    requirements: 'A Mitralex plan: Basic, Full or the 7-day trial. The vendor says the connection is included in each. It says Claude works on any plan, including the free one, and ChatGPT needs a paid plan (Plus, Pro, Business, Enterprise or Edu).',
+    permissions: 'The vendor says the connection gives read-only access to Mitralex, that files you upload to Claude or ChatGPT stay in the assistant, and that Mitralex receives only the assistant’s search query. You sign in on the Mitralex site and can revoke access at any time.',
+    setup: 'In Claude, open Customize, then Connectors, click +, choose Add custom connector, enter the name Mitralex, paste https://mcp.mitralex.com/mcp, click Add, sign in to Mitralex and click Allow. The vendor’s page lists separate steps for ChatGPT.',
+    source: 'https://www.mitralex.com/en/mcp/',
+    sourceLabel: 'Mitralex connector setup instructions',
+    reviewed: '2026-12-27',
+  },
 ]
 
 export function getSoftwareConnection(slug: string): SoftwareConnection | undefined {
