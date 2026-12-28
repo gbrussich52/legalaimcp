@@ -12,34 +12,40 @@
         {
           "url": "https://www.abstria.com/pricing",
           "kind": "vendor",
-          "sha256": "eef2e1351ecd64328409de0987f19844429a1a3b4d0a86e83b42a6015a0a1cec",
+          "sha256": "16fee55a9538c3fdfa6514d0533a75de1e3cc519e20a5a66335f510165ed009e",
           "quote": "pay $25 for each lease, amendment or acknowledgement letter Abstria abstracts"
         },
         {
           "url": "https://www.abstria.com/pricing",
           "kind": "vendor",
-          "sha256": "eef2e1351ecd64328409de0987f19844429a1a3b4d0a86e83b42a6015a0a1cec",
+          "sha256": "16fee55a9538c3fdfa6514d0533a75de1e3cc519e20a5a66335f510165ed009e",
           "quote": "One current answer per field, with a change trail."
         },
         {
           "url": "https://www.abstria.com/integrations",
           "kind": "vendor",
-          "sha256": "20c051551e7d4fbca221557dff7d8af973902ce0ea0568fed1c154f182e4a7d4",
+          "sha256": "2fcc1aedab58ecd24de111a7a7b1a0ba021229125a9d7d89ddc6f4249f5e168a",
           "quote": "There is no public API today, so each integration is scoped with you."
         },
         {
           "url": "https://www.abstria.com/terms-of-service",
           "kind": "vendor",
-          "sha256": "545c7f4ff09664f34a33350bb780b31711cf05c611c5b6dd8d3f144bebfac3ac",
-          "quote": "CAMARC LLC, an Illinois limited liability company doing business as Abstria"
+          "sha256": "a83c9b52e464910a87862c645d300d84754c71393c0d799c2b677168d15af3c7",
+          "quote": "These Terms are a contract between you and CAMARC LLC, an Illinois limited liability company"
+        },
+        {
+          "url": "https://www.abstria.com/terms-of-service",
+          "kind": "vendor",
+          "sha256": "a83c9b52e464910a87862c645d300d84754c71393c0d799c2b677168d15af3c7",
+          "quote": "Abstria is a product of CAMARC LLC."
         }
       ],
-      "listing_sha256": "266822e0ede6222a9cfe5baa5c1b0f9564f5196c488141fdc2e52813205319c9",
+      "listing_sha256": "3d8815b094fec012f3331acbaee0751192aa82407f27ff0bded1d0a3986b120b",
       "claims": {
         "slug": "abstria",
         "name": "Abstria",
         "tagline": "AI lease abstraction for commercial real estate, with one current, cited answer per field",
-        "description": "Abstria is AI lease abstraction software for commercial real estate, made by CAMARC LLC, an Illinois company doing business as Abstria. It reads leases, amendments and acknowledgement letters (PDF or Word, scans included), applies amendments in order, and gives one current answer per field, each cited to the lease sections it came from. The vendor lists 100+ standard fields plus custom fields, Word and PDF exports, a portfolio register with Excel import and export, and a portfolio assistant that answers across leases with citations. Pricing is $25 per document from a prepaid balance, with the first 3 documents free and no subscription or per-user fees. It is a hosted product that runs on Microsoft Azure. The vendor states there is no public API today, and we found no MCP documentation or endpoint on its pages. We did not verify extraction accuracy, account behavior, or the vendor's security claims.",
+        "description": "Abstria is AI lease abstraction software for commercial real estate, made by CAMARC LLC, an Illinois company. It reads leases, amendments and acknowledgement letters (PDF or Word, scans included), applies amendments in order, and gives one current answer per field, each cited to the lease sections it came from. The vendor lists 100+ standard fields plus custom fields, Word and PDF exports, a portfolio register with Excel import and export, and a portfolio assistant that answers across leases with citations. Pricing is $25 per document from a prepaid balance, with the first 3 documents free and no subscription or per-user fees. It is a hosted product that runs on Microsoft Azure. The vendor states there is no public API today, and we found no MCP documentation or endpoint on its pages. We did not verify extraction accuracy, account behavior, or the vendor's security claims.",
         "category": "document_processing",
         "external_url": "https://www.abstria.com/",
         "mcp_repo_url": null,
@@ -60,7 +66,7 @@
       },
       "operator": {
         "status": "could_not_check",
-        "note": "The vendor's terms of service name CAMARC LLC, an Illinois limited liability company doing business as Abstria. On 2026-12-16 we searched GLEIF and found no record for CAMARC LLC. Illinois has no open company search we could use, so this does not show the company is missing."
+        "note": "The vendor's terms of service name CAMARC LLC, an Illinois limited liability company, and say Abstria is a product of CAMARC LLC. On 2026-12-16 we searched GLEIF and found no record for CAMARC LLC. Illinois has no open company search we could use, so this does not show the company is missing."
       }
     },
     {
@@ -233,32 +239,38 @@
         {
           "url": "https://ailex.co.jp/company/",
           "kind": "vendor",
-          "sha256": "76da19ff043eb66bfdbf9d7236b7f031b517145d8a93102356cfaea23371e288",
+          "sha256": "dd5b8f2e9227bf83a1a9eb13044130fb2e456ac85c542e78f03e67d0081f8496",
           "quote": "AILEX合同会社は、法律事務所向けの「検証可能なAIリーガルOS」を提供しています。"
         },
         {
           "url": "https://ailex.co.jp/llms.txt",
           "kind": "vendor",
-          "sha256": "6a330545ebf4e8b24b5d605132297e7d1b96d0d51020675dc2d6e1f33a77029f",
+          "sha256": "c599cf9d0949e3fe738f93465facb5fb16a186445cf61c7bb112cd2ee5bf2264",
           "quote": "AILEX合同会社が提供する、弁護士・法律事務所向けの「検証可能なAIリーガルOS」の公式サイトです。"
         },
         {
           "url": "https://ailex.co.jp/service/",
           "kind": "vendor",
-          "sha256": "d5716b22e197d6c73e18bcdf1c769d841305fa90d7dfd44d1ec84b9535da2a1a",
+          "sha256": "20bad1988cb485d52620cf12440fd3e7dd5eea65d14fa54479387971d276b915",
           "quote": "外部クライアント向けの MCP サーバー（既定は読み取り専用・管理者が有効にした場合のみ）"
         },
         {
           "url": "https://ailex.co.jp/security-whitepaper/",
           "kind": "vendor",
-          "sha256": "59681b91e3886739c5decb3fb987c83304a8933179b9005fe881b073fb4ed864",
+          "sha256": "fd0842b0367fe20226e5fbe49f40a71904003a0b78732005bafb214a98a23b5d",
           "quote": "利用者が設定画面で発行するトークンで認証します。"
         },
         {
           "url": "https://ailex.co.jp/pricing/",
           "kind": "vendor",
-          "sha256": "7aed97f5d7165713fd487861e3c0222445c24f444ce4760d1e4d988562839cb8",
-          "quote": "1 席 13,200 円／月（税込）で、席ごとに書面 60 回と読み取り 1,000 ページの枠が付き、事務所全体でまとめて使えます"
+          "sha256": "e50a6ef01f82986a46d7b409a42035374302509107ee98dcf5aab1b9547629a4",
+          "quote": "1席 月額13,200円 （税込）"
+        },
+        {
+          "url": "https://ailex.co.jp/pricing/",
+          "kind": "vendor",
+          "sha256": "e50a6ef01f82986a46d7b409a42035374302509107ee98dcf5aab1b9547629a4",
+          "quote": "登録から30日間は無料で、自動課金はありません。"
         }
       ],
       "listing_sha256": "471ba0527733e2922e490719cd0c8342908be369ecc70a97aa08196f630ec12b",
@@ -1047,40 +1059,58 @@
         {
           "url": "https://skynetlab-cortex.com/cortex-ius",
           "kind": "vendor",
-          "sha256": "549169bbf87f8cec7a1a3109639bd0609f57a4cc8852cc9ad34217e1c7d1af2f",
-          "quote": "Cortex-IUS connects to AI assistants that support the MCP standard, as Cortex and Cortex-Med already do. Lawyers and accountants keep using the assistant they know"
+          "sha256": "df3599fa2ac26f83c6bad6d3ce396a627d6d91226efd6f3a15759af5d3e7e596",
+          "quote": "Use ChatGPT, Claude or an MCP-compatible assistant."
         },
         {
           "url": "https://skynetlab-cortex.com/cortex-ius",
           "kind": "vendor",
-          "sha256": "549169bbf87f8cec7a1a3109639bd0609f57a4cc8852cc9ad34217e1c7d1af2f",
-          "quote": "Constitution, codes and sector statutes from the text in force on Normattiva (EUR-Lex for EU regulations), one article per entry, linked to the original."
+          "sha256": "df3599fa2ac26f83c6bad6d3ce396a627d6d91226efd6f3a15759af5d3e7e596",
+          "quote": "Connect Cortex-IUS to the assistant you already use."
         },
         {
           "url": "https://skynetlab-cortex.com/cortex-ius",
           "kind": "vendor",
-          "sha256": "549169bbf87f8cec7a1a3109639bd0609f57a4cc8852cc9ad34217e1c7d1af2f",
-          "quote": "Case law from the Court of Cassation and the lower courts will come into the Cortex-IUS database once licensing agreements are in place."
+          "sha256": "df3599fa2ac26f83c6bad6d3ce396a627d6d91226efd6f3a15759af5d3e7e596",
+          "quote": "Legislation from Normattiva, Constitutional Court rulings, selected EU acts and operative parts of Court of Justice judgments on VAT and customs. Coverage varies by field."
         },
         {
           "url": "https://skynetlab-cortex.com/cortex-ius",
           "kind": "vendor",
-          "sha256": "549169bbf87f8cec7a1a3109639bd0609f57a4cc8852cc9ad34217e1c7d1af2f",
-          "quote": "https://skynetlab-cortex-ius-mcp.cortex-320.workers.dev/mcp"
+          "sha256": "df3599fa2ac26f83c6bad6d3ce396a627d6d91226efd6f3a15759af5d3e7e596",
+          "quote": "Follow each reference to the original text and check it for yourself."
+        },
+        {
+          "url": "https://skynetlab-cortex.com/cortex-ius",
+          "kind": "vendor",
+          "sha256": "df3599fa2ac26f83c6bad6d3ce396a627d6d91226efd6f3a15759af5d3e7e596",
+          "quote": "Full Cassation and lower court archives are outside the service."
         },
         {
           "url": "https://skynetlab-cortex.com/note-legali",
           "kind": "vendor",
-          "sha256": "9e598fd38df972f2c21c61395a81f8a74ba4ef06b4af30436685588178971f75",
+          "sha256": "f3f1ed6b426b01d62994769a69d895f94109dd9de4336b375fb2f570bd4bc599",
           "quote": "SKYNETLAB è un brand di ricerca indipendente riconducibile al titolare. Non costituisce, alla data della presente, un'entità giuridica autonoma."
+        },
+        {
+          "url": "https://skynetlab-cortex.com/cortex-ius",
+          "kind": "vendor",
+          "sha256": "df3599fa2ac26f83c6bad6d3ce396a627d6d91226efd6f3a15759af5d3e7e596",
+          "quote": "€14.99 + VAT (€18.29 with Italian VAT)"
+        },
+        {
+          "url": "https://skynetlab-cortex.com/cortex-ius",
+          "kind": "vendor",
+          "sha256": "df3599fa2ac26f83c6bad6d3ce396a627d6d91226efd6f3a15759af5d3e7e596",
+          "quote": "+€19.99 a month + VAT (€24.39 with Italian VAT), after the first payment"
         }
       ],
-      "listing_sha256": "1c098c451736e3803438f5b2e9fa0497cb64447849e00c6146ffd3970e82be16",
+      "listing_sha256": "181feadaa0d4633f36374e2dc1f6a9884ccbb95b03211fee133c8394aba1f3be",
       "claims": {
         "slug": "cortex-ius",
         "name": "Cortex-IUS",
         "tagline": "Source-linked Italian law and tax research for your AI assistant, over MCP.",
-        "description": "Cortex-IUS is a legal and tax research connector from the SKYNETLAB project. The vendor says it connects to AI assistants that support MCP, and that lawyers and accountants keep using the assistant they know. Its pages say the law base holds the Constitution, codes and sector statutes in force from Normattiva, with EU regulations from EUR-Lex, one article per entry and a link to the original, plus Constitutional Court decisions. The vendor says Court of Cassation and lower court case law is not yet included and will come once licensing agreements are in place. The connector address is https://skynetlab-cortex-ius-mcp.cortex-320.workers.dev/mcp. The vendor lists a subscription of 14.99 euro a month plus VAT. The site is in Italian and English. The vendor's legal notice says SKYNETLAB is a research brand of an individual and not a separate legal entity. We did not test the connector, and we did not check any answer for accuracy.",
+        "description": "Cortex-IUS is a legal and tax research connector from the SKYNETLAB project. The vendor says it works with ChatGPT, Claude or an MCP-compatible assistant, and that you connect it to the assistant you already use. Its pages say the sources are legislation from Normattiva, Constitutional Court rulings, selected EU acts and operative parts of Court of Justice judgments on VAT and customs, and that coverage varies by field. They say you can follow each reference to the original text. The vendor says full Court of Cassation and lower court archives are outside the service. The vendor lists a subscription of 14.99 euro a month plus VAT. The site is in Italian and English. The vendor's legal notice says SKYNETLAB is a research brand of an individual and not a separate legal entity. We did not test the connector, and we did not check any answer for accuracy.",
         "category": "legal_research",
         "external_url": "https://skynetlab-cortex.com/cortex-ius",
         "mcp_repo_url": "https://skynetlab-cortex-ius-mcp.cortex-320.workers.dev/mcp",
@@ -2528,46 +2558,58 @@
         {
           "url": "https://leela.works/faq",
           "kind": "vendor",
-          "sha256": "793c0a00303ae196aa2c003aa184f665ee5c9bda45520934d1efaaa2034b5092",
+          "sha256": "03e0d99741f4e58b7c889b4ef21c52f64006111882294be5674658fa3e010a33",
           "quote": "Anyone who negotiates contracts: in-house legal teams, law firms and deal teams, contracts and procurement, and the sales and corporate development people who work with them."
         },
         {
           "url": "https://leela.works/terms",
           "kind": "vendor",
-          "sha256": "e10a2fff649d54472328cc4146cd8348742fcae9116bf30714f8b2ce5f6f474f",
+          "sha256": "a72d6b29bfa2835f8f52ce69495b00308805face62f9cb94f2683800672b6a8c",
           "quote": "Leela Works platform, formerly known as Outbox Black (the &quot;Service&quot;), operated by Humblepaper, Inc."
         },
         {
-          "url": "https://leela.works/about",
           "kind": "vendor",
-          "sha256": "ade452e3823f8cfd518e9be54b5c1a81bc23abac17375964a5f9d656cc14c946",
-          "quote": "A US corporation with founders based in India."
+          "url": "https://leela.works/terms",
+          "quote": "Humblepaper, Inc. 169 Madison Ave STE 11274 New York, NY 10016",
+          "sha256": "a72d6b29bfa2835f8f52ce69495b00308805face62f9cb94f2683800672b6a8c"
         },
         {
           "url": "https://leela.works/faq",
           "kind": "vendor",
-          "sha256": "793c0a00303ae196aa2c003aa184f665ee5c9bda45520934d1efaaa2034b5092",
-          "quote": "One plan, every feature, per seat. $149 per seat per month for 1 to 4 seats, falling to $122 at 15 to 20 seats."
+          "sha256": "03e0d99741f4e58b7c889b4ef21c52f64006111882294be5674658fa3e010a33",
+          "quote": "One fixed fee a month covers up to 5 users, with every feature. Book a call for a quote."
+        },
+        {
+          "url": "https://leela.works/faq",
+          "kind": "vendor",
+          "sha256": "03e0d99741f4e58b7c889b4ef21c52f64006111882294be5674658fa3e010a33",
+          "quote": "Is there a trial? Yes. 14 days, no card."
         },
         {
           "url": "https://leela.works/security",
           "kind": "vendor",
-          "sha256": "c7dbf6ac0e6cd3631356f6b12db8bdd1057f0c91b9703b87cec39715822ee21d",
+          "sha256": "936a3e61516ec01b254321d2d6f88f573730f81418ad29d7a83f94cb155a5d0e",
           "quote": "Documents and deal data are encrypted at rest with AES-256-GCM."
+        },
+        {
+          "url": "https://leela.works/faq",
+          "kind": "vendor",
+          "sha256": "03e0d99741f4e58b7c889b4ef21c52f64006111882294be5674658fa3e010a33",
+          "quote": "You can also work with her in the app."
         }
       ],
-      "listing_sha256": "983f6e55bcdaa6b92b8a575f0b6b1129d007cff5dac6d5f3f3c29558bf80303a",
+      "listing_sha256": "540ab2b4c7cffcac7e374f8877ef1aaca7a16bff0aa5695f3727018987758632",
       "claims": {
         "slug": "leela",
         "name": "Leela",
         "tagline": "Contract negotiation agent: email a draft, get an issues list and redline.",
-        "description": "Leela is a contract negotiation agent from Humblepaper, Inc. The vendor says the company is a US corporation with founders based in India, and its pages give a New York mailing address. The vendor's terms say the product was formerly called Outbox Black. You email her the other side's draft, and she returns an issues list, a Word redline and a note, checked against your playbook. When the counterparty responds, you forward their draft. She compares it to your last version and marks each position moved, held, conceded or new. The vendor names in-house legal teams, law firms, deal teams and procurement as users. It says she sends work only to members of your team, and that she does not give legal advice. A desktop app is also offered. Pricing is $149 per seat per month for 1 to 4 seats, with a 14 day trial and no card. The vendor says it is not yet SOC 2 compliant and processes data in the United States by default. Jurisdiction and language support are not stated. We did not verify review accuracy, redline quality, account behavior or security claims.",
+        "description": "Leela is a contract negotiation agent from Humblepaper, Inc. The vendor's pages give a New York mailing address. The vendor's terms say the product was formerly called Outbox Black. You email her the other side's draft, and she returns an issues list, a Word redline and a note, checked against your playbook. When the counterparty responds, you forward their draft. She compares it to your last version and marks each position moved, held, conceded or new. The vendor names in-house legal teams, law firms, deal teams and procurement as users. It says she sends work only to members of your team, and that she does not give legal advice. The vendor says you can also work with her in the app. Pricing is one fixed fee a month that covers up to 5 users with every feature, and the vendor says to book a call for a quote. It offers a 14 day trial with no card. The vendor says it is not yet SOC 2 compliant and processes data in the United States by default. Jurisdiction and language support are not stated. We did not verify review accuracy, redline quality, account behavior or security claims.",
         "category": "document_processing",
         "external_url": "https://leela.works",
         "mcp_repo_url": null,
         "mcp_install_command": null,
         "pricing_model": "paid",
-        "pricing_details": "$149 per seat per month for 1 to 4 seats, falling to $122 at 15 to 20 seats; 14 day trial, no card",
+        "pricing_details": "One fixed fee a month covers up to 5 users, with every feature. Book a call for a quote. 14 day trial, no card.",
         "tags": [
           "contracts",
           "redlining",
@@ -2967,47 +3009,65 @@
         {
           "url": "https://merit.legal/mcp/offer",
           "kind": "vendor",
-          "sha256": "598462e8857a7ef7d3e0d6079cfa05ae1a9fb1f158b0a321608d66906ae55cd6",
+          "sha256": "d050f56688f5c214e3079f5b9c481e205a54a17d7cf7fb93f2945df91c10790a",
           "quote": "Кушнірук Сергій Ігорович",
           "show": false
         },
         {
           "url": "https://merit.legal/mcp",
           "kind": "vendor",
-          "sha256": "b3b8f7ccfc1aeac03c58269317161d6d69669441f5d9ac8ff9b66759becc5b0b",
-          "quote": "Законодавство з редакціями на будь-яку дату, практика Верховного Суду, ЄДР, реєстри адвокатів і нотаріусів, виконавчі провадження та санкції."
+          "sha256": "98fd00a8c9dd42d8a3b2f799c5fef163b35e630d160920fc60a87abc8673ab9a",
+          "quote": "Merit підключає ChatGPT, Claude і Gemini до законів, судових рішень, відповідей ДПС і реєстрів України."
+        },
+        {
+          "url": "https://merit.legal/mcp",
+          "kind": "vendor",
+          "sha256": "98fd00a8c9dd42d8a3b2f799c5fef163b35e630d160920fc60a87abc8673ab9a",
+          "quote": "69 джерел 188 інструментів 5 санкційних списків"
         },
         {
           "url": "https://merit.legal/mcp/offer",
           "kind": "vendor",
-          "sha256": "598462e8857a7ef7d3e0d6079cfa05ae1a9fb1f158b0a321608d66906ae55cd6",
+          "sha256": "d050f56688f5c214e3079f5b9c481e205a54a17d7cf7fb93f2945df91c10790a",
           "quote": "приймає запити за адресою https://law.merit.legal/mcp"
         },
         {
           "url": "https://merit.legal/mcp/claude",
           "kind": "vendor",
-          "sha256": "aa98f1397818310c28370fc795edd9cdcf5542f01ab82bb666ea86196bd86134",
-          "quote": "Підключіть Merit до Claude як власний конектор."
+          "sha256": "cd1efcef75d04fd50fae9c417772f8dc3886edd1a07673639e80e3e23492c17a",
+          "quote": "Встановіть плагін Merit з каталогу Claude. Після підключення асистент шукатиме статті законів у редакції на потрібну дату, позиції Верховного Суду та записи державних реєстрів і даватиме посилання на джерела."
         },
         {
           "url": "https://merit.legal/mcp",
           "kind": "vendor",
-          "sha256": "b3b8f7ccfc1aeac03c58269317161d6d69669441f5d9ac8ff9b66759becc5b0b",
-          "quote": "Після пробного тижня план коштує від 790 грн за 4 тижні. Це ціна запуску для оплат до 31.12.2026 включно, потім від 990 грн."
+          "sha256": "98fd00a8c9dd42d8a3b2f799c5fef163b35e630d160920fc60a87abc8673ab9a",
+          "quote": "Ціни запуску до 31.12.2026 включно. Почнете пробний тиждень до 31.12.2026 включно, і після нього спишеться 790 грн, навіть якщо це вже січень. Для оплаченого повного плану ціна зберігається за безперервного автопродовження. З 01.01.2027 для нових оплат діятиме ціна від 990 грн за 4 тижні. Старт Пробний тиждень на ваших запитаннях 1 грн / 7 днів Далі автоматично 790 грн кожні 4 тижні за план «Індивідуальний»."
+        },
+        {
+          "url": "https://merit.legal/mcp",
+          "kind": "vendor",
+          "sha256": "98fd00a8c9dd42d8a3b2f799c5fef163b35e630d160920fc60a87abc8673ab9a",
+          "quote": "Автопродовження вимикається в кабінеті"
+        },
+        {
+          "url": "https://merit.legal/mcp",
+          "kind": "vendor",
+          "sha256": "98fd00a8c9dd42d8a3b2f799c5fef163b35e630d160920fc60a87abc8673ab9a",
+          "quote": "Інструменти лише читають доступні дані. Вони не змінюють записи й не подають документи від вашого імені."
         }
       ],
-      "listing_sha256": "36b578547eac5ec1b12c24561944f3a768a486dafa3e22b74cc9043eab75dfc6",
+      "listing_sha256": "efbdc69030e54f274ab13e9e78c93727eb5d5cdc00ce5d7f56b824b797944795",
       "claims": {
         "slug": "merit-ukrainian-law-registers",
         "name": "Merit - Ukrainian Law & Registers",
         "tagline": "Ukrainian laws on any date, court decisions, registers and sanctions lists inside Claude, ChatGPT or Gemini.",
-        "description": "Merit is a hosted MCP server that gives Claude, ChatGPT or Gemini read access to Ukrainian legal sources. The vendor says it covers 55 sources and 134 tools: laws in their version on any date, Supreme Court practice, the court decisions register, court, advocate and notary registers, the company register, tax and enforcement registers, and five sanctions lists (Ukraine, EU, OFAC, UK, UN). It also covers some foreign company registers (GLEIF, UK Companies House, ICIJ Offshore Leaks). It is for Ukrainian lawyers, law firms and compliance teams. The focus is Ukrainian law, and the vendor pages are written in Ukrainian. The vendor states that no tool changes or sends anything and that you connect by signing in to a Merit account. The operator is a sole proprietor. The vendor's offer says the state register entry is dated 29 October 2026, and a public mirror of the register showed 30 October 2026 when we checked on 23 November 2026. Either way, the business is very new. We did not verify accuracy, data freshness, billing or account behavior.",
+        "description": "Merit is a hosted MCP server that gives Claude, ChatGPT or Gemini read access to Ukrainian legal sources. The vendor says it covers 69 sources and 188 tools: laws in their version on any date, Supreme Court practice, court decisions, tax service (DPS) answers, state registers, and five sanctions lists (Ukraine, EU, OFAC, UK, UN). It also covers some foreign company registers (GLEIF, UK Companies House, ICIJ Offshore Leaks). It is for Ukrainian lawyers, law firms and compliance teams. The focus is Ukrainian law, and the vendor pages are written in Ukrainian. The vendor states that its tools only read data and do not change records or file documents on your behalf. The operator is a sole proprietor. The vendor's offer says the state register entry is dated 29 October 2026, and a public mirror of the register showed 30 October 2026 when we checked on 23 November 2026. Either way, the business is very new. We did not verify accuracy, data freshness, billing or account behavior.",
         "category": "legal_research",
         "external_url": "https://merit.legal/mcp",
         "mcp_repo_url": "https://law.merit.legal/mcp",
         "mcp_install_command": null,
         "pricing_model": "paid",
-        "pricing_details": "7-day Start trial for 1 UAH, then from 790 UAH per 4 weeks (launch price for payments through 31 December 2026, from 990 UAH after). The vendor says auto-renewal can be switched off in the account.",
+        "pricing_details": "7-day trial for 1 UAH, then 790 UAH every 4 weeks on the Individual plan (launch price: the vendor says a trial started through 31 December 2026 is charged 790 UAH after it, and from 1 January 2027 new payments are from 990 UAH per 4 weeks). The vendor says auto-renewal can be switched off in the account.",
         "tags": [
           "ukraine",
           "legal research",
@@ -3578,35 +3638,47 @@
         {
           "url": "https://postalform.com/agents",
           "kind": "vendor",
-          "sha256": "3131e59c05c8eab30a641b4c1f9365f7d4a736e30e9c937b28ca04e89f031dda",
+          "sha256": "5c610fef3bad0f69a06439cc805363e37a4350dd885c249f54592deb93d60f99",
           "quote": "Remote MCP endpoint: https://postalform.com/mcp"
         },
         {
           "url": "https://postalform.com/final-demand-letter",
           "kind": "vendor",
-          "sha256": "663cbde16f34c78d06e7c3c3b7b786359cf2d56abc76a4b54f58108e961c7b40",
-          "quote": "A final demand letter for payment is a clear written notice that says what is owed, why it is owed, the deadline to pay"
+          "sha256": "aa1febdbe6d957b84ab4a7a953338acfff2f421cf8a1c7d2a539c4454c072166",
+          "quote": "A final demand letter is a formal written notice that: States the amount owed Gives a specific deadline to pay Explains the next step if payment is not received"
         },
         {
           "url": "https://postalform.com/pricing",
           "kind": "vendor",
-          "sha256": "ef48b04a01b58ca4861e11108dddcab425bce2ac8b04229b04096886fb02743e",
-          "quote": "starts at $3.40 in black-and-white or $3.80 in color"
+          "sha256": "fd46c9aca4b9c9b04c716b02a53109098279721002eef97cf49a9839639b8d87",
+          "quote": "One page is $3.40 by First-Class Mail or $11.40 by USPS Certified Mail, with printing, the envelope and postage included."
+        },
+        {
+          "url": "https://postalform.com/pricing",
+          "kind": "vendor",
+          "sha256": "fd46c9aca4b9c9b04c716b02a53109098279721002eef97cf49a9839639b8d87",
+          "quote": "See every page and the exact total before you pay."
+        },
+        {
+          "url": "https://postalform.com/pricing",
+          "kind": "vendor",
+          "sha256": "fd46c9aca4b9c9b04c716b02a53109098279721002eef97cf49a9839639b8d87",
+          "quote": "These are complete prices for black-and-white letters within the United States, printed on both sides."
         },
         {
           "url": "https://postalform.com/terms",
           "kind": "vendor",
-          "sha256": "a2b263b96f5f507441dbbda7b1ac169a328d3d8c44212de89a540915d081593c",
+          "sha256": "ee10333c3844deca24ce9a28115947cb9b2f79999d410e5fd156c1522944cb0b",
           "quote": "is a service operated by PostalForm LLC."
         },
         {
           "url": "https://postalform.com/landlord-notices",
           "kind": "vendor",
-          "sha256": "a40900182c36e179efdeef5979ee141fa476aa7bd95a1a17633dbf8a48bc14a3",
+          "sha256": "024f58902c0c874e1a4ba5635b4d1d9e66a823801f1a18caeafd6b05336b50ac",
           "quote": "PostalForm does not currently generate formal eviction, termination, nonrenewal, pay-or-quit, cure-or-quit, or rent-increase notices for any state or the District of Columbia."
         }
       ],
-      "listing_sha256": "0c963b75cc08d4e1a12925fc306f553bc8f5d369f5026937f4220f8f5b3a76c5",
+      "listing_sha256": "76591e43d665c1081356a025685ad1f9954c92e29f82b522c6b7d92cbd224799",
       "claims": {
         "slug": "postalform",
         "name": "PostalForm",
@@ -3617,7 +3689,7 @@
         "mcp_repo_url": "https://postalform.com/mcp",
         "mcp_install_command": null,
         "pricing_model": "paid",
-        "pricing_details": "One-page U.S. First-Class Mail letter starts at $3.40 in black-and-white or $3.80 in color; the document-specific total is shown before payment.",
+        "pricing_details": "A one-page black-and-white letter in the United States is $3.40 by First-Class Mail or $11.40 by USPS Certified Mail, with printing, the envelope and postage included. The vendor says you see every page and the total before you pay.",
         "tags": [
           "mail",
           "demand letters",
