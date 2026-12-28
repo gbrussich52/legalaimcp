@@ -42,7 +42,8 @@ export const SUPABASE_SCHEMA = 'legalaimcp'
 // Claude Fable 5.2, 2026-12-27: bumped so cached catalog reads refresh once the Virtis description is back in English.
 // Claude Fable 5.2, 2026-12-28: bumped so cached catalog reads refresh once the Jurisprudencias.ai pricing line is in English.
 // Claude Fable 5.2, 2026-12-28: bumped so cached catalog reads refresh once the four corrected listings are applied.
-export const CATALOG_CACHE_REVISION = '2026-12-28-fix-4'
+// Claude Sonnet 5.5, 2026-12-28: bumped so cached catalog reads refresh once the Regulations.gov MCP listing (now local-only, unsupported) is applied.
+export const CATALOG_CACHE_REVISION = '2026-12-28-fix-5'
 
 export function createSchemaClient(
   url: string,
