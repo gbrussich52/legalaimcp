@@ -144,46 +144,64 @@
         {
           "url": "https://github.com/AI-WorkDeck/aiworkdeck",
           "kind": "vendor",
-          "sha256": "67850c94a1292dd26ca0620c58961239f1cfe1918da45df3b766f28393e57500",
+          "sha256": "79a689fc4ec366459cb3e2bc4c5a8b1253cdd363409f5175b6ba8c8e6657e96b",
           "quote": "organised by matter, every conclusion sourced, every AI edit delivered as native Word tracked changes, and drivable from Claude Code, Grok Build (formerly Cursor) or Codex over local MCP."
         },
         {
           "url": "https://github.com/AI-WorkDeck/aiworkdeck",
           "kind": "vendor",
-          "sha256": "67850c94a1292dd26ca0620c58961239f1cfe1918da45df3b766f28393e57500",
-          "quote": "The agent only proposes; the file changes when you click Accept"
+          "sha256": "79a689fc4ec366459cb3e2bc4c5a8b1253cdd363409f5175b6ba8c8e6657e96b",
+          "quote": "The agent only proposes. A proposal shows as a badge on the file and a bar at the top of the open document; the file changes only when you click Accept and apply as tracked changes"
         },
         {
           "url": "https://github.com/AI-WorkDeck/aiworkdeck",
           "kind": "vendor",
-          "sha256": "67850c94a1292dd26ca0620c58961239f1cfe1918da45df3b766f28393e57500",
+          "sha256": "79a689fc4ec366459cb3e2bc4c5a8b1253cdd363409f5175b6ba8c8e6657e96b",
           "quote": "Open-source AI workspace for legal & document work: native Word tracked changes, linked sources, Git history, local MCP server & plugin SDK."
         },
         {
           "url": "https://www.aiworkdeck.us/en/pricing",
           "kind": "vendor",
-          "sha256": "b310281c237f3ad76e3863c0368b1d8aaebce39025e9710f236d33d2f7092c41",
-          "quote": "Community Edition is free. Personal Pro is $1.99 a month."
+          "sha256": "4427adea2d089096eb1addf08cc2eb7bd89813d8b427e530c1c97d51e347ed2a",
+          "quote": "Community Edition is free."
+        },
+        {
+          "url": "https://www.aiworkdeck.us/en/pricing",
+          "kind": "vendor",
+          "sha256": "4427adea2d089096eb1addf08cc2eb7bd89813d8b427e530c1c97d51e347ed2a",
+          "quote": "Free open-source desktop workspace with local files."
+        },
+        {
+          "url": "https://www.aiworkdeck.us/en/pricing",
+          "kind": "vendor",
+          "sha256": "4427adea2d089096eb1addf08cc2eb7bd89813d8b427e530c1c97d51e347ed2a",
+          "quote": "Credits, spent as you use online services"
+        },
+        {
+          "url": "https://www.aiworkdeck.us/en/pricing",
+          "kind": "vendor",
+          "sha256": "4427adea2d089096eb1addf08cc2eb7bd89813d8b427e530c1c97d51e347ed2a",
+          "quote": "Top up and unlock Recommended Personal Pro"
         },
         {
           "url": "https://www.aiworkdeck.us/en/about",
           "kind": "vendor",
-          "sha256": "bf150fb52e94356055f65184b3f621d5367b41005ec9e94a9dbf2c8b97e304fb",
-          "quote": "AI WorkDeck is an open-source AI workspace operated by BEIJING GONG FU INFORMATION TECHNOLOGY LIMITED."
+          "sha256": "9e1597a1b3c8fe95cc95e3b98373761fd92ac845365a7439cbff16cbf033450d",
+          "quote": "The international site is operated by Zhen Shan Mei Grace Legacy US Limited."
         }
       ],
-      "listing_sha256": "c6317d70b2d0b923b609b9035629adc76e679e619b0bb0ddfd67e0f6e1f3ecd1",
+      "listing_sha256": "584e5db60ad0c078508698e623f0eb1597499e322578e0586354100551290cb1",
       "claims": {
         "slug": "ai-workdeck",
         "name": "AI WorkDeck",
         "tagline": "Open-source desktop workspace for lawyers, with a local MCP server that proposes Word tracked changes.",
-        "description": "AI WorkDeck is an open-source desktop workspace for legal and document work, for Windows and macOS. Its repository says it organizes work by matter, delivers every AI edit as native Word tracked changes, and can be driven from Claude Code, Grok Build or Codex over local MCP. The repository says it runs a loopback-only MCP server at http://127.0.0.1:5269/mcp, and that the agent only proposes while the file changes when the lawyer clicks Accept. The vendor says the Community Edition is free and Personal Pro is $1.99 a month for the first 3 months, then $19.99 a month. The vendor's about page names BEIJING GONG FU INFORMATION TECHNOLOGY LIMITED as the operator. We did not install the app, and we did not check any edit for accuracy.",
+        "description": "AI WorkDeck is an open-source desktop workspace for legal and document work, for Windows and macOS. Its repository says it organizes work by matter, delivers every AI edit as native Word tracked changes, and can be driven from Claude Code, Grok Build or Codex over local MCP. The repository says it runs a loopback-only MCP server at http://127.0.0.1:5269/mcp, and that the agent only proposes and the file changes only when the lawyer clicks Accept. The vendor says the Community Edition is free, and its pricing page lists Personal Pro and credits for online services. The vendor's about page says the international site is operated by Zhen Shan Mei Grace Legacy US Limited. We did not install the app, and we did not check any edit for accuracy.",
         "category": "document_processing",
         "external_url": "https://github.com/AI-WorkDeck/aiworkdeck",
         "mcp_repo_url": "https://github.com/AI-WorkDeck/aiworkdeck",
         "mcp_install_command": null,
         "pricing_model": "freemium",
-        "pricing_details": "The vendor says the Community Edition is free. Personal Pro is $1.99 a month for the first 3 months, regularly $19.99 a month.",
+        "pricing_details": "The vendor says the desktop Community Edition is free. Its pricing page lists Personal Pro and credits for online services at https://www.aiworkdeck.us/en/pricing.",
         "tags": [
           "word",
           "tracked changes",
@@ -200,7 +218,7 @@
       },
       "operator": {
         "status": "could_not_check",
-        "note": "The vendor's about page names BEIJING GONG FU INFORMATION TECHNOLOGY LIMITED (Beijing) as the operator. On 2026-12-16 we did not look it up in China's company register, so the operator is not confirmed by a register."
+        "note": "The vendor's about page says the international site is operated by Zhen Shan Mei Grace Legacy US Limited. On 2026-12-28 we did not look it up in a company register, so the operator is not confirmed by a register."
       }
     },
     {
@@ -1304,40 +1322,58 @@
         {
           "url": "https://www.directcase.ai/gb/en/terms/",
           "kind": "vendor",
-          "sha256": "0bdd341ee3e2463244bb906a4dc46bef4197a1c0d9d03699484a2d428d956e41",
+          "sha256": "40c1a89829ec9986d879c56c48df2fec237c32612fac4f15dbd46ef31d5ccb02",
           "quote": "DirectCase s.r.o., Company ID (IČO): 24337269, with its registered office at Zenklova 2530/23, 180 00 Praha, Czech Republic"
         },
         {
           "url": "https://www.directcase.ai/gb/en/home/",
           "kind": "vendor",
-          "sha256": "f998907c4264cdffb0467ccb59948458cbb58e6da3d468354fca76ba9ed650c3",
+          "sha256": "65f9cc1753f13d28158880359fe96198f26d043ad7a249262906ede958232f97",
           "quote": "DirectCase is AI built for lawyers, trainee lawyers and in-house teams."
         },
         {
           "url": "https://www.directcase.ai/gb/en/docs/mcp/",
           "kind": "vendor",
-          "sha256": "2227864ccb4c05dc4ef0ac8e8da9c697c795e754d330bbb60210a741ab4ffcbe",
-          "quote": "The law tools and get_cited_by are live across all 27 EU member states today. The 4 corpus search tools (search_hybrid, search_keyword, search_vector, search_spzn) are available in every country, but only Czechia’s 9 case-law and regulatory collections (cz_cs_ns, cz_cs_us, cz_cs_nss, cz_cs_os, cz_cs_uohs, cz_cs_uoou, cz_cs_eru, cz_cs_finarb, cz_cs_sukl) are on v2 so far; accounts of every other country search the EU-level collections (CJEU, ECtHR and EU bodies) until their national collections are switched."
+          "sha256": "9dd11a439758f175372bf389e9d63e61a2ba54173ebee88499f4a8f87e314fe6",
+          "quote": "The law tools ( get_law , search_law ) and citation polarity ( get_cited_by ) are live across all 28 EU member states."
+        },
+        {
+          "url": "https://www.directcase.ai/gb/en/docs/mcp/",
+          "kind": "vendor",
+          "sha256": "9dd11a439758f175372bf389e9d63e61a2ba54173ebee88499f4a8f87e314fe6",
+          "quote": "Corpus search over be2 is on v2 for Czechia’s 9 case-law and regulatory collections and is migrating progressively across the remaining EU markets; until then an account of another country searches the EU-level collections (CJEU, ECtHR and EU bodies)."
+        },
+        {
+          "url": "https://www.directcase.ai/gb/en/docs/mcp/",
+          "kind": "vendor",
+          "sha256": "9dd11a439758f175372bf389e9d63e61a2ba54173ebee88499f4a8f87e314fe6",
+          "quote": "Indexed legal documents 31.2m"
+        },
+        {
+          "url": "https://www.directcase.ai/gb/en/docs/mcp/",
+          "kind": "vendor",
+          "sha256": "9dd11a439758f175372bf389e9d63e61a2ba54173ebee88499f4a8f87e314fe6",
+          "quote": "Getting started Connect 1. Add a custom connector"
         },
         {
           "url": "https://www.directcase.ai/gb/en/home/",
           "kind": "vendor",
-          "sha256": "f998907c4264cdffb0467ccb59948458cbb58e6da3d468354fca76ba9ed650c3",
+          "sha256": "65f9cc1753f13d28158880359fe96198f26d043ad7a249262906ede958232f97",
           "quote": "All plans include 10 free trial queries."
         },
         {
           "url": "https://www.directcase.ai/gb/en/terms/",
           "kind": "vendor",
-          "sha256": "0bdd341ee3e2463244bb906a4dc46bef4197a1c0d9d03699484a2d428d956e41",
+          "sha256": "40c1a89829ec9986d879c56c48df2fec237c32612fac4f15dbd46ef31d5ccb02",
           "quote": "Free use of the Service without a paid subscription is limited to 10 requests per natural person in any period of three months."
         }
       ],
-      "listing_sha256": "9d5b7d29de48f8b9300e818789ac68b2710d8de5573935bfc3a8a46d78b545a9",
+      "listing_sha256": "87ad7c8dfaeffafb75e0c5861e7d27af089c07c632e518a6a1d7033068d07c45",
       "claims": {
         "slug": "directcase-legal-search",
         "name": "DirectCase Legal Search",
         "tagline": "Legal research with linked citations to EU law, plus a hosted MCP connector with OAuth sign-in.",
-        "description": "DirectCase Legal Search is a legal research tool from DirectCase s.r.o. of Prague. It answers legal questions with citations that link to the original law or decision, and it covers EU law, including the Court of Justice of the EU and the European Court of Human Rights. It is built for lawyers, trainee lawyers and in-house teams. The vendor also runs a remote MCP connector at https://mcp.directcase.ai that signs in with OAuth 2.1, so an AI assistant can use the same sources. The vendor's MCP page says its law tools cover the national law of all 27 EU member states plus EU law. Case-law search is less settled: the page's table shows it still rolling out in Cyprus, Finland, Luxembourg, Spain and Sweden, while its FAQ says accounts outside Czechia search only EU-level collections for now. Check your country with the vendor first. We leave out a document count because the page's total does not match its own country table. New accounts get 10 free trial queries. We did not verify accuracy, whether every citation resolves, which countries are covered, MCP tool behavior after sign-in, or security claims.",
+        "description": "DirectCase Legal Search is a legal research tool from DirectCase s.r.o. of Prague. It answers legal questions with citations that link to the original law or decision, and it covers EU law, including the Court of Justice of the EU and the European Court of Human Rights. It is built for lawyers, trainee lawyers and in-house teams. The vendor also runs a remote MCP connector at https://mcp.directcase.ai that signs in with OAuth 2.1, so an AI assistant can use the same sources. Getting started and connect steps are on the vendor's MCP page at https://www.directcase.ai/gb/en/docs/mcp/. The vendor's MCP page says its law tools are live across 28 EU member states. Case-law search is less settled: the page's table shows it still rolling out in Cyprus, Finland, Luxembourg, Spain and Sweden, while its FAQ says accounts outside Czechia search only EU-level collections for now. Check your country with the vendor first. The vendor's MCP page says it has 31.2m indexed legal documents. New accounts get 10 free trial queries. We did not verify accuracy, whether every citation resolves, which countries are covered, MCP tool behavior after sign-in, or security claims.",
         "category": "legal_research",
         "external_url": "https://www.directcase.ai/gb/en/home/",
         "mcp_repo_url": null,
@@ -2201,40 +2237,46 @@
         {
           "url": "https://iptorch.com/",
           "kind": "vendor",
-          "sha256": "0740700dea753433efb83204eeeb46bf963b101a508b9e848400626658cac60b",
+          "sha256": "c8d14db3628d7172afa214c0beec4a0f98558a1ada19032428fe635eae39d395",
           "quote": "Prior-art search and claim charts for mechanical patents."
         },
         {
           "url": "https://iptorch.com/pricing",
           "kind": "vendor",
-          "sha256": "1ec974da887af8104b828a1d35184dd01d0276adcf34f4eb2205a991d86d310f",
+          "sha256": "89e47c1abba97b3c7205e7a9eee72618f79ee25d98b8090ac7015f354f9e6390",
           "quote": "An invalidity search with claim charts costs about $0.60 to $12 at the usual depths."
         },
         {
           "url": "https://iptorch.com/contact",
           "kind": "vendor",
-          "sha256": "aebe2456c0ec1885d7c38d3813a163b145f5f62be305ce92d557d5bbbd562a4c",
+          "sha256": "a04a6ff9abc2f2c2f36f852a6b87630fd2cebe670cf8037bcf4b0b44d202f71f",
           "quote": "IPtorch is operated by Nebula Innovations, LLC, 6000 S Eastern Ave, Suite 9E, Las Vegas, NV 89119."
         },
         {
           "url": "https://iptorch.com/about",
           "kind": "vendor",
-          "sha256": "3cde7be68214269779c494fc2ee3339e79e5b35fa1333be3c6a2e1315f7480cd",
+          "sha256": "3054925d3e2322b770e94a9bd54fb947f96d3309836876348dbd97f975f0981f",
           "quote": "A registered attorney or agent makes the legal judgment, signs, and submits."
         },
         {
           "url": "https://iptorch.com/llms.txt",
           "kind": "vendor",
-          "sha256": "0c9da23504c16454af1fc38cd2a9bdfe3d414bada1716f727c9782cd86083a80",
+          "sha256": "96abd2c7d7b22f5c30d6475d1925be97ac68abde238ef10d28387bd2e09d1102",
           "quote": "[Free MCP endpoint](https://iptorch.com/mcp/open): patent search over streamable HTTP, without a key or an account"
+        },
+        {
+          "url": "https://iptorch.com/llms.txt",
+          "kind": "vendor",
+          "sha256": "96abd2c7d7b22f5c30d6475d1925be97ac68abde238ef10d28387bd2e09d1102",
+          "quote": "[MCP endpoint](https://iptorch.com/mcp): streamable HTTP, with the account key as a bearer token"
         }
       ],
-      "listing_sha256": "d83314b3b26d7e8f0597b78fad9d900658e4e904f8c51d6bf9a77c041b954782",
+      "listing_sha256": "103550fd12c36b52f19f6efc5ba34e621a99d62f22ec123898f148b9ca16c108",
       "claims": {
         "slug": "iptorch",
         "name": "IPtorch",
         "tagline": "Prior-art search and claim charts for mechanical patents",
-        "description": "IPtorch offers prior-art search and claim charts for mechanical patents. The prior-art search is free without an account. A registered attorney or agent makes the legal judgment, signs, and submits. IPtorch has a free MCP endpoint at https://iptorch.com/mcp/open, with patent search over streamable HTTP, without a key or an account. We did not test the product.",
+        "description": "IPtorch offers prior-art search and claim charts for mechanical patents. The prior-art search is free without an account. A registered attorney or agent makes the legal judgment, signs, and submits. IPtorch has a free MCP endpoint at https://iptorch.com/mcp/open, with patent search over streamable HTTP, without a key or an account. IPtorch also has an MCP endpoint at https://iptorch.com/mcp over streamable HTTP, with the account key as a bearer token. We did not test the product.",
         "category": "legal_research",
         "external_url": "https://iptorch.com/",
         "mcp_repo_url": null,
@@ -4501,14 +4543,14 @@
         {
           "url": "https://raw.githubusercontent.com/aa0101181514/tw-legal-rag/main/README.md",
           "kind": "maintainer",
-          "sha256": "8a8e9b33092d31d1fc0d3905de50d6dcf13b44a9f1c699b10389731c4b67c579",
-          "quote": "作者：黃思齊（Aaron Huang）律師，[法律偵探／Dr.Legal](https://dr-legal.com.tw) 創辦人",
+          "sha256": "06d49dc8c1d3edcfcfad4e6ca72518b31d31acb5ecb637f05684d5e0817b86d3",
+          "quote": "作者：黃思齊（Aaron Huang）律師，[Dr.Legal 法律偵探](https://dr-legal.com.tw) 創辦人",
           "show": false
         },
         {
           "url": "https://dr-legal.com.tw/mcp",
           "kind": "vendor",
-          "sha256": "d5d61412583fec0441f026a8d2340bff41e040daabbc2f408d0d4438955e00f8",
+          "sha256": "9fe16d4ebb5096c7b148b9ed0d01094fd2d26563915a879283b54b5e85873867",
           "quote": "claude mcp add --transport http --scope user tlr https://tlr.dr-legal.com.tw/mcp"
         },
         {
@@ -4520,13 +4562,13 @@
         {
           "url": "https://dr-legal.com.tw/about",
           "kind": "vendor",
-          "sha256": "10aaedbeffa5c8b03db8a0e957be170bd26d2ec528ac14059766cf076ad2a94c",
+          "sha256": "473d12291024437218f7385b8ba99c951f2bb825157742b2933aa5010b1feed4",
           "quote": "由創辦人一人獨力經營。創辦人是執業律師"
         },
         {
           "url": "https://raw.githubusercontent.com/aa0101181514/tw-legal-rag/main/README.md",
           "kind": "maintainer",
-          "sha256": "8a8e9b33092d31d1fc0d3905de50d6dcf13b44a9f1c699b10389731c4b67c579",
+          "sha256": "06d49dc8c1d3edcfcfad4e6ca72518b31d31acb5ecb637f05684d5e0817b86d3",
           "quote": "提供六個工具：裁判檢索、裁判全文與審級關聯、附引用白名單的 bundle、現行法條查詢、行政函釋字號查詢、行政函釋語義檢索。"
         }
       ],
