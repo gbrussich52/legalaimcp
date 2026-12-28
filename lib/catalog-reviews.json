@@ -2350,7 +2350,7 @@
           "quote": "Economize R$ 300 no ano."
         }
       ],
-      "listing_sha256": "b1a99741b009c2e8d99fb22a3a2971d29ce39c107aac5932ebe4725d3043725e",
+      "listing_sha256": "64ef7c6b631f6e556087f630f6bb4fe0489c61ee92a18f32f0ab52ea3483a8c3",
       "claims": {
         "slug": "jurisprudnciasai",
         "name": "Jurisprudências.ai",
@@ -2361,7 +2361,7 @@
         "mcp_repo_url": "https://jurisprudencias.ai/mcp",
         "mcp_install_command": null,
         "pricing_model": "freemium",
-        "pricing_details": "Free plan: R$ 0, 3 buscas por dia. Monthly plan: R$ 59,90 a month. Yearly plan: R$ 599,00 a year. Prices as shown on the home page.",
+        "pricing_details": "Free plan: R$ 0, 3 searches a day. Monthly plan: R$ 59,90 a month. Yearly plan: R$ 599,00 a year. Prices as shown on the home page.",
         "tags": [
           "brazil",
           "brazilian law",
