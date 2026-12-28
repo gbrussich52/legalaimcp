@@ -3934,30 +3934,54 @@
       "mcp_confirmed": true,
       "sources": [
         {
-          "url": "https://1102tools.com/mcp/regulations-gov",
+          "url": "https://raw.githubusercontent.com/1102tools-dev/federal-contracting-mcps/main/readme.md",
           "kind": "vendor",
-          "sha256": "bf9b7532ef3d067d89757cbfa212610ced5dd798c82f0c565c1a5ff864ce1a87",
-          "quote": "Rulemaking dockets, documents, and public comments."
+          "sha256": "c094870a1893eaa345aace53040cbaf300a151ea31bccfaf6daf388e3b81a590",
+          "quote": "These servers are no longer hosted or maintained. They still work as a free local install in the Claude or ChatGPT desktop app."
         },
         {
-          "url": "https://1102tools.com/",
+          "url": "https://raw.githubusercontent.com/1102tools-dev/federal-contracting-mcps/main/readme.md",
           "kind": "vendor",
-          "sha256": "bf39f6333b8ee41bad8772d9450987b9da0873116936dddeda886c468724062b",
-          "quote": "No subscription, no credits, no 1102tools sign-up. MIT-licensed code you can read, run, and fork."
+          "sha256": "c094870a1893eaa345aace53040cbaf300a151ea31bccfaf6daf388e3b81a590",
+          "quote": "Regulations.gov | Public rulemaking dockets and contractor comments | [Setup](servers/regulations-gov-mcp#installation) (free key)"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/1102tools-dev/federal-contracting-mcps/main/servers/regulations-gov-mcp/readme.md",
+          "kind": "vendor",
+          "sha256": "1d17e8a18a1cfb16109872773c2f59d634ff2b27c123603509374b584246b8bb",
+          "quote": "Search federal rulemaking dockets, proposed rules, comment deadlines, and contractor comments on Regulations.gov"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/1102tools-dev/federal-contracting-mcps/main/servers/regulations-gov-mcp/readme.md",
+          "kind": "vendor",
+          "sha256": "1d17e8a18a1cfb16109872773c2f59d634ff2b27c123603509374b584246b8bb",
+          "quote": "The hosted Regulations.gov server is no longer supported, and this package is no longer maintained. It still works as a free local install in the Claude or ChatGPT desktop app"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/1102tools-dev/federal-contracting-mcps/main/servers/regulations-gov-mcp/readme.md",
+          "kind": "vendor",
+          "sha256": "1d17e8a18a1cfb16109872773c2f59d634ff2b27c123603509374b584246b8bb",
+          "quote": "Uses a free `REGULATIONS_GOV_API_KEY` from [api.data.gov](https://api.data.gov/signup/)."
+        },
+        {
+          "url": "https://raw.githubusercontent.com/1102tools-dev/federal-contracting-mcps/main/servers/regulations-gov-mcp/readme.md",
+          "kind": "vendor",
+          "sha256": "1d17e8a18a1cfb16109872773c2f59d634ff2b27c123603509374b584246b8bb",
+          "quote": "MIT licensed ([license](license)). Independently built and not affiliated with or endorsed by any federal agency."
         }
       ],
-      "listing_sha256": "2875d077d3decd0dbdcfd18f1622d16efbaac55309a2f606c470eb7a2b580376",
+      "listing_sha256": "48940787f93950fe809d4bd4c5675bba768477c9b484177746882cd88dfe1eb5",
       "claims": {
         "slug": "regulationsgov-mcp",
         "name": "Regulations.gov MCP by 1102tools",
-        "tagline": "Independent connector for rulemaking dockets, documents and public comments.",
-        "description": "1102tools documents an independently developed MCP server for reading Regulations.gov rulemaking documents, dockets and public comments. Its hosted connector is offered without a user account or API key; local setup requires a Regulations.gov API key. It is not operated or endorsed by a federal agency. Check the original government record, current filters and returned comment-period dates before relying on a result. Documentation reviewed on October 29, 2026; customer-account access and deployed operation have not been tested.",
+        "tagline": "Unsupported local connector for Regulations.gov rulemaking dockets, proposed rules and public comments.",
+        "description": "1102tools publishes an MCP server for searching Regulations.gov rulemaking dockets, proposed rules, comment deadlines and contractor comments. The vendor says the hosted server is no longer supported and the package is no longer maintained. It still works as a free local install in the Claude or ChatGPT desktop app. The local install uses a free API key, REGULATIONS_GOV_API_KEY, from api.data.gov. It is independently built and not affiliated with or endorsed by any federal agency. Check the original government record, current filters and returned comment-period dates before relying on a result. Documentation reviewed on December 28, 2026; installation and deployed operation have not been tested.",
         "category": "legal_research",
-        "external_url": "https://1102tools.com/mcp/regulations-gov",
-        "mcp_repo_url": null,
+        "external_url": "https://github.com/1102tools-dev/federal-contracting-mcps/tree/main/servers/regulations-gov-mcp",
+        "mcp_repo_url": "https://github.com/1102tools-dev/federal-contracting-mcps",
         "mcp_install_command": null,
         "pricing_model": "free",
-        "pricing_details": "Vendor documents free MIT-licensed hosted and local options. Hosted access needs no user API key; local access requires a free Regulations.gov key.",
+        "pricing_details": "Free and MIT licensed. The vendor no longer hosts or maintains it. The local install needs a free API key from api.data.gov.",
         "tags": [
           "regulations",
           "rulemaking",
