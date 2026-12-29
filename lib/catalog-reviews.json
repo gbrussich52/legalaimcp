@@ -2383,6 +2383,76 @@
       }
     },
     {
+      "slug": "irys",
+      "decision": "approved",
+      "reviewed_at": "2026-12-29",
+      "reviewer": "LegalAIMCP intake auto-admit (admit.py), draft sonnet, second read gpt-oss:20b, for Giani Brussich",
+      "identity_confirmed": true,
+      "capabilities_confirmed": true,
+      "mcp_confirmed": false,
+      "sources": [
+        {
+          "url": "https://www.irys.ai/docs",
+          "kind": "vendor",
+          "sha256": "8595a7c95381e8554d0fb6ca63444a9a87f62b70fa049df43035c1347f5c5836",
+          "quote": "Irys One is the unified platform for modern legal work."
+        },
+        {
+          "url": "https://www.irys.ai/company",
+          "kind": "vendor",
+          "sha256": "c392cb448eb31d413a7fd05fc4e71bb9ec1102f1724c716421d0b1cf5b515f8d",
+          "quote": "We were founded by practicing lawyers and AI researchers, and we build for the part of the job you have to sign your name to."
+        },
+        {
+          "url": "https://www.irys.ai/pricing",
+          "kind": "vendor",
+          "sha256": "7659bf7aa007f74b6604e0143d823fb6bc00c46cd4ef7b27db175a3f68a5c6e6",
+          "quote": "$299 per month · 1 seat Everything an individual attorney needs."
+        },
+        {
+          "url": "https://www.irys.ai/docs",
+          "kind": "vendor",
+          "sha256": "8595a7c95381e8554d0fb6ca63444a9a87f62b70fa049df43035c1347f5c5836",
+          "quote": "© 2026 Iqidis, Inc. All rights reserved."
+        },
+        {
+          "url": "https://www.irys.ai/solutions",
+          "kind": "vendor",
+          "sha256": "8cfc15f4744247c753ab8724c3b64dcfe3f51e011f73c7c9021208ec414075c7",
+          "quote": "Irys One gives litigation teams AI-powered research across federal and state case law, brief drafting with tracked changes, multi-document discovery review, and matter workspaces that keep the case file in one place."
+        }
+      ],
+      "listing_sha256": "1f3b917a6fd6f2f9de1a53b812fc95ca088df7e43b4a250d07599f7396777a19",
+      "claims": {
+        "slug": "irys",
+        "name": "Irys",
+        "tagline": "A unified AI platform for legal work, with research, drafting and matter workspaces",
+        "description": "Irys One is a unified platform for modern legal work. It gives litigation teams AI-powered research across federal and state case law, brief drafting with tracked changes, multi-document discovery review, and matter workspaces. Practicing lawyers and AI researchers founded it. We did not test the product.",
+        "category": "general",
+        "external_url": "https://www.irys.ai/",
+        "mcp_repo_url": null,
+        "mcp_install_command": null,
+        "pricing_model": "paid",
+        "pricing_details": "$299 per month, 1 seat, everything an individual attorney needs.",
+        "tags": [
+          "legal ai",
+          "litigation",
+          "drafting",
+          "research",
+          "matters"
+        ],
+        "creator_name": "Iqidis, Inc.",
+        "creator_url": "https://www.irys.ai/",
+        "logo_url": null,
+        "firm_size_fit": []
+      },
+      "operator": {
+        "status": "could_not_check",
+        "note": "Automatic admission: the vendor page https://www.irys.ai/docs names Iqidis, Inc. as operator. No company register was searched by this stage."
+      },
+      "realness_ack": "Watch only because the domain has no mail records. Standing decision of the site owner, 2026-12-28: a listing whose only realness flag is no mail records is decided by the automated admit checks. This listing passed them."
+    },
+    {
       "slug": "jurisprudnciasai",
       "decision": "approved",
       "reviewed_at": "2026-12-17",
