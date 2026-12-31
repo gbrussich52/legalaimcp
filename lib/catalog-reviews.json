@@ -72,7 +72,7 @@
     {
       "slug": "ai-lawyer",
       "decision": "approved",
-      "reviewed_at": "2026-12-21",
+      "reviewed_at": "2026-12-31",
       "reviewer": "Claude primary-source review, for Giani Brussich",
       "identity_confirmed": true,
       "capabilities_confirmed": true,
@@ -81,29 +81,47 @@
         {
           "url": "https://ailawyer.pro/about",
           "kind": "vendor",
-          "sha256": "c7b7dd396e63946156bb0d8c088c31031348be744432372f51491243a8123f2e",
+          "sha256": "f74e489ab17c793c5e548d0f2708f52aa99f0ff75eca9737fa10edd6393b3334",
           "quote": "a software company registered in Poland"
         },
         {
           "url": "https://ailawyer.pro/docs/use-ai-lawyer-in-claude-and-chatgpt",
           "kind": "vendor",
-          "sha256": "27f71a10209c1e973703c42225aaa02d9860b025d2380629c4fc42035f44ca7b",
+          "sha256": "3681b9c31cabecf24369b292679d7b82e49a3e81b3e428e690093dc02a9b3146",
           "quote": "https://mcp.ailawyer.pro/mcp"
         },
         {
           "url": "https://ailawyer.pro/docs/use-ai-lawyer-in-claude-and-chatgpt",
           "kind": "vendor",
-          "sha256": "27f71a10209c1e973703c42225aaa02d9860b025d2380629c4fc42035f44ca7b",
+          "sha256": "3681b9c31cabecf24369b292679d7b82e49a3e81b3e428e690093dc02a9b3146",
           "quote": "Every other action needs the plan."
         },
         {
           "url": "https://ailawyer.pro/docs/plans",
           "kind": "vendor",
-          "sha256": "0fa797697870cfccb2f55903aada57c171777c5d631e3cc1ef0b49cdabc57e77",
-          "quote": "Prices are shown in the app before you subscribe."
+          "sha256": "2f024522f7e146b80d9441632605a18b4a946dc201bb947cc1dd30d9f3bb39cd",
+          "quote": "A limited number of requests after you sign up"
+        },
+        {
+          "url": "https://ailawyer.pro/docs/plans",
+          "kind": "vendor",
+          "sha256": "2f024522f7e146b80d9441632605a18b4a946dc201bb947cc1dd30d9f3bb39cd",
+          "quote": "AI Lawyer Pro costs $27/week, $79/month or $379/year."
+        },
+        {
+          "url": "https://ailawyer.pro/docs/plans",
+          "kind": "vendor",
+          "sha256": "2f024522f7e146b80d9441632605a18b4a946dc201bb947cc1dd30d9f3bb39cd",
+          "quote": "In Europe the prices are €27/week, €79/month or €379/year."
+        },
+        {
+          "url": "https://ailawyer.pro/docs/plans",
+          "kind": "vendor",
+          "sha256": "2f024522f7e146b80d9441632605a18b4a946dc201bb947cc1dd30d9f3bb39cd",
+          "quote": "Start a 7-day free trial of Pro with a credit card."
         }
       ],
-      "listing_sha256": "4a8c5eecec4500d807aa3e1c8f45c83c0a5cf2ce385f93a55d67b492c093a76d",
+      "listing_sha256": "2054d83365d2e8037a95501615cda4acd0da30b65b4a404a23088abf51ec8717",
       "claims": {
         "slug": "ai-lawyer",
         "name": "AI Lawyer",
@@ -114,7 +132,7 @@
         "mcp_repo_url": "https://mcp.ailawyer.pro/mcp",
         "mcp_install_command": null,
         "pricing_model": "freemium",
-        "pricing_details": "Free plan with a limited number of requests. Pro plan billed weekly, monthly or yearly; the connector needs Pro. The vendor says prices are shown in the app before you subscribe.",
+        "pricing_details": "Free plan with a limited number of requests. Pro costs $27 a week, $79 a month or $379 a year in US dollars, or the same figures in euros in Europe. The 7-day Pro trial needs a credit card. The connector needs Pro. Prices read on the vendor's site on December 31, 2026.",
         "tags": [
           "legal assistant",
           "drafting",

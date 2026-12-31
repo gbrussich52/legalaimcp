@@ -44,7 +44,7 @@ export const SUPABASE_SCHEMA = 'legalaimcp'
 // Claude Fable 5.2, 2026-12-28: bumped so cached catalog reads refresh once the four corrected listings are applied.
 // Claude Sonnet 5.5, 2026-12-28: bumped so cached catalog reads refresh once the Regulations.gov MCP listing (now local-only, unsupported) is applied.
 // Claude Opus 5.5, 2026-12-29: bumped by the intake admit stage so cached catalog reads refresh after the new listing row.
-export const CATALOG_CACHE_REVISION = '2026-12-29-admit-sub-25de2f2b'
+export const CATALOG_CACHE_REVISION = '2026-12-31-heal-1'
 
 export function createSchemaClient(
   url: string,
