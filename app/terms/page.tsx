@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { withSocial } from '@/lib/seo-meta'
+import { TERMS_EFFECTIVE } from '@/lib/terms'
 
 const baseMetadata: Metadata = {
   // Claude Opus, 2026-11-12: the layout template already appends "| LegalAIMCP"; the old title printed the brand twice.
@@ -16,7 +17,7 @@ export default function TermsPage() {
       <section className="max-w-3xl mx-auto px-6 py-20">
         <p className="font-sans text-xs font-bold text-gold-text mb-3">
           {/* Claude Sonnet 5.5, 2026-12-05: was September 19 (content changed 2026-11-23 in 3c8df1a). Bumped again 2026-12-05: refund line added below. */}
-          Effective December 5, 2026
+          Effective {TERMS_EFFECTIVE}
         </p>
         <h1 className="font-display text-4xl sm:text-5xl font-bold text-navy mb-6">Terms of Use</h1>
         <p className="text-lg text-charcoal/75 leading-relaxed mb-14">
@@ -58,6 +59,21 @@ export default function TermsPage() {
               before publishing, but we don&apos;t independently verify every claim a vendor makes.
               Pricing, features, and availability can change after we last checked &mdash; confirm
               directly with the vendor before you rely on any detail.
+            </p>
+          </div>
+
+          {/* Claude Opus 5.6, 2026-12-27, why: the duty to check in one place, in plain words. */}
+          <div className="rounded-lg border border-gold-text/30 bg-gold-text/5 p-8">
+            <h2 className="font-display text-2xl font-semibold text-navy mb-4">Your duty to check</h2>
+            <p className="text-base text-navy font-medium leading-relaxed">
+              A listing is not an endorsement. We work to keep listings accurate, clear, and current. We
+              do not promise that they are.
+            </p>
+            <p className="text-base text-charcoal/75 leading-relaxed mt-4">
+              Before you rely on a listing or use a tool, you agree to do your own due diligence: confirm
+              the details with the vendor, test the tool, and have a qualified person review its output.
+              Meeting your ethics, confidentiality, security, and legal obligations is your
+              responsibility, not ours.
             </p>
           </div>
 
@@ -107,6 +123,13 @@ export default function TermsPage() {
               To the fullest extent permitted by law, LegalAIMCP and NYClaw are not liable for any
               loss or damage arising from your use of the site or reliance on any listing, plan, or
               article it publishes.
+            </p>
+            {/* Claude Opus 5.6, 2026-12-27, why: a ceiling, and the limit the law sets on it. */}
+            <p className="text-base text-charcoal/75 leading-relaxed mt-4">
+              If we are found liable anyway, the most we will owe you is the amount you paid us in the
+              twelve months before the claim, or $100, whichever is greater. Nothing here limits
+              liability that the law does not allow us to limit, such as gross negligence or willful
+              misconduct.
             </p>
           </div>
 

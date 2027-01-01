@@ -62,16 +62,18 @@ describe('privacy and terms', () => {
     expect(t).toContain('your email address, a short label for which form on our site you used, and the date and time')
     expect(t).not.toMatch(/—/)
   })
-  it('terms carry the date of their last content change (refund line added 2026-12-05), not the old launch date', () => {
+  it('terms carry the date of their last content change (duty to check added 2026-12-27), not the old launch date', () => {
     const t = read('app/terms/page.tsx')
-    expect(t).toContain('Effective December 5, 2026')
+    // Claude Opus 5.6, 2026-12-27: the date comes from lib/terms.ts now. Before: 'Effective December 5, 2026' typed in the page.
+    expect(t).toContain('Effective {TERMS_EFFECTIVE}')
+    expect(t).not.toContain('Effective December 5, 2026')
     expect(t).not.toContain('Effective September 19, 2026')
     expect(t).not.toContain('Effective November 23, 2026')
   })
   it('the sitemap dates match', () => {
     const s = read('app/sitemap.ts')
     expect(s).toMatch(/privacy: '2026-12-05'/)
-    expect(s).toMatch(/terms: '2026-12-05'/)
+    expect(s).toMatch(/terms: '2026-12-27'/)
   })
 })
 

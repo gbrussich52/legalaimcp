@@ -64,7 +64,7 @@ it('configures B2B Stripe Checkout options (PDF invoice, expiry recovery, promo 
       custom_text: {
         submit: {
           message:
-            'One-time $69 payment for 30 days. No auto-renewal. Sponsored placement activates within ~5 minutes, with a Stripe PDF invoice emailed automatically.',
+            'One-time $69 payment for 30 days. No auto-renewal. Sponsored placement activates within ~5 minutes, with a Stripe PDF invoice emailed automatically. By paying, you agree to the [Terms of Use](https://legalaimcp.com/terms). A paid placement is not an endorsement.',
         },
       },
     }),
@@ -134,4 +134,15 @@ it('marks the session and the payment intent with metadata app legalaimcp, keepi
   const args = create.mock.calls[0][0]
   expect(args.metadata).toMatchObject({ app: 'legalaimcp', listing_id: 'l1', slug: 'acme', product: 'featured_30d' })
   expect(args.payment_intent_data.metadata).toMatchObject({ app: 'legalaimcp', listing_id: 'l1', slug: 'acme', product: 'featured_30d' })
+})
+
+// Claude Opus 5.6, 2026-12-27, why: the Terms line and the saved version must survive later edits.
+it('shows the agreement above Pay and saves the Terms version', async () => {
+  const { CHECKOUT_TERMS_LINE, TERMS_VERSION } = await import('@/lib/terms')
+  row = { id: 'l1', slug: 'acme', name: 'Acme', status: 'published', featured: false, featured_until: null }
+  expect((await POST(req())).status).toBe(200)
+  const args = create.mock.calls[0][0]
+  expect(args.custom_text.submit.message.endsWith(CHECKOUT_TERMS_LINE)).toBe(true)
+  expect(args.custom_text.submit.message.length).toBeLessThanOrEqual(1200)
+  expect(args.metadata.terms_version).toBe(TERMS_VERSION)
 })

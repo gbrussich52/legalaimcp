@@ -373,6 +373,11 @@ export default function SubmitForm({ fillToken = '' }: { fillToken?: string }) {
               {state.error}
             </p>
           )}
+          {/* Claude Opus 5.6, 2026-12-27, why: the Terms are shown at the button. */}
+          <p className="text-sm text-charcoal/75">
+            By submitting, you agree to the{' '}
+            <a href="/terms" target="_blank" className="text-gold-text underline">Terms of Use</a>. A listing is not an endorsement.
+          </p>
         </div>
       )}
 

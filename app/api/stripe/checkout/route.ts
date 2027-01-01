@@ -1,3 +1,4 @@
+import { CHECKOUT_TERMS_LINE, TERMS_VERSION } from '@/lib/terms'
 import { NextResponse } from 'next/server'
 import { z } from 'zod'
 import { getAdminClient } from '@/lib/supabase-admin'
@@ -148,7 +149,7 @@ export async function POST(req: Request) {
       branding_settings: { display_name: SITE_NAME },
       custom_text: {
         submit: {
-          message: `One-time ${priceDisplay} payment for ${FEATURED_DURATION_DAYS} days. No auto-renewal. Sponsored placement activates within ~5 minutes, with a Stripe PDF invoice emailed automatically.`,
+          message: `One-time ${priceDisplay} payment for ${FEATURED_DURATION_DAYS} days. No auto-renewal. Sponsored placement activates within ~5 minutes, with a Stripe PDF invoice emailed automatically. ${CHECKOUT_TERMS_LINE}`,
         },
       },
       // Claude Opus, 2026-12-25: `app` is the explicit namespace the webhook reads to tell this site's sessions from
@@ -159,6 +160,7 @@ export async function POST(req: Request) {
         slug: listing.slug,
         product: 'featured_30d',
         amount_cents: String(FEATURED_PRICE_CENTS),
+        terms_version: TERMS_VERSION, // Claude Opus 5.6, 2026-12-27: the Terms the buyer agreed to at Pay
       },
       // Keep amount visible in session for webhook audit even if Price changes later.
       payment_intent_data: {
