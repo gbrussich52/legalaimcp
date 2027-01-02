@@ -109,8 +109,8 @@ describe('wiring and SQL', () => {
   it('the listing page counts the view, the main button and the repository link, and keeps the links direct', () => {
     const src = read('app/servers/[slug]/page.tsx')
     expect(src).toContain('<ListingViewCounter slug={listing.slug} />')
-    expect(src).toMatch(/<CountedLink[^>]*kind="site"[^>]*href=\{listing\.external_url\}/s)
-    expect(src).toMatch(/<CountedLink[^>]*kind="docs"[^>]*href=\{listing\.mcp_repo_url\}/s)
+    expect(src).toMatch(/<CountedLink[^>]*kind="site"[^>]*href=\{listing\.external_url\}/)
+    expect(src).toMatch(/<CountedLink[^>]*kind="docs"[^>]*href=\{listing\.mcp_repo_url\}/)
   })
   it('only the server key may write or read, and the change touches nothing that exists', () => {
     const sql = read(SQL)
