@@ -6,7 +6,8 @@
 // Counting rules (every one of them can only lower the number, never raise it):
 //   one visitor counts once per listing, per kind, per day; bots, scripts and requests from other sites do not count;
 //   if the visitor cannot be told apart, or the memory for today is full, nothing is counted.
-// "Once a day" lives in server memory, like the submit limit, so a second server instance can count the same person again.
+// "Once a day" is kept twice: in the visitor's browser (lib/count-once.ts) and in server memory. Someone who clears the browser
+// or uses two devices can still count again on a second server.
 // Treat the totals as a close count of visits, not an audited figure, and say so to vendors.
 import { createSchemaClient } from './supabase'
 import { pilotSourceKey } from './pilot-store'

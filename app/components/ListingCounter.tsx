@@ -1,12 +1,15 @@
 'use client'
 
 import { useEffect, type AnchorHTMLAttributes } from 'react'
+import { countOnce } from '@/lib/count-once'
 
 function send(slug: string, kind: 'view' | 'site' | 'docs') {
   try {
     const nav = navigator as Navigator & { globalPrivacyControl?: boolean }
     if (nav.globalPrivacyControl || nav.doNotTrack === '1') return
-    nav.sendBeacon('/api/count', JSON.stringify({ slug, kind }))
+    let store: Storage | null = null
+    try { store = window.localStorage } catch { /* storage blocked: the server rule remains */ }
+    countOnce(store, () => nav.sendBeacon('/api/count', JSON.stringify({ slug, kind })), slug, kind)
   } catch { /* counting must never break a page or a link */ }
 }
 

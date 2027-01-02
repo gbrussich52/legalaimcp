@@ -93,8 +93,9 @@ export default function PrivacyPage() {
               We also count how many times a listing page is opened and how many times its links to the
               company are clicked. We store only a daily total for each listing and may share those
               totals with the company listed. We store nothing about who visited. To avoid counting one
-              person twice, our server turns your network address into a scrambled code, keeps it in
-              memory for that day, and never saves it. If your browser sends Global Privacy Control or
+              person twice, your browser keeps a short list of what it already counted that day, and
+              our server turns your network address into a scrambled code, keeps it in memory for
+              that day, and never saves it. If your browser sends Global Privacy Control or
               Do Not Track, we do not count you.
             </p>
           </div>

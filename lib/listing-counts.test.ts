@@ -103,12 +103,13 @@ describe('privacy', () => {
   })
   it('the policy names the counts, and the table has no column for a person', () => {
     const policy = read('app/privacy/page.tsx').replace(/\s+/g, ' ')
-    expect(policy).toMatch(/how many times a listing page is opened/i); expect(policy).toMatch(/Global Privacy Control/)
+    expect(policy).toMatch(/how many times a listing page is opened/i); expect(policy).toMatch(/Global Privacy Control/); expect(policy).toMatch(/your browser keeps a short list/)
     expect(read(SQL)).not.toMatch(/\b(ip|address|email|user_agent|source_hash|referrer)\b\s+(text|inet|char)/i)
   })
   it('the browser code honours Global Privacy Control and Do Not Track', () => {
     const src = read('app/components/ListingCounter.tsx')
     expect(src).toContain('globalPrivacyControl'); expect(src).toContain('doNotTrack')
+    expect(src.indexOf('doNotTrack')).toBeLessThan(src.indexOf('localStorage')); expect(src.match(/sendBeacon\('/g)).toHaveLength(1); expect(src).toContain('countOnce(store')
   })
 })
 
