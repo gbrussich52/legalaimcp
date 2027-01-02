@@ -148,6 +148,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.85,
     },
+    // 2027-01-01: comparison of legal software with an official MCP connector. Bump with the newest check date in lib/mcp-support.json.
+    { url: `${SITE_URL}/legal-software-with-mcp`, lastModified: '2027-01-01', changeFrequency: 'monthly', priority: 0.85 },
     {
       url: `${SITE_URL}/guides/connect-claude-to-courtlistener`,
       lastModified: MODIFIED.courtlistenerGuide,

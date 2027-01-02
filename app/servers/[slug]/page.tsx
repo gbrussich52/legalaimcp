@@ -19,6 +19,7 @@ import { FeatureListingCTA } from '../../components/FeatureListingCTA'
 import { CATEGORY_LABELS, PRICING_LABELS, SITE_URL } from '@/lib/constants'
 import { sanitizeLogoUrl } from '@/lib/logo-url'
 import { PricingAccess } from '../../components/PricingAccess'
+import { McpSupportNote } from '../../components/McpSupportNote'
 import { SoftwareConnectionDetails, ConnectionLead, ConnectionFaqs } from '../../components/SoftwareConnection'
 import {
   LISTING_CARD_COLUMNS,
@@ -226,6 +227,7 @@ export default async function ListingDetailPage({
       </section>
 
       <SoftwareConnectionDetails slug={listing.slug} />
+      <McpSupportNote slug={listing.slug} />
       <CatalogSources listing={listing} />
       {/* Claude Sonnet 5.5, 2026-11-12: FAQ with matching FAQPage schema for question-shaped queries. */}
       <ConnectionFaqs slug={listing.slug} />
