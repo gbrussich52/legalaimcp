@@ -23,7 +23,7 @@ import { CATEGORY_CONTENT } from '@/lib/category-content'
 const MODIFIED = {
   home: '2026-11-12',
   // Claude Sonnet 5.5, 2026-12-05: privacy now names the checklist form; terms bumped again for the refund line.
-  privacy: '2026-12-05',
+  privacy: '2027-01-01', // 2027-01-01: listing counts added to the policy.
   terms: '2026-12-05',
   servers: '2026-11-12',
   mcp: '2026-10-19',
