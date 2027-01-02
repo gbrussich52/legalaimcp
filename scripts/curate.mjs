@@ -30,7 +30,7 @@
  * stops the same repo being re-proposed on every run.
  */
 
-import { readFile, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { existsSync } from 'node:fs'
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
@@ -480,7 +480,26 @@ async function verify() {
 
 // ------------------------------------------------------------------ main ----
 
-const COMMANDS = { discover, 'check-links': checkLinks, verify }
+// The Monday job runs `discover`, so the private vendor report (clicks sent, who passed 100) is written right after it.
+// A missing report is a warning: it must not mark the sweep as failed. It reads only and sends nothing.
+async function discoverAndReport() {
+  try {
+    await discover()
+  } finally {
+    if (!has('dry-run')) {
+      const logs = path.join(ROOT, 'scripts', 'weekly', 'logs')
+      try {
+        await mkdir(logs, { recursive: true })
+        await run(process.execPath, [path.join(ROOT, 'scripts', 'weekly', 'vendors.mjs'), '--report', path.join(logs, 'vendors-report.md')], { cwd: ROOT, timeout: 120_000 })
+        log('vendor report written')
+      } catch {
+        log('no vendor report this week (the counts table may not exist yet)')
+      }
+    }
+  }
+}
+
+const COMMANDS = { discover: discoverAndReport, 'check-links': checkLinks, verify }
 
 if (!COMMANDS[cmd]) {
   console.error('usage: curate.mjs <discover|check-links> [options]')

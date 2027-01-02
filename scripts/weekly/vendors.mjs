@@ -36,7 +36,7 @@ export function proofDraft(r) {
 export function buildReport(all, { now = new Date(), counting }) {
   const rows = all.filter((r) => !OWN.has(r.slug))
   const paying = rows.filter((r) => r.featured && r.featured_until && new Date(r.featured_until) > now)
-  const ready = rows.filter((r) => !r.featured && r.pricing_model !== 'free' && whole(r.clicks_all) && r.clicks_all >= FREE_UNTIL).sort((a, b) => b.clicks_all - a.clicks_all)
+  const ready = rows.filter((r) => !paying.includes(r) && r.pricing_model !== 'free' && whole(r.clicks_all) && r.clicks_all >= FREE_UNTIL).sort((a, b) => b.clicks_all - a.clicks_all)
   const care = paying.flatMap((r) => {
     const why = []
     if (new Date(r.featured_until) - now <= 10 * DAY) why.push(`ends ${String(r.featured_until).slice(0, 10)}`)

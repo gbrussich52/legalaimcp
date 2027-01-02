@@ -7,7 +7,7 @@
 # the copy on the site becomes false within a few weeks as `verified_at` ages —
 # so treat a silent failure here as a content bug, not just a cron blip.
 #
-# Four steps, deliberately in this order:
+# Three steps, deliberately in this order:
 #   1. verify   — probe every published listing, earn/lose the badge, pull
 #                 anything unreachable 3 runs in a row. Accuracy first.
 #   2. sources  — recheck every reviewed price quote and every listing's public
@@ -23,8 +23,7 @@
 #                 push, no PR). Merging must not arm a scheduled push; set
 #                 SOURCES_PUBLISH=pr in the plist only after the
 #                 com.giani.legalaimcp-weekly registry entry names the push.
-#   3. vendors  — private report of clicks sent, upgrades earned and notes to send.
-#   4. discover — sweep GitHub for new legal MCP servers into the /admin review
+#   3. discover — sweep GitHub for new legal MCP servers into the /admin review
 #                 queue. Coverage second, and only ever as a proposal.
 #
 # Not fatal-on-error between steps: a GitHub rate limit should not stop the
@@ -110,11 +109,6 @@ if [ -n "$WT" ]; then
   git worktree remove --force "$WT" 2>/dev/null || true
   git branch -q -D "$BR" 2>/dev/null || true
 fi
-
-# 2027-01-01: who has earned the paid offer, who needs care, what proof to send. Reads only, sends nothing. Its failure is a
-# warning: it cannot run until the counts table exists, and it must not mark the link check as failed.
-echo "--- vendors ---"
-node scripts/weekly/vendors.mjs --report "$LOG_DIR/vendors-report.md" || echo "WARN: no vendor report this week"
 
 echo "--- discover ---"
 discover_status=0

@@ -50,8 +50,23 @@ test('at most five people to write to, newest first, each once', () => {
 test('the query only reads', () => {
   assert.doesNotMatch(QUERY, /\b(insert|update|delete|drop|alter|truncate|grant)\b/i); assert.doesNotMatch(QUERY.trim().slice(0, -1), /;/)
 })
-test('the weekly job runs it, and its failure is reported without hiding the link check', () => {
-  const sh = readFileSync(new URL('./run.sh', import.meta.url), 'utf8')
-  assert.match(sh, /node scripts\/weekly\/vendors\.mjs --report "\$LOG_DIR\/vendors-report\.md"/)
-  assert.ok(sh.indexOf('vendors.mjs') > sh.indexOf('curate.mjs verify'))
+test('a listing with an unpaid Sponsored spot is ready at the limit, and a paid one is not', () => {
+  const s = section(buildReport([row({ name: 'Trial', featured: true, clicks_all: FREE_UNTIL }), row({ name: 'Lapsed', featured: true, featured_until: '2027-01-01', clicks_all: FREE_UNTIL }), row({ name: 'Payer', featured: true, featured_until: '2027-03-01', clicks_all: FREE_UNTIL })], { now: NOW, counting: true }), 'Ready for the paid offer')
+  assert.match(s, /Trial/); assert.match(s, /Lapsed/); assert.doesNotMatch(s, /Payer/)
+})
+// The live Monday job calls `curate.mjs discover` from a clean checkout and never calls weekly/run.sh, so the report hangs on discover.
+test('the live Monday step runs the report last, even when the sweep fails, never on a dry run, and never fails the step', () => {
+  const src = readFileSync(new URL('../curate.mjs', import.meta.url), 'utf8')
+  const body = src.match(/async function discoverAndReport\(\) \{[\s\S]*?\n\}/)?.[0] ?? ''
+  const calls = []
+  const make = (sweep, report, dry) => new Function('discover', 'has', 'run', 'log', 'process', 'ROOT', 'path', 'mkdir', `${body}; return discoverAndReport()`)(
+    async () => { calls.push('sweep'); if (sweep) throw new Error('sweep') }, (n) => n === 'dry-run' && dry,
+    async (_, a) => { calls.push(a.join(' ')); if (report) throw new Error('report') }, () => {}, { execPath: 'node' }, '/r', { join: (...a) => a.join('/') }, async () => {})
+  return (async () => {
+    await make(false, false, false); assert.match(calls[1], /weekly\/vendors\.mjs --report \/r\/scripts\/weekly\/logs\/vendors-report\.md/)
+    await make(false, true, false)
+    calls.length = 0; await assert.rejects(make(true, false, false), /sweep/); assert.equal(calls.length, 2)
+    calls.length = 0; await make(false, false, true); assert.deepEqual(calls, ['sweep'])
+    assert.match(src, /COMMANDS = \{ discover: discoverAndReport,/)
+  })()
 })
