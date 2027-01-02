@@ -21,13 +21,20 @@ const SITE = { slug: 'gavel', kind: 'site' }
 beforeEach(() => {
   rpc.mockReset(); rpc.mockResolvedValue({ data: true, error: null }); vi.mocked(createSchemaClient).mockClear(); resetListingCounts()
   vi.stubEnv('NEXT_PUBLIC_SUPABASE_URL', 'https://x.supabase.co'); vi.stubEnv('SUPABASE_SERVICE_ROLE_KEY', 'service-key')
-  vi.stubEnv('NODE_ENV', 'production'); vi.stubEnv('VERCEL', '1'); vi.stubEnv(COUNTS_FLAG, 'on')
+  vi.stubEnv('NODE_ENV', 'production'); vi.stubEnv('VERCEL', '1'); vi.stubEnv('VERCEL_ENV', 'production'); vi.stubEnv(COUNTS_FLAG, '')
 })
 afterEach(() => vi.unstubAllEnvs())
 
-describe('switched off', () => {
-  it.each(['', 'true', '1', 'ON', 'on '])('flag %j never touches the database', async (v) => {
-    vi.stubEnv(COUNTS_FLAG, v)
+describe('where it counts', () => {
+  it('the live site counts with no setting at all, and with any setting but "off"', async () => {
+    for (const v of ['', 'on', 'true']) { resetListingCounts(); vi.stubEnv(COUNTS_FLAG, v); expect(await handleCount(post(SITE))).toBe('counted') }
+  })
+  it('"off" stops it with no database call', async () => {
+    vi.stubEnv(COUNTS_FLAG, 'off')
+    expect(await handleCount(post(SITE))).toBe('off'); expect(createSchemaClient).not.toHaveBeenCalled()
+  })
+  it.each(['preview', 'development', ''])('a %j build never touches the database', async (v) => {
+    vi.stubEnv('VERCEL_ENV', v)
     expect(await handleCount(post(SITE))).toBe('off'); expect(createSchemaClient).not.toHaveBeenCalled()
   })
 })

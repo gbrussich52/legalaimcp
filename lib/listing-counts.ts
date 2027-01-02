@@ -1,7 +1,7 @@
 // classification: PUBLIC
 // How often a listing page is opened and its links to the company are clicked. This is the proof a vendor can check:
-// daily totals per listing, never a person. Off unless LISTING_COUNTS is exactly "on", which needs the table in
-// supabase/proposed/20270101_listing_daily_counts.sql first. Off means no database call at all.
+// daily totals per listing, never a person. It runs on the live site only (not previews or a laptop). LISTING_COUNTS=off
+// stops it with no database call at all. The table is in supabase/proposed/20270101_listing_daily_counts.sql.
 //
 // Counting rules (every one of them can only lower the number, never raise it):
 //   one visitor counts once per listing, per kind, per day; bots, scripts and requests from other sites do not count;
@@ -47,7 +47,7 @@ export function firstToday(visitor: string, slug: string, kind: CountKind, today
 }
 
 export async function handleCount(req: Request): Promise<CountResult> {
-  if (process.env[COUNTS_FLAG] !== 'on') return 'off'
+  if (process.env.VERCEL_ENV !== 'production' || process.env[COUNTS_FLAG] === 'off') return 'off'
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
   const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY
   if (!url || url === 'undefined' || !serviceKey || serviceKey === 'undefined') return 'off'

@@ -1,8 +1,9 @@
 -- classification: PUBLIC
--- PROPOSED, NOT APPLIED. Copy into property-appraisal-pro/supabase/migrations/ to apply (see supabase/migrations/README.md).
+-- APPLIED 2027-01-02 (UTC) as 20270102014225_legalaimcp_listing_daily_counts. The repo that owns the schema (see
+-- supabase/migrations/README.md) needs a file with that version and name so its history matches.
 -- Adds one table and one function in schema legalaimcp. Nothing that exists is changed.
 -- Holds daily totals per listing. No address, hash, browser, referrer or any other detail about a person.
--- Order: 1. merge the code (counting stays off)  2. apply this  3. set LISTING_COUNTS=on in the Vercel project and redeploy.
+-- To stop counting without touching this table: set LISTING_COUNTS=off in the Vercel project and redeploy.
 begin;
 
 create table if not exists legalaimcp.listing_daily_counts (
