@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
-import Page from '../app/claude-setup-for-law-firms/page'
+import Page, { metadata } from '../app/claude-setup-for-law-firms/page'
 import { CARE_PRICE, OTHER_PRICES, SETUP_FAQS, SETUP_PRICE, half, usd } from './setup-offer'
 
 const read = (p: string) => readFileSync(resolve(__dirname, '..', p), 'utf8')
@@ -43,6 +43,11 @@ describe('honesty', () => {
 })
 
 describe('wiring', () => {
+  it('title, description and canonical fit the same limits as every other page', () => {
+    expect(`${metadata.title} | LegalAIMCP`.length).toBeLessThanOrEqual(60)
+    const d = metadata.description as string; expect(d.length).toBeGreaterThanOrEqual(110); expect(d.length).toBeLessThanOrEqual(155)
+    expect(metadata.alternates?.canonical).toBe('https://legalaimcp.com/claude-setup-for-law-firms'); expect(metadata.openGraph?.url).toBe(metadata.alternates?.canonical)
+  })
   it('FAQ text on the page matches the FAQ data', () => { for (const f of SETUP_FAQS) expect(text).toContain(f.a.slice(0, 60)) })
   it('the menu, sitemap and booking link point to it', () => {
     expect(read('app/layout.tsx').match(/href="\/claude-setup-for-law-firms"/g)).toHaveLength(2)
