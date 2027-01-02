@@ -15,8 +15,8 @@ export default function PrivacyPage() {
     <main className="bg-warm-white">
       <section className="max-w-3xl mx-auto px-6 py-20">
         <p className="font-sans text-xs font-bold text-gold-text mb-3">
-          {/* Claude Sonnet 5.5, 2026-12-05: date bumped because the checklist email form is now described below. */}
-          Effective December 5, 2026
+          {/* 2027-01-01: date bumped because the listing counts are now described below. */}
+          Effective January 1, 2027
         </p>
         <h1 className="font-display text-4xl sm:text-5xl font-bold text-navy mb-6">Privacy Policy</h1>
         <p className="text-lg text-charcoal/75 leading-relaxed mb-14">
@@ -86,7 +86,17 @@ export default function PrivacyPage() {
               We use Vercel Web Analytics to see aggregate traffic patterns &mdash; which pages get
               visited, roughly how many people, from where. It is cookieless: it doesn&apos;t use
               cookies, doesn&apos;t track you across other sites, and can&apos;t identify you
-              individually. We run no other analytics, advertising pixels, or cross-site trackers.
+              individually. We run no other analytics
+              service, advertising pixels, or cross-site trackers.
+            </p>
+            <p className="text-base text-charcoal/75 leading-relaxed mt-4">
+              We also count how many times a listing page is opened and how many times its links to the
+              company are clicked. We store only a daily total for each listing and may share those
+              totals with the company listed. We store nothing about who visited. To avoid counting one
+              person twice, your browser keeps a short list of what it already counted that day, and
+              our server turns your network address into a scrambled code, keeps it in memory for
+              that day, and never saves it. If your browser sends Global Privacy Control or
+              Do Not Track, we do not count you.
             </p>
           </div>
 

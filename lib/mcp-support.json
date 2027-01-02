@@ -1,0 +1,557 @@
+{
+  "official": [
+    {
+      "name": "Bloomberg Law",
+      "company": "Bloomberg Industry Group",
+      "group": "court_data",
+      "does": "Searches federal and state court dockets, pulls filings and monitors cases with alerts.",
+      "needs": "A sign-in. The page does not say which subscription.",
+      "assistants": [
+        "Claude",
+        "Microsoft Copilot"
+      ],
+      "canWrite": null,
+      "watch": "This covers court dockets, not all of Bloomberg Law.",
+      "sourceUrl": "https://claude.com/marketplace/connectors/bloomberg-law",
+      "sourceLabel": "Claude connector directory",
+      "quote": "Connect Claude to Bloomberg Law MCP for access to a market-leading collection",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Box",
+      "company": "Box",
+      "group": "documents",
+      "does": "Lets an AI assistant search, read and ask questions about Box files, and add or update files.",
+      "needs": "On all Box plans; an admin enables it in the Box Admin Console, and some tools are off by default.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Copilot Studio"
+      ],
+      "canWrite": true,
+      "watch": "General file storage, not built only for law firms.",
+      "sourceUrl": "https://support.box.com/hc/en-us/articles/43847256139923-Managing-Box-MCP-Servers",
+      "sourceLabel": "Box help center",
+      "quote": "leading AI Agent platforms—such as Copilot Studio and Claude Enterprise",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Brightflag",
+      "company": "Brightflag",
+      "group": "spend",
+      "does": "Answers questions about matters, vendors, invoices and legal spend from Brightflag data.",
+      "needs": "An admin adds it in Claude with an MCP URL from the Brightflag account team.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Microsoft Copilot"
+      ],
+      "canWrite": false,
+      "watch": null,
+      "sourceUrl": "https://brightflag.com/resources/brightflag-mcp-connector/",
+      "sourceLabel": "Brightflag website",
+      "quote": "Brightflag Connects to Claude, ChatGPT, and Any MCP-Compatible AI Workspace",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Clio",
+      "company": "Clio",
+      "group": "practice",
+      "does": "Lets Claude call on Clio Work for legal research, document review, drafting and matter details.",
+      "needs": "A Clio Work license, assigned by the firm's Clio administrator; no extra cost.",
+      "assistants": [
+        "Claude"
+      ],
+      "canWrite": true,
+      "watch": "It needs Clio Work. We found nothing that says a Clio Manage plan alone is enough.",
+      "sourceUrl": "https://www.clio.com/about/press/connect-clio-to-claude/",
+      "sourceLabel": "Clio press release, Oct 30, 2026",
+      "quote": "The Clio connector gives Claude a way to call on Clio",
+      "checked": "2027-01-01",
+      "listingSlug": "clio"
+    },
+    {
+      "name": "CoCounsel Legal",
+      "company": "Thomson Reuters",
+      "group": "research",
+      "does": "Hands legal research, drafting and document review from the AI chat to CoCounsel.",
+      "needs": "A Thomson Reuters account with a CoCounsel Legal subscription; an admin sets it up first.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Microsoft Copilot"
+      ],
+      "canWrite": null,
+      "watch": "Thomson Reuters calls this a pilot and says it can change or withdraw it without notice.",
+      "sourceUrl": "https://www.thomsonreuters.com/en-us/help/cocounsel/legal/integrations/connectors/cocounsel-legal-mcp-connector",
+      "sourceLabel": "Thomson Reuters help",
+      "quote": "AI assistants such as Claude, Microsoft Copilot, and ChatGPT",
+      "checked": "2027-01-01",
+      "listingSlug": "cocounsel"
+    },
+    {
+      "name": "Concord",
+      "company": "Concord",
+      "group": "contracts",
+      "does": "Searches contracts in Concord, reads within them and builds reports from an AI chat.",
+      "needs": "Any paid Concord account; an admin in the ChatGPT or Claude account sets up the connection.",
+      "assistants": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "canWrite": true,
+      "watch": "Concord's help center lists three tools. Its product page lists many more, including some that change data. Ask which ones your account has.",
+      "sourceUrl": "https://help.concord.app/what-can-concords-mcp-server-do",
+      "sourceLabel": "Concord help center",
+      "quote": "The MCP Server currently supports ChatGPT and Claude.",
+      "checked": "2027-01-01",
+      "listingSlug": "concord-contract-intelligence"
+    },
+    {
+      "name": "CourtListener",
+      "company": "Free Law Project",
+      "group": "court_data",
+      "does": "Searches US opinions, dockets, judges and oral arguments, and checks case citations.",
+      "needs": "A CourtListener account. The maintainer says accounts are free for individuals.",
+      "assistants": [
+        "Claude"
+      ],
+      "canWrite": true,
+      "watch": "Some tools change your account, such as creating or deleting alerts.",
+      "sourceUrl": "https://github.com/freelawproject/courtlistener-mcp/blob/main/MCP_README.md",
+      "sourceLabel": "Free Law Project setup documentation",
+      "quote": "hosted by Free Law Project, the nonprofit behind CourtListener",
+      "checked": "2026-11-16",
+      "listingSlug": "courtlistener-mcp"
+    },
+    {
+      "name": "Datasite",
+      "company": "Datasite",
+      "group": "deals",
+      "does": "Sets up and searches deal data rooms, invites users, uploads files and tracks buyer Q&A.",
+      "needs": "A Datasite account that has been enabled for MCP.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Microsoft Copilot",
+        "Blueflame AI"
+      ],
+      "canWrite": true,
+      "watch": null,
+      "sourceUrl": "https://www.datasite.com/en/resources/ai-at-datasite/datasite-mcp",
+      "sourceLabel": "Datasite website",
+      "quote": "Datasite MCP supports Claude, ChatGPT, Microsoft Copilot, and Blueflame AI.",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Definely",
+      "company": "Definely",
+      "group": "contracts",
+      "does": "Checks a contract's defined terms, cross-references and structure from inside the AI chat.",
+      "needs": "A sign-in. The page does not say which plan.",
+      "assistants": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "canWrite": null,
+      "watch": null,
+      "sourceUrl": "https://www.definely.com/feature/mcp",
+      "sourceLabel": "Definely website",
+      "quote": "Definely MCP: Deterministic contract review in Claude and ChatGPT",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Descrybe",
+      "company": "Descrybe",
+      "group": "research",
+      "does": "Searches US cases, statutes and regulations, checks case treatment and verifies quotes.",
+      "needs": "A paid Descrybe subscription with Legal Engine or Platform access.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Microsoft 365 Copilot",
+        "Perplexity"
+      ],
+      "canWrite": null,
+      "watch": null,
+      "sourceUrl": "https://descrybe.com/resources/claude-mcp-server-for-lawyers",
+      "sourceLabel": "Descrybe website",
+      "quote": "Descrybe Legal Engine is available as a Claude connector and MCP connector",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Docusign",
+      "company": "Docusign",
+      "group": "contracts",
+      "does": "Lets an AI assistant send, track, search and analyze agreements and run Docusign workflows.",
+      "needs": "Tools depend on the user's plan; admins turn MCP access on or off per account.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Gemini",
+        "Copilot",
+        "Perplexity",
+        "Slackbot"
+      ],
+      "canWrite": true,
+      "watch": "Not available yet for Docusign Government accounts.",
+      "sourceUrl": "https://www.docusign.com/blog/docusign-mcp-server-general-availability",
+      "sourceLabel": "Docusign blog",
+      "quote": "ecosystem of AI connectors, including Claude, ChatGPT, Gemini, and Copilot",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Everlaw",
+      "company": "Everlaw",
+      "group": "ediscovery",
+      "does": "Searches Everlaw projects; can also add notes, file documents in binders and upload documents.",
+      "needs": "An Everlaw Organization Admin must enable OAuth2, and the AI platform's admin must turn it on.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Copilot",
+        "Gemini",
+        "Harvey"
+      ],
+      "canWrite": true,
+      "watch": "Everlaw says the connector cannot code, redact, delete, export or produce documents.",
+      "sourceUrl": "https://support.everlaw.com/hc/en-us/articles/57429911212059-Set-Up-Everlaw-MCP-Connectors",
+      "sourceLabel": "Everlaw help center",
+      "quote": "Everlaw MCP connectors let you securely search your Everlaw projects",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Filevine",
+      "company": "Filevine",
+      "group": "practice",
+      "does": "Lets Claude search and update Filevine projects, contacts, documents, notes and tasks.",
+      "needs": "A Filevine sign-in; Filevine says to use the firm's Claude Team or Enterprise workspace.",
+      "assistants": [
+        "Claude",
+        "Perplexity"
+      ],
+      "canWrite": true,
+      "watch": "Filevine says billing, timekeeping and payments are left out of what the connector can change.",
+      "sourceUrl": "https://claude.com/marketplace/connectors/filevine-api",
+      "sourceLabel": "Claude connector directory",
+      "quote": "gives Claude access to the Filevine API through an MCP server",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Harvey",
+      "company": "Harvey",
+      "group": "research",
+      "does": "Lets an AI assistant ask Harvey legal questions and question documents in Harvey Vault.",
+      "needs": "A Harvey account; if it is missing, ask your Harvey admin or representative to enroll you.",
+      "assistants": [
+        "Claude",
+        "Gemini",
+        "Microsoft 365 Copilot"
+      ],
+      "canWrite": null,
+      "watch": null,
+      "sourceUrl": "https://developers.harvey.ai/guides/harvey_mcp",
+      "sourceLabel": "Harvey developer docs",
+      "quote": "Harvey MCP works with Anthropic's Claude, Google Gemini, and Microsoft 365 Copilot.",
+      "checked": "2027-01-01",
+      "listingSlug": "harvey-ai"
+    },
+    {
+      "name": "HighQ",
+      "company": "Thomson Reuters",
+      "group": "documents",
+      "does": "Lets an AI assistant search and read HighQ sites, files and iSheets the user can already see.",
+      "needs": "A HighQ Premium license and an instance that has been moved to Azure.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Microsoft 365 Copilot",
+        "Gemini"
+      ],
+      "canWrite": false,
+      "watch": null,
+      "sourceUrl": "https://www.thomsonreuters.com/en-gb/help/highq/highq-mcp/overview",
+      "sourceLabel": "Thomson Reuters HighQ help",
+      "quote": "The HighQ MCP is available for all HighQ Premium customers.",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "iManage",
+      "company": "iManage",
+      "group": "documents",
+      "does": "Lets an AI assistant find, read and, if allowed, create or update iManage documents and folders.",
+      "needs": "An admin must add the iManage MCP applications; write tools are off until an admin allows them.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Microsoft Copilot Studio"
+      ],
+      "canWrite": true,
+      "watch": "Tools that change documents are off until an administrator turns them on.",
+      "sourceUrl": "https://docs.imanage.com/ai/mcpserver-user-help/en-US/Adding_iManage_connectors_for_MCP-enabled_clients.html",
+      "sourceLabel": "iManage help center",
+      "quote": "To add these connectors to Claude, ChatGPT, or Microsoft Copilot Studio",
+      "checked": "2027-01-01",
+      "listingSlug": "imanage-work"
+    },
+    {
+      "name": "Ironclad",
+      "company": "Ironclad",
+      "group": "contracts",
+      "does": "Searches the contract repository in plain language and manages contract obligations.",
+      "needs": "An Ironclad sign-in; the obligation tools need the Obligations add-on.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Slackbot",
+        "Perplexity",
+        "Legora"
+      ],
+      "canWrite": true,
+      "watch": "Contract search is read-only. Only the obligation tools can change records.",
+      "sourceUrl": "https://support.ironcladapp.com/hc/en-us/articles/39887091143319-Ironclad-MCP-Server",
+      "sourceLabel": "Ironclad help center",
+      "quote": "only Slackbot, ChatGPT, Claude, Perplexity, and Legora* clients are officially supported",
+      "checked": "2027-01-01",
+      "listingSlug": "ironclad"
+    },
+    {
+      "name": "Juro",
+      "company": "Juro",
+      "group": "contracts",
+      "does": "Searches and analyzes Juro contracts, creates contracts from templates and updates fields.",
+      "needs": "A Juro Org Admin must enable it; you will likely also need an admin in the AI tool.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Microsoft Copilot",
+        "Wordsmith"
+      ],
+      "canWrite": true,
+      "watch": "What it can change depends on the AI assistant.",
+      "sourceUrl": "https://intercom.help/juro/en/articles/18939892-connecting-juro-to-ai-tools-mcp",
+      "sourceLabel": "Juro help center",
+      "quote": "Juro's MCP server lets you search, analyse and work with your Juro contracts",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Litera",
+      "company": "Litera",
+      "group": "documents",
+      "does": "Compares documents as a redline and searches the firm's clients, matters and experience.",
+      "needs": "A Litera Platform account, an admin who enabled it, and the matching Litera licenses.",
+      "assistants": [
+        "Claude"
+      ],
+      "canWrite": null,
+      "watch": "This covers document comparison and Litera Foundation. The page does not mention Kira.",
+      "sourceUrl": "https://claude.com/marketplace/connectors/litera",
+      "sourceLabel": "Claude connector directory",
+      "quote": "Litera brings legal-grade document comparison and your firm’s own knowledge into Claude",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Midpage",
+      "company": "Midpage",
+      "group": "research",
+      "does": "Searches US case law, statutes and regulations and links answers back to the sources.",
+      "needs": "An active Midpage subscription; for ChatGPT, a plan that supports connectors.",
+      "assistants": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "canWrite": null,
+      "watch": null,
+      "sourceUrl": "https://www.midpage.ai/blog/release-midpage-mcp-comes-to-chatgpt",
+      "sourceLabel": "Midpage blog",
+      "quote": "Both the Claude and ChatGPT integrations point at the same Midpage tools",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "MyCase",
+      "company": "8am",
+      "group": "practice",
+      "does": "Looks up MyCase cases, documents and billing; can add or update records on the Advanced plan.",
+      "needs": "Claude Team/Enterprise or ChatGPT Business/Enterprise; adding or updating needs MyCase Advanced.",
+      "assistants": [
+        "Claude",
+        "ChatGPT"
+      ],
+      "canWrite": true,
+      "watch": "The Basic and Pro plans can look things up only.",
+      "sourceUrl": "https://supportcenter.mycase.com/en/articles/16237229-mycase-mcp",
+      "sourceLabel": "MyCase help center",
+      "quote": "Search and retrieve MyCase data directly from Claude or ChatGPT.",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "NetDocuments",
+      "company": "NetDocuments",
+      "group": "documents",
+      "does": "Lets an AI assistant search NetDocuments and read the documents the user can already open.",
+      "needs": "An administrator must turn on MCP in Security Center.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Microsoft Copilot"
+      ],
+      "canWrite": null,
+      "watch": null,
+      "sourceUrl": "https://www.netdocuments.com/ndconnect",
+      "sourceLabel": "NetDocuments website",
+      "quote": "Approved MCP partners today are Claude, ChatGPT, and Microsoft Copilot",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Paxton",
+      "company": "Paxton",
+      "group": "research",
+      "does": "Searches US statutes, regulations, rules and case law, with source links and citation checks.",
+      "needs": "A Paxton account with legal research access; a Claude admin may need to enable it.",
+      "assistants": [
+        "Claude"
+      ],
+      "canWrite": false,
+      "watch": null,
+      "sourceUrl": "https://claude.com/marketplace/connectors/paxton-legal-research",
+      "sourceLabel": "Claude connector directory",
+      "quote": "Use Paxton in Claude to search U.S. statutes, regulations, rules, case law",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Relativity aiR",
+      "company": "Relativity",
+      "group": "ediscovery",
+      "does": "Lets administrators manage clients, matters, workspaces and access by chatting with an AI tool.",
+      "needs": "System Administrator rights and an OAuth Client ID issued by Relativity Support.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Microsoft Copilot",
+        "Gemini"
+      ],
+      "canWrite": true,
+      "watch": "This is for administrators: clients, matters, workspaces and access. The help page does not describe searching or reviewing documents. RelativityOne is now called Relativity aiR.",
+      "sourceUrl": "https://help.relativity.com/RelativityaiR/Content/Relativity/MCP/Relativity_MCP.htm",
+      "sourceLabel": "Relativity help center",
+      "quote": "The Relativity MCP server connects AI clients to Relativity aiR.",
+      "checked": "2027-01-01",
+      "listingSlug": "relativity"
+    },
+    {
+      "name": "Solve Intelligence",
+      "company": "Solve Intelligence",
+      "group": "patents",
+      "does": "Searches patents, technical literature, patent law and standards documents from Claude.",
+      "needs": "Active subscriptions to both Solve and Claude; a Solve organization admin must enable it.",
+      "assistants": [
+        "Claude"
+      ],
+      "canWrite": null,
+      "watch": "Patent work only, with a selection of Solve features.",
+      "sourceUrl": "https://www.solveintelligence.com/blog/post/solve-intelligence-mcp-server-now-available-in-claude-2",
+      "sourceLabel": "Solve Intelligence blog",
+      "quote": "Solve Intelligence MCP server now available in Claude",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Trellis",
+      "company": "Trellis",
+      "group": "court_data",
+      "does": "Searches state trial court dockets, filings, rulings and verdicts, plus judge analytics.",
+      "needs": "A Trellis account; free accounts have a usage limit, then a subscription is needed.",
+      "assistants": [
+        "Claude",
+        "ChatGPT",
+        "Copilot",
+        "Harvey"
+      ],
+      "canWrite": false,
+      "watch": null,
+      "sourceUrl": "https://support.trellis.law/trellis-law-mcp-connector",
+      "sourceLabel": "Trellis help center",
+      "quote": "The Trellis MCP server connects Claude, Copilot, ChatGPT and Harvey",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    }
+  ],
+  "notFound": [
+    {
+      "name": "Gavel",
+      "note": "Relativity bought Gavel in 2026. Relativity's own MCP server covers Relativity aiR, not Gavel.",
+      "checked": "2027-01-01",
+      "listingSlug": "gavel"
+    },
+    {
+      "name": "LawDroid",
+      "note": "It released a free Claude plugin for legal aid. The coverage we read does not mention MCP.",
+      "checked": "2027-01-01",
+      "listingSlug": "lawdroid"
+    },
+    {
+      "name": "Lawmatics",
+      "note": "Its integrations page lists MatterLynx, which works with Claude and ChatGPT but is made by another company.",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Lex Machina",
+      "note": "Its developer page names no MCP server.",
+      "checked": "2027-01-01",
+      "listingSlug": "lex-machina"
+    },
+    {
+      "name": "LexisNexis (Lexis+ with Protégé)",
+      "note": "LexisNexis describes an MCP connector it has tested. We found no page that offers it to customers.",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Luminance",
+      "note": "One product page mentions MCP but names no AI assistant, and we found no setup guide.",
+      "checked": "2027-01-01",
+      "listingSlug": "luminance"
+    },
+    {
+      "name": "PracticePanther",
+      "note": "Its integrations page lists no MCP, Claude, ChatGPT or Copilot connection.",
+      "checked": "2027-01-01",
+      "listingSlug": null
+    },
+    {
+      "name": "Smith.ai",
+      "note": "Its help center integrations list does not mention MCP.",
+      "checked": "2027-01-01",
+      "listingSlug": "smith-ai"
+    },
+    {
+      "name": "Smokeball",
+      "note": "The connections we found come from other companies, such as Zapier and Composio.",
+      "checked": "2027-01-01",
+      "listingSlug": "smokeball"
+    },
+    {
+      "name": "TimeSolv",
+      "note": "Its home page lists no MCP or AI assistant connection.",
+      "checked": "2027-01-01",
+      "listingSlug": "timesolv"
+    }
+  ]
+}

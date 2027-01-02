@@ -14,11 +14,13 @@ import { isMcpEndpointUrl } from '@/lib/mcp-endpoint'
 import { ListingCard } from '../../components/ListingCard'
 import { VerifiedBadge } from '../../components/VerifiedBadge'
 import { OwnOperatorLabel, OwnOperatorDisclosure } from '../../components/OwnOperatorNote'
+import { CountedLink, ListingViewCounter } from '../../components/ListingCounter'
 import { LeadGenCTA } from '../../components/LeadGenCTA'
 import { FeatureListingCTA } from '../../components/FeatureListingCTA'
 import { CATEGORY_LABELS, PRICING_LABELS, SITE_URL } from '@/lib/constants'
 import { sanitizeLogoUrl } from '@/lib/logo-url'
 import { PricingAccess } from '../../components/PricingAccess'
+import { McpSupportNote } from '../../components/McpSupportNote'
 import { SoftwareConnectionDetails, ConnectionLead, ConnectionFaqs } from '../../components/SoftwareConnection'
 import {
   LISTING_CARD_COLUMNS,
@@ -133,6 +135,7 @@ export default async function ListingDetailPage({
           review, and this directory has neither (none may be invented), so every listing page failed validation
           (Ahrefs 11/26: 69 pages). Product does not fit either: these are third-party tools, not goods sold here. */}
       {/* Grok Bot (Crack Bot), 2026-11-09, why: BreadcrumbList for every tool page; mirrors the visible breadcrumb below. */}
+      <ListingViewCounter slug={listing.slug} />
       <BreadcrumbJsonLd
         items={[
           { name: 'Home', path: '/' },
@@ -226,6 +229,7 @@ export default async function ListingDetailPage({
       </section>
 
       <SoftwareConnectionDetails slug={listing.slug} />
+      <McpSupportNote slug={listing.slug} />
       <CatalogSources listing={listing} />
       {/* Claude Sonnet 5.5, 2026-11-12: FAQ with matching FAQPage schema for question-shaped queries. */}
       <ConnectionFaqs slug={listing.slug} />
@@ -275,14 +279,16 @@ export default async function ListingDetailPage({
                   {/* Claude Sonnet 5.5, 2026-11-23: a live endpoint is not a repository; label it by what the URL is. */}
                   {mcpUrlLabel(listing.mcp_repo_url)}
                 </p>
-                <a
+                <CountedLink
+                  slug={listing.slug}
+                  kind="docs"
                   href={listing.mcp_repo_url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="font-mono text-sm text-gold-text hover:underline break-all"
                 >
                   {listing.mcp_repo_url}
-                </a>
+                </CountedLink>
               </div>
             )}
             {listing.mcp_install_command && (
@@ -302,7 +308,9 @@ export default async function ListingDetailPage({
       {/* CTA button */}
       {listing.external_url && (
         <div className="mb-10">
-          <a
+          <CountedLink
+            slug={listing.slug}
+            kind="site"
             href={listing.external_url}
             target="_blank"
             rel="nofollow sponsored noopener"
@@ -310,7 +318,7 @@ export default async function ListingDetailPage({
           >
             Get This Tool
             <ExternalLink className="w-4 h-4" aria-hidden="true" />
-          </a>
+          </CountedLink>
         </div>
       )}
 

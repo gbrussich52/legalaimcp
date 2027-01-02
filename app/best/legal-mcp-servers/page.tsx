@@ -128,6 +128,7 @@ export default async function BestLegalMcpServersPage() {
           <p>A link-check badge confirms that URLs resolved on the stated date. It does not test
             security, legal accuracy, or compatibility. Review data handling before using client
             information and test with fictional examples first.</p>
+          <p>Already use Clio, iManage, MyCase or Docusign? See <Link href="/legal-software-with-mcp" className="text-gold-text underline">which legal software has an official MCP connector</Link>.</p>
           <p>To search these listings from your assistant, <Link href="/mcp" className="text-gold-text underline">connect our free directory MCP server</Link>.
             It returns tool listings, not case law or access to your firm&apos;s systems.</p>
         </section>

@@ -11,6 +11,7 @@ const MAIN_CATEGORIES = [
 const RESOURCES = [
   { href: '/pilot', label: 'Workflow Monitoring Pilot' },
   { href: '/servers', label: 'Browse All Tools' },
+  { href: '/legal-software-with-mcp', label: 'Legal Software With MCP' },
   { href: '/document-check', label: 'Document Check Demo' },
   { href: '/workflow-plan', label: 'Free Workflow Plan' },
   { href: '/workflow-assessment', label: 'Workflow Assessment' },

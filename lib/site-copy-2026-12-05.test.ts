@@ -57,7 +57,7 @@ describe('/how-we-verify register lookup', () => {
 describe('privacy and terms', () => {
   it('privacy names the checklist email form, its fields and the new date', () => {
     const t = flat(read('app/privacy/page.tsx'))
-    expect(t).toContain('Effective December 5, 2026')
+    expect(t).toContain('Effective January 1, 2027') // listing counts added
     expect(t).toContain('Free checklist')
     expect(t).toContain('your email address, a short label for which form on our site you used, and the date and time')
     expect(t).not.toMatch(/—/)
@@ -70,7 +70,7 @@ describe('privacy and terms', () => {
   })
   it('the sitemap dates match', () => {
     const s = read('app/sitemap.ts')
-    expect(s).toMatch(/privacy: '2026-12-05'/)
+    expect(s).toMatch(/privacy: '2027-01-01'/)
     expect(s).toMatch(/terms: '2026-12-05'/)
   })
 })

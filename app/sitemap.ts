@@ -23,7 +23,7 @@ import { CATEGORY_CONTENT } from '@/lib/category-content'
 const MODIFIED = {
   home: '2026-11-12',
   // Claude Sonnet 5.5, 2026-12-05: privacy now names the checklist form; terms bumped again for the refund line.
-  privacy: '2026-12-05',
+  privacy: '2027-01-01', // 2027-01-01: listing counts added to the policy.
   terms: '2026-12-05',
   servers: '2026-11-12',
   mcp: '2026-10-19',
@@ -150,6 +150,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.85,
     },
+    // 2027-01-01: comparison of legal software with an official MCP connector. Bump with the newest check date in lib/mcp-support.json.
+    { url: `${SITE_URL}/legal-software-with-mcp`, lastModified: '2027-01-01', changeFrequency: 'monthly', priority: 0.85 },
     {
       url: `${SITE_URL}/guides/connect-claude-to-courtlistener`,
       lastModified: MODIFIED.courtlistenerGuide,

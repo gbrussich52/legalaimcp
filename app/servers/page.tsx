@@ -107,6 +107,9 @@ export default async function BrowsePage({
         Not sure where to start?{' '}
         <Link href="/best/legal-mcp-servers" className="text-gold-text font-semibold hover:underline">
           Compare legal MCP servers and AI tools
+        </Link>{' '}or see{' '}
+        <Link href="/legal-software-with-mcp" className="text-gold-text font-semibold hover:underline">
+          which legal software supports MCP
         </Link>
       </p>
 
