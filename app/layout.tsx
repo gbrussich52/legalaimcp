@@ -121,7 +121,7 @@ export default function RootLayout({
                 Free workflow plan
               </Link>
               <Link
-                href="/workflow-assessment"
+                href="/claude-setup-for-law-firms"
                 className="font-sans text-sm font-semibold text-gold-text underline decoration-1 underline-offset-2 hover:text-navy transition-colors"
               >
                 Get setup help
@@ -137,7 +137,7 @@ export default function RootLayout({
                 Browse
               </Link>
               <Link
-                href="/workflow-assessment"
+                href="/claude-setup-for-law-firms"
                 className="font-sans text-xs font-semibold text-gold-text underline decoration-1 underline-offset-2 whitespace-nowrap"
               >
                 Get setup help

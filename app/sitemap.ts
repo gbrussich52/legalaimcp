@@ -89,6 +89,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/pilot`, lastModified: '2026-09-14', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/document-check`, lastModified: '2026-09-08', changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/workflow-plan`, lastModified: '2026-09-08', changeFrequency: 'monthly', priority: 0.8 },
+    // 2027-01-01: fixed-price setup for small firms. Bump when a price or a compared price changes.
+    { url: `${SITE_URL}/claude-setup-for-law-firms`, lastModified: '2027-01-01', changeFrequency: 'monthly', priority: 0.85 },
     { url: `${SITE_URL}/workflow-assessment`, lastModified: '2026-09-08', changeFrequency: 'monthly', priority: 0.7 },
     { url: SITE_URL, lastModified: MODIFIED.home, changeFrequency: 'weekly', priority: 1 },
     // Grok Bot (Crack Bot), 2026-12-14, why: was '2026-09-20'; the refund FAQ was added 2026-12-05 (a32fcc0).
